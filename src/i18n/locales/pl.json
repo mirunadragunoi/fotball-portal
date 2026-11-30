@@ -581,7 +581,7 @@
     "title":   "Subskrypcja została zakończona",
     "stopped": "Usługa subskrypcji {brand} została zakończona {date}.",
     "noNew":   "Nie przyjmujemy już nowych subskrypcji.",
-    "access":  "Opłacony dostęp obowiązywał do końca opłaconego okresu, najpóźniej do {date}.",
+    "access":  "Opłacony dostęp pozostał ważny do końca opłaconego okresu.",
     "support": "Pomoc:"
   }
 }

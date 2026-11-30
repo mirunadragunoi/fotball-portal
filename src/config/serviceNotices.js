@@ -15,7 +15,9 @@ export const SERVICE_NOTICES = {
   football2: {
     CZ: {
       stoppedOn:   '2026-10-01', // last day new subscriptions were accepted / billing stopped
-      accessUntil: '2026-10-08', // last day any already-paid access was valid
+      // No "access valid until" date on purpose: billing retries extended some
+      // subscribers' access well past 8 Oct (up to late October), so a single
+      // date would contradict what support tells customers.
       supportEmail: 'czgp@cc-sms.com',
     },
   },

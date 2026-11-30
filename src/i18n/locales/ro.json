@@ -581,7 +581,7 @@
     "title":   "Serviciul de abonament a fost oprit",
     "stopped": "Serviciul de abonament {brand} a fost oprit la data de {date}.",
     "noNew":   "Nu se mai acceptă abonări noi.",
-    "access":  "Accesul deja plătit a rămas valabil până la expirarea perioadei plătite, cel târziu până la {date}.",
+    "access":  "Accesul deja plătit a rămas valabil până la sfârșitul perioadei plătite.",
     "support": "Suport:"
   }
 }

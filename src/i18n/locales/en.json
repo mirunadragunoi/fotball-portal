@@ -581,7 +581,7 @@
     "title":   "Subscription service discontinued",
     "stopped": "The {brand} subscription service was discontinued on {date}.",
     "noNew":   "New subscriptions are no longer accepted.",
-    "access":  "Access already paid for remained valid until the end of the paid period, at the latest until {date}.",
+    "access":  "Access already paid for remained valid until the end of the paid period.",
     "support": "Support:"
   }
 }

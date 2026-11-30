@@ -32,7 +32,7 @@ const brandName = computed(() => brandStore.config?.displayName || '')
       <h2 class="scb__title">{{ t('serviceNotice.title') }}</h2>
       <p class="scb__line">{{ t('serviceNotice.stopped', { brand: brandName, date: formatDate(notice.stoppedOn) }) }}</p>
       <p class="scb__line">{{ t('serviceNotice.noNew') }}</p>
-      <p class="scb__line">{{ t('serviceNotice.access', { date: formatDate(notice.accessUntil) }) }}</p>
+      <p class="scb__line">{{ t('serviceNotice.access') }}</p>
       <p class="scb__line">
         {{ t('serviceNotice.support') }}
         <a :href="`mailto:${notice.supportEmail}`" class="scb__link">{{ notice.supportEmail }}</a>

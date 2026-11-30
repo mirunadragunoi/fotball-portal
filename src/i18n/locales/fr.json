@@ -581,7 +581,7 @@
     "title":   "Service d'abonnement arrêté",
     "stopped": "Le service d'abonnement {brand} a été arrêté le {date}.",
     "noNew":   "Les nouveaux abonnements ne sont plus acceptés.",
-    "access":  "L'accès déjà payé est resté valable jusqu'à la fin de la période payée, au plus tard jusqu'au {date}.",
+    "access":  "L'accès déjà payé est resté valable jusqu'à la fin de la période payée.",
     "support": "Assistance :"
   }
 }

@@ -581,7 +581,7 @@
     "title":   "Predplatné bolo ukončené",
     "stopped": "Predplatné služby {brand} bolo ukončené dňa {date}.",
     "noNew":   "Nové predplatné už neprijímame.",
-    "access":  "Už zaplatený prístup platil do konca predplateného obdobia, najneskôr do {date}.",
+    "access":  "Už zaplatený prístup zostal v platnosti do konca zaplateného obdobia.",
     "support": "Podpora:"
   }
 }
