@@ -33,14 +33,6 @@ onMounted(async () => {
   await store.ensureGame(route.params.id)
   if (!store.getById(route.params.id)) router.replace('/games')
 })
-
-const leaderboard = [
-  { rank: '1', user: 'stadiumKing',   score: 9840 },
-  { rank: '2', user: 'boot.boot',     score: 8920 },
-  { rank: '3', user: 'vermillion_7',  score: 8410 },
-  { rank: '4', user: 'northport_kk',  score: 7905 },
-  { rank: '5', user: 'you',           score: 7120, isYou: true },
-]
 </script>
 
 <template>
@@ -91,35 +83,24 @@ const leaderboard = [
               <AppIcon name="play" :size="28" :stroke="isF2 ? 'var(--color-text)' : '#1a1500'" />
             </RouterLink>
 
-            <!-- Bottom bar -->
-            <div class="gd-hero__screenshot-bottom" aria-hidden="true">
-              <div class="gd-hero__trending">
-                <AppIcon name="fire" :size="14" stroke="var(--color-secondary)" />
-                <span>{{ t('games.trendingToday') }}</span>
-              </div>
-            </div>
           </div>
 
           <!-- Info sidebar -->
           <div class="gd-hero__info">
             <div class="gd-hero__eyebrow">
               <span class="gd-hero__eyebrow-bar" aria-hidden="true" v-if="!isF2"></span>
-              {{ game.category }} · {{ t('games.singlePlayer') }}
+              {{ game.category }}
             </div>
 
             <h1 id="game-title" class="gd-hero__title">{{ game.title }}</h1>
 
-            <div class="gd-hero__stats" aria-label="Game statistics">
+            <div v-if="game.rating > 0" class="gd-hero__stats" aria-label="Game statistics">
               <div class="gd-hero__stat">
                 <div class="gd-hero__stat-label">{{ t('games.rating') }}</div>
                 <div class="gd-hero__stat-value">
                   <AppIcon name="star" :size="14" stroke="var(--color-accent)" />
                   {{ game.rating }}
                 </div>
-              </div>
-              <div class="gd-hero__stat">
-                <div class="gd-hero__stat-label">{{ t('games.plays') }}</div>
-                <div class="gd-hero__stat-value">{{ game.plays }}</div>
               </div>
             </div>
 
@@ -162,41 +143,13 @@ const leaderboard = [
       <div class="gd-about__inner">
         <div class="gd-about__main">
           <h2 class="gd-about__heading">{{ t('games.about') }}</h2>
-          <p class="gd-about__body">{{ game.description }} Long Range Legends is the spiritual successor to every garden-fence rebound shot you tried as a kid. Step up across increasing levels of difficulty — defensive walls, wind, and a goalkeeper who learns from every shot you take.</p>
+          <p class="gd-about__body">{{ game.description }}</p>
 
-          <h3 class="gd-about__sub-heading">{{ t('games.howToPlay') }}</h3>
-          <ul class="gd-about__controls" aria-label="Game controls">
-            <li>
-              <kbd class="gd-about__kbd">← / →</kbd>
-              <span>Move along the shooting line</span>
-            </li>
-            <li>
-              <kbd class="gd-about__kbd">🖱 Drag</kbd>
-              <span>Set power and curve</span>
-            </li>
-            <li>
-              <kbd class="gd-about__kbd">Space</kbd>
-              <span>Strike — or hold for finesse</span>
-            </li>
-          </ul>
+          <template v-if="game.instructions">
+            <h3 class="gd-about__sub-heading">{{ t('games.howToPlay') }}</h3>
+            <p class="gd-about__body">{{ game.instructions }}</p>
+          </template>
         </div>
-
-        <aside class="gd-aside" :aria-label="t('games.leaderboard')">
-          <div class="gd-aside__heading">{{ t('games.leaderboardToday') }}</div>
-          <ol class="gd-leaderboard">
-            <li
-              v-for="entry in leaderboard"
-              :key="entry.rank"
-              class="gd-leaderboard__row"
-              :class="{ 'gd-leaderboard__row--you': entry.isYou }"
-              :aria-label="`Rank ${entry.rank}: ${entry.user}, ${entry.score.toLocaleString()} points`"
-            >
-              <span class="gd-leaderboard__rank">{{ entry.rank }}</span>
-              <span class="gd-leaderboard__user">{{ entry.user }}{{ entry.isYou ? ' (you)' : '' }}</span>
-              <span class="gd-leaderboard__score">{{ entry.score.toLocaleString() }}</span>
-            </li>
-          </ol>
-        </aside>
       </div>
     </section>
 
@@ -492,7 +445,7 @@ const leaderboard = [
   max-width: var(--max-content-width);
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: 1fr;
   gap: 56px;
   align-items: start;
 }
@@ -562,67 +515,6 @@ const leaderboard = [
   border: 1px solid var(--color-line);
 }
 
-/* Aside / leaderboard */
-.gd-aside {
-  background: var(--color-surface);
-  border-radius: 14px;
-  border: 1px solid var(--color-line);
-  padding: 24px;
-}
-
-.gd-aside__heading {
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: 16px;
-}
-
-.gd-leaderboard {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.gd-leaderboard__row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--color-line);
-  color: var(--color-text);
-  gap: 12px;
-}
-
-.gd-leaderboard__row:last-child {
-  border-bottom: none;
-}
-
-.gd-leaderboard__row--you {
-  color: var(--color-accent);
-}
-
-.gd-leaderboard__rank {
-  width: 22px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  flex-shrink: 0;
-}
-
-.gd-leaderboard__user {
-  flex: 1;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.gd-leaderboard__score {
-  font-family: ui-monospace, monospace;
-  font-size: 14px;
-  font-weight: 700;
-}
 
 /* Related */
 .gd-related {

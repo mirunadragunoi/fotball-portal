@@ -20,10 +20,9 @@ function open() {
       <img
         v-if="article.image"
         :src="article.image"
-        :alt="article.title"
+        alt=""
         class="nc__img"
         loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
       />
       <div v-else class="nc__img-fallback" aria-hidden="true">
         <span class="nc__source-initial">{{ (article.source?.name || '?')[0] }}</span>

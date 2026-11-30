@@ -12,7 +12,7 @@ export const useGamesStore = defineStore('games', () => {
   const loaded = ref(false)
   const selectedPlatform = ref('all')
   const selectedCategory = ref('all')
-  const sortBy = ref('plays')
+  const sortBy = ref('rating')
   const selectedGame = ref(null)
 
   const platforms = ['all', 'html5', 'android']
@@ -135,7 +135,7 @@ export const useGamesStore = defineStore('games', () => {
   function resetFilters() {
     selectedPlatform.value = 'all'
     selectedCategory.value = 'all'
-    sortBy.value = 'plays'
+    sortBy.value = 'rating'
   }
 
   function clear() {

@@ -38,7 +38,7 @@ const isF2 = computed(() => brandStore.activeBrand === 'football2')
         </div>
 
         <!-- Rating chip -->
-        <div class="game-card__rating" aria-label="Rating">
+        <div v-if="game.rating > 0" class="game-card__rating" aria-label="Rating">
           <AppIcon name="star" :size="11" stroke="var(--color-accent)" />
           {{ game.rating }}
         </div>
@@ -52,7 +52,7 @@ const isF2 = computed(() => brandStore.activeBrand === 'football2')
           class="game-card__cat-tag"
           :style="{ background: `${game.color}22`, color: game.color }"
         >{{ game.category }}</span>
-        <span class="game-card__meta-rating">
+        <span v-if="game.rating > 0" class="game-card__meta-rating">
           <AppIcon name="star" :size="12" stroke="var(--color-accent)" />
           {{ game.rating }}
         </span>
@@ -65,12 +65,11 @@ const isF2 = computed(() => brandStore.activeBrand === 'football2')
       <!-- F1: category + plays row -->
       <div v-if="!isF2" class="game-card__meta">
         <span class="game-card__category">{{ game.category }}</span>
-        <span class="game-card__plays">{{ t('games.playsCount', { count: game.plays }) }}</span>
       </div>
 
       <!-- F2: plays + play button -->
       <div v-if="isF2" class="game-card__f2-footer">
-        <span class="game-card__plays-f2">{{ t('games.playsCount', { count: game.plays }) }}</span>
+        <span class="game-card__plays-f2"></span>
         <AuthLink
           :to="`/games/${game.id}`"
           class="game-card__play-btn"

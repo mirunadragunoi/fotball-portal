@@ -171,9 +171,7 @@ function formatDate(iso) {
             <!-- Title + meta -->
             <h1 class="vd-title">{{ video.title }}</h1>
             <div class="vd-meta">
-              <span>{{ t('videos.viewsCount', { count: video.views }) }}</span>
               <template v-if="video.publishedAt">
-                <span class="vd-meta__sep" aria-hidden="true">·</span>
                 <span>{{ formatDate(video.publishedAt) }}</span>
               </template>
               <span class="vd-meta__sep" aria-hidden="true">·</span>

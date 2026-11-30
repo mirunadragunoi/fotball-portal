@@ -54,6 +54,8 @@
     "history":  "History"
   },
   "hero": {
+    "loginPrompt": "Sign in to access the content.",
+    "loginCta": "Sign in",
     "eyebrow": {
       "kickoff":         "Tournament 2026 · {days} days to kickoff",
       "kickoffToday":    "Tournament 2026 · Kicks off today",
@@ -101,10 +103,10 @@
     "playGames":            "Play games",
     "watchVideos":          "Watch videos",
     "updatedDaily":         "Updated daily",
-    "eyebrowGames":         "{count} games · updated daily",
-    "eyebrowVideos":        "{count} videos · 8 categories",
-    "eyebrowGamesF2":       "{count} games · 6 categories",
-    "eyebrowVideosF2":      "{count} videos · updated daily",
+    "eyebrowGames":         "{count} games",
+    "eyebrowVideos":        "{count} videos",
+    "eyebrowGamesF2":       "{count} games",
+    "eyebrowVideosF2":      "{count} videos",
     "quickLinks":           "Quick links",
     "tilesChooseFrom":      "{count} to choose from",
     "editorialF1Eyebrow":   "Special · Tournament countdown",
@@ -510,7 +512,15 @@
     "privacy": "Privacy",
     "terms":   "Terms",
     "cookies": "Cookies",
-    "copy":    "© 2026 All rights reserved."
+    "copy":    "© 2026 All rights reserved.",
+    "operator": {
+      "heading":      "Service operator",
+      "registration": "Registration no.",
+      "vat":          "VAT no.",
+      "contact":      "Contact",
+      "subscription": "Subscription",
+      "cancellation": "Cancellation"
+    }
   },
   "a11y": {
     "openMenu":   "Open navigation menu",

@@ -54,11 +54,8 @@ export default {
     body: "Score goals in the lobby. Watch the matchday's wildest moments. Settle the debates in trivia. All in one app.",
     ctaPrimary: 'Start playing',
     ctaSecondary: 'How it works',
-    stats: [
-      { value: '17', labelKey: 'hero.f2.statTeams' },
-      { value: '5',  labelKey: 'hero.f2.statMatches' },
-      { value: '3',  labelKey: 'hero.f2.statGroups' },
-    ],
+    // Hero stats are computed from config/europeanCompetitions.js in
+    // brands/football2/components/AppHero.vue — never hardcode them here.
   },
 
   footer: {

@@ -1,6 +1,5 @@
 <script setup>
-import { computed, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { onMounted } from 'vue'
 import { getBrandKey } from '@/config/brand'
 import { useBrandStore } from '@/stores/brand'
 import { useAuthStore } from '@/stores/auth'
@@ -8,11 +7,8 @@ import { prefetchCatalog } from '@/composables/useCatalog'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
 
-const route = useRoute()
 const brandStore = useBrandStore()
 const authStore = useAuthStore()
-
-const isAuthPage = computed(() => Boolean(route.meta?.authPage))
 
 onMounted(() => {
   brandStore.loadBrand(getBrandKey())
@@ -31,7 +27,9 @@ onMounted(() => {
         <component :is="Component" :key="$route.path" />
       </Transition>
     </RouterView>
-    <AppFooter v-if="!isAuthPage" />
+    <!-- Rendered on every page, auth pages included: the footer carries the
+         operator identification, price and cancellation info (operatorInfo.js). -->
+    <AppFooter />
   </div>
 </template>
 

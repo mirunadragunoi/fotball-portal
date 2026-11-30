@@ -54,6 +54,8 @@
     "history":  "Historie"
   },
   "hero": {
+    "loginPrompt": "Přihlaste se pro přístup k obsahu.",
+    "loginCta": "Přihlásit se",
     "eyebrow": {
       "kickoff":         "Turnaj 2026 · do začátku zbývá {days} dní",
       "kickoffToday":    "Turnaj 2026 · Začíná dnes",
@@ -101,10 +103,10 @@
     "playGames":            "Hrát hry",
     "watchVideos":          "Sledovat videa",
     "updatedDaily":         "Aktualizováno denně",
-    "eyebrowGames":         "{count} her · aktualizováno denně",
-    "eyebrowVideos":        "{count} videí · 8 kategorií",
-    "eyebrowGamesF2":       "{count} her · 6 kategorií",
-    "eyebrowVideosF2":      "{count} videí · aktualizováno denně",
+    "eyebrowGames":         "{count} her",
+    "eyebrowVideos":        "{count} videí",
+    "eyebrowGamesF2":       "{count} her",
+    "eyebrowVideosF2":      "{count} videí",
     "quickLinks":           "Rychlé odkazy",
     "tilesChooseFrom":      "{count} na výběr",
     "editorialF1Eyebrow":   "Speciální · Odpočítávání",
@@ -504,7 +506,15 @@
     "privacy": "Soukromí",
     "terms":   "Podmínky",
     "cookies": "Cookies",
-    "copy":    "© 2026 Všechna práva vyhrazena."
+    "copy":    "© 2026 Všechna práva vyhrazena.",
+    "operator": {
+      "heading":      "Provozovatel služby",
+      "registration": "Registrační číslo",
+      "vat":          "DIČ",
+      "contact":      "Kontakt",
+      "subscription": "Předplatné",
+      "cancellation": "Zrušení"
+    }
   },
   "a11y": {
     "openMenu":   "Otevřít navigaci",

@@ -28,10 +28,9 @@ function open() {
       <img
         v-if="article.image"
         :src="article.image"
-        :alt="article.title"
+        alt=""
         class="ncf__img"
         loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
       />
       <div v-else class="ncf__img-fallback" aria-hidden="true">
         <span class="ncf__source-initial">{{ (article.source?.name || '?')[0] }}</span>

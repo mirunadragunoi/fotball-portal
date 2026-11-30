@@ -7,7 +7,9 @@ export const useNewsStore = defineStore('news', () => {
   const articles    = ref([])
   const total       = ref(0)
   const page        = ref(1)
-  const limit       = ref(20)
+  // 40, not 20: newsApi drops every non-football article (often more than half
+  // of a general-sport feed), so ask for more to keep a usable page.
+  const limit       = ref(40)
   const hasMore     = ref(false)
   const loading     = ref(false)
   const error       = ref(null)

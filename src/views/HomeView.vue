@@ -12,6 +12,9 @@ import AuthLink from '@/components/shared/AuthLink.vue'
 import { useLandingImages } from '@/composables/useLandingImages'
 import LiveNowWidget from '@/components/home/LiveNowWidget.vue'
 import NewsWidget from '@/components/news/NewsWidget.vue'
+import { useAuthStore } from '@/stores/auth'
+import { useGamesStore } from '@/stores/games'
+import { useVideosStore } from '@/stores/videos'
 
 const { t } = useI18n()
 const brandStore = useBrandStore()
@@ -40,18 +43,20 @@ watch(activeBrand, loadHero)
 // F2 editorial strip content
 const isF2 = computed(() => brandStore.activeBrand === 'football2')
 
-const f2Tiles = computed(() => [
-  { label: t('home.playGames'),   sub: t('home.tilesChooseFrom', { count: 124 }), color: '#00C853', icon: 'play-o', path: '/games' },
-  { label: t('home.watchVideos'), sub: t('home.updatedDaily'), color: '#2979FF', icon: 'play', path: '/videos' },
-])
-
-const leaderboard = [
-  { r: 1, n: 'mariella_b',  xp: 4820, you: false },
-  { r: 2, n: 'ezra.k',      xp: 4610, you: false },
-  { r: 3, n: 'you',         xp: 4480, you: true },
-  { r: 4, n: 'deon_22',     xp: 4205, you: false },
-  { r: 5, n: 'sofia.lions', xp: 3960, you: false },
-]
+// Tile subtitles show a count only when it is the real, loaded catalogue size
+// (logged-in users). Anonymous visitors see no number at all.
+const authStore = useAuthStore()
+const gamesStore = useGamesStore()
+const videosStore = useVideosStore()
+const f2Tiles = computed(() => {
+  const loggedIn = authStore.isAuthenticated
+  const games = loggedIn ? gamesStore.all.length : 0
+  const videos = loggedIn ? videosStore.all.length : 0
+  return [
+    { label: t('home.playGames'),   sub: games  ? t('home.tilesChooseFrom', { count: games })  : '', color: '#00C853', icon: 'play-o', path: '/games' },
+    { label: t('home.watchVideos'), sub: videos ? t('home.tilesChooseFrom', { count: videos }) : '', color: '#2979FF', icon: 'play',   path: '/videos' },
+  ]
+})
 </script>
 
 <template>
@@ -79,7 +84,7 @@ const leaderboard = [
             </div>
             <div>
               <div class="home-tile__label">{{ tile.label }}</div>
-              <div class="home-tile__sub">{{ tile.sub }}</div>
+              <div v-if="tile.sub" class="home-tile__sub">{{ tile.sub }}</div>
             </div>
           </AuthLink>
         </div>
@@ -143,38 +148,6 @@ const leaderboard = [
             <h2 class="home-editorial__headline home-editorial__headline--f2">{{ t('home.editorialF2Headline1') }}<br />{{ t('home.editorialF2Headline2') }}</h2>
             <p class="home-editorial__body">{{ t('home.editorialF2Body') }}</p>
             <AuthLink to="/videos" class="home-editorial__cta home-editorial__cta--f2">{{ t('home.editorialF2Cta') }}</AuthLink>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- F2 trophy/leaderboard strip -->
-    <section v-if="isF2" class="home-trophy" aria-label="Leaderboard feature">
-      <div class="home-trophy__inner">
-        <div class="home-trophy__card">
-          <div v-if="landing.trophyBg" class="home-trophy__bg" aria-hidden="true">
-            <img :src="landing.trophyBg" :alt="landing.trophyAlt" class="home-trophy__bg-img" loading="lazy" />
-            <div class="home-trophy__bg-overlay"></div>
-          </div>
-          <div class="home-trophy__blob" aria-hidden="true"></div>
-          <div class="home-trophy__left">
-            <div class="home-trophy__eyebrow">{{ t('home.trophyEyebrow') }}</div>
-            <h2 class="home-trophy__headline">{{ t('home.trophyHeadline1') }}<br />{{ t('home.trophyHeadline2') }}</h2>
-            <p class="home-trophy__body">{{ t('home.trophyBody') }}</p>
-            <button class="home-trophy__cta">{{ t('home.trophyCta') }}</button>
-          </div>
-          <div class="home-trophy__board" role="list" aria-label="Leaderboard">
-            <div
-              v-for="(row, i) in leaderboard"
-              :key="i"
-              class="home-trophy__row"
-              :class="{ 'home-trophy__row--you': row.you }"
-              role="listitem"
-            >
-              <div class="home-trophy__rank" :class="`home-trophy__rank--${i}`" :aria-label="`Rank ${row.r}`">{{ row.r }}</div>
-              <div class="home-trophy__name">{{ row.n }}</div>
-              <div class="home-trophy__xp">{{ row.xp.toLocaleString() }} <span class="home-trophy__xp-label">XP</span></div>
-            </div>
           </div>
         </div>
       </div>
@@ -394,179 +367,10 @@ const leaderboard = [
   background: var(--color-primary);
 }
 
-/* F2 trophy strip */
-.home-trophy {
-  padding: 64px var(--content-padding) 0;
-}
-
-.home-trophy__inner {
-  max-width: var(--max-content-width);
-  margin-inline: auto;
-}
-
-.home-trophy__card {
-  background: var(--color-text);
-  border-radius: 32px;
-  padding: 40px 48px;
-  color: #fff;
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 48px;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.home-trophy__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.home-trophy__bg-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.home-trophy__bg-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, rgba(16, 17, 42, 0.94) 0%, rgba(16, 17, 42, 0.82) 45%, rgba(16, 17, 42, 0.7) 100%);
-}
-
-.home-trophy__left,
-.home-trophy__board {
-  position: relative;
-  z-index: 1;
-}
-
-.home-trophy__blob {
-  position: absolute;
-  top: -80px;
-  right: -80px;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 196, 0, 0.2) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.home-trophy__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
-  color: var(--color-accent);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  width: fit-content;
-}
-
-.home-trophy__headline {
-  margin: 16px 0 12px;
-  font-family: var(--font-heading);
-  font-size: 44px;
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  color: #fff;
-}
-
-.home-trophy__body {
-  max-width: 360px;
-  color: rgba(255,255,255,0.75);
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.home-trophy__cta {
-  margin-top: 24px;
-  height: 48px;
-  padding: 0 22px;
-  border-radius: 24px;
-  background: var(--color-accent);
-  color: var(--color-text);
-  border: none;
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: var(--transition-default);
-}
-
-.home-trophy__cta:hover {
-  filter: brightness(1.08);
-}
-
-.home-trophy__board {
-  background: rgba(255,255,255,0.06);
-  border-radius: 20px;
-  padding: 8px;
-}
-
-.home-trophy__row {
-  display: grid;
-  grid-template-columns: 40px 1fr auto;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  color: rgba(255,255,255,0.85);
-}
-
-.home-trophy__row--you {
-  background: var(--color-primary);
-  color: #fff;
-}
-
-.home-trophy__rank {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 800;
-  color: #fff;
-}
-
-.home-trophy__rank--0 { background: #FFC400; color: var(--color-text); }
-.home-trophy__rank--1 { background: #C0C0C0; color: var(--color-text); }
-.home-trophy__rank--2 { background: #CD7F32; color: var(--color-text); }
-
-.home-trophy__name {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.home-trophy__xp {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.home-trophy__xp-label {
-  font-size: 11px;
-  opacity: 0.6;
-}
-
 @media (max-width: 1023px) {
   .home-tiles__grid { max-width: none; }
   .home-editorial__card { grid-template-columns: 1fr; }
   .home-editorial__image { display: none; }
-  .home-trophy__card { grid-template-columns: 1fr; }
-  .home-trophy__board { display: none; }
 }
 
 @media (max-width: 767px) {
@@ -575,8 +379,5 @@ const leaderboard = [
   .home-editorial { padding: 32px 16px; }
   .home-editorial__text { padding: 32px 24px; }
   .home-editorial__headline { font-size: 40px; }
-  .home-trophy { padding: 32px 16px 0; }
-  .home-trophy__card { padding: 28px 24px; border-radius: 24px; }
-  .home-trophy__headline { font-size: 32px; }
 }
 </style>

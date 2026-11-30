@@ -10,7 +10,7 @@ const props = defineProps({
   sortOptions:     { type: Array, default: () => [] }, // [{ value, label }]
   activePlatform:  { type: String, default: 'all' },
   activeCategory:  { type: String, default: 'all' },
-  activeSort:      { type: String, default: 'plays' },
+  activeSort:      { type: String, default: 'rating' },
 })
 
 const emit = defineEmits(['platform', 'category', 'sort'])

@@ -64,7 +64,7 @@ onMounted(() => {
             <div class="videos-hero-card__info">
               <span class="videos-hero-card__featured-tag">Featured</span>
               <h3 class="videos-hero-card__title">{{ store.featured[0].title }}</h3>
-              <p class="videos-hero-card__meta">{{ store.featured[0].duration }} · {{ store.featured[0].views }} views · {{ store.featured[0].category }}</p>
+              <p class="videos-hero-card__meta">{{ [store.featured[0].duration, store.featured[0].category].filter(Boolean).join(' · ') }}</p>
             </div>
           </RouterLink>
 
@@ -81,7 +81,7 @@ onMounted(() => {
             <div class="videos-hero-card__info videos-hero-card__info--small">
               <span class="videos-hero-card__cat-label">{{ video.category }}</span>
               <h3 class="videos-hero-card__title videos-hero-card__title--small">{{ video.title }}</h3>
-              <p class="videos-hero-card__meta">{{ video.duration }} · {{ video.views }} views</p>
+              <p v-if="video.duration" class="videos-hero-card__meta">{{ video.duration }}</p>
             </div>
           </RouterLink>
         </div>

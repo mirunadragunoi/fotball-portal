@@ -87,9 +87,7 @@ function formatDate(iso) {
       <AuthLink :to="`/videos/${video.id}`" class="video-card__title-link">
         <p class="video-card__title">{{ video.title }}</p>
       </AuthLink>
-      <div class="video-card__meta">
-        <span>{{ video.views }} views</span>
-        <span class="video-card__sep" aria-hidden="true">·</span>
+      <div v-if="video.publishedAt" class="video-card__meta">
         <span>{{ formatDate(video.publishedAt) }}</span>
       </div>
     </div>

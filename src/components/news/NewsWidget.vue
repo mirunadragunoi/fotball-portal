@@ -42,10 +42,9 @@ onMounted(() => {
           <img
             v-if="article.image"
             :src="article.image"
-            :alt="article.title"
+            alt=""
             class="nw__thumb"
             loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
           />
           <div v-else class="nw__thumb-fallback" aria-hidden="true">
             {{ (article.source?.name || '?')[0] }}

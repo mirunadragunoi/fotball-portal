@@ -31,7 +31,6 @@ const categoryOptions = computed(() =>
 )
 
 const sortOptions = [
-  { value: 'plays',   label: t('games.sortPlays') },
   { value: 'rating',  label: t('games.sortRating') },
   { value: 'alpha',   label: t('games.sortAlpha') },
   { value: 'newest',  label: t('games.sortNewest') },

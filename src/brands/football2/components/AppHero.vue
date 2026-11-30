@@ -6,16 +6,31 @@ import { useLandingImages } from '@/composables/useLandingImages'
 import AppIcon from '@/components/shared/AppIcon.vue'
 import AuthLink from '@/components/shared/AuthLink.vue'
 import { useGamesStore } from '@/stores/games'
+import { useAuthStore } from '@/stores/auth'
+import { getCompetitionsForBrand, getCompetitionsByTier } from '@/config/europeanCompetitions'
 
 const { t } = useI18n()
 const brandStore = useBrandStore()
 const gamesStore = useGamesStore()
-const config = computed(() => brandStore.config)
+const authStore = useAuthStore()
+const isAuthenticated = computed(() => authStore.isAuthenticated)
 const { images: landing } = useLandingImages()
 const previewGames = computed(() => gamesStore.featured.slice(0, 4))
 
+// Hero stats are derived from the curated competitions config, never typed by
+// hand, so the numbers always match what the portal actually covers.
+const heroStats = computed(() => {
+  const brand = brandStore.activeBrand
+  return [
+    { value: getCompetitionsForBrand(brand).length,              labelKey: 'hero.f2.statTeams' },
+    { value: getCompetitionsByTier('top5', brand).length,        labelKey: 'hero.f2.statMatches' },
+    { value: getCompetitionsByTier('european-cup', brand).length, labelKey: 'hero.f2.statGroups' },
+  ]
+})
+
 onMounted(() => {
-  gamesStore.loadGames()
+  // The catalogue endpoint needs an access code — only query it once logged in.
+  if (isAuthenticated.value) gamesStore.loadGames()
 })
 </script>
 
@@ -62,38 +77,45 @@ onMounted(() => {
 
           <!-- Trust strip -->
           <div class="f2-hero__trust" aria-label="Platform statistics">
-            <template v-for="(stat, i) in (config?.hero?.stats || [])" :key="i">
+            <template v-for="(stat, i) in heroStats" :key="stat.labelKey">
               <span>
                 <strong class="f2-hero__stat-value">{{ stat.value }}</strong>
-                {{ stat.labelKey ? t(stat.labelKey) : stat.label }}
+                {{ t(stat.labelKey) }}
               </span>
-              <span v-if="i < (config?.hero?.stats?.length || 0) - 1" class="f2-hero__trust-sep" aria-hidden="true"></span>
+              <span v-if="i < heroStats.length - 1" class="f2-hero__trust-sep" aria-hidden="true"></span>
             </template>
           </div>
         </div>
 
-        <!-- Right: phone mock -->
-        <div class="f2-hero__right" aria-hidden="true">
-          <div class="f2-hero__phone">
+        <!-- Right column.
+             Anonymous visitors get a neutral sign-in prompt only — no name, no
+             XP, no "games left", no challenge, no account state of any kind.
+             Logged-in users see real catalogue titles (no counters). -->
+        <div class="f2-hero__right">
+          <div v-if="!isAuthenticated" class="f2-hero__login-card">
+            <AppIcon name="play-o" :size="28" stroke="currentColor" />
+            <p class="f2-hero__login-text">{{ t('hero.loginPrompt') }}</p>
+            <RouterLink to="/login" class="f2-hero__login-cta">{{ t('hero.loginCta') }}</RouterLink>
+          </div>
+          <div v-else-if="previewGames.length" class="f2-hero__phone" aria-hidden="true">
             <div class="f2-hero__phone-screen">
               <div class="f2-hero__phone-notch"></div>
               <div class="f2-hero__phone-content">
-                <div class="f2-hero__phone-greeting">👋 Hey, Sam</div>
-                <div class="f2-hero__phone-sub">You have 3 daily games left</div>
-                <div class="f2-hero__phone-challenge">
-                  <div class="f2-hero__challenge-label">Daily challenge</div>
-                  <div class="f2-hero__challenge-title">Penalty Shootout · Best of 5</div>
-                  <div class="f2-hero__challenge-xp">+50 XP</div>
-                </div>
                 <div class="f2-hero__phone-grid">
                   <div
                     v-for="game in previewGames"
                     :key="game.id"
                     class="f2-hero__phone-game"
                   >
-                    <div class="f2-hero__phone-game-thumb" :style="{ background: `linear-gradient(135deg, ${game.color}, ${game.color}aa)` }"></div>
+                    <img
+                      v-if="game.thumbnail"
+                      :src="game.thumbnail"
+                      alt=""
+                      class="f2-hero__phone-game-thumb"
+                      loading="lazy"
+                    />
+                    <div v-else class="f2-hero__phone-game-thumb" :style="{ background: `linear-gradient(135deg, ${game.color}, ${game.color}aa)` }"></div>
                     <div class="f2-hero__phone-game-title">{{ game.title }}</div>
-                    <div class="f2-hero__phone-game-plays">{{ game.plays }} plays</div>
                   </div>
                 </div>
               </div>
@@ -347,56 +369,6 @@ onMounted(() => {
   padding: 36px 12px 12px;
 }
 
-.f2-hero__phone-greeting {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--color-text);
-}
-
-.f2-hero__phone-sub {
-  margin-top: 3px;
-  font-size: 10px;
-  color: var(--color-text-secondary);
-}
-
-.f2-hero__phone-challenge {
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--color-red), #C2185B);
-  color: #fff;
-}
-
-.f2-hero__challenge-label {
-  font-family: var(--font-body);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-
-.f2-hero__challenge-title {
-  margin-top: 5px;
-  font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.f2-hero__challenge-xp {
-  margin-top: 10px;
-  display: inline-flex;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.22);
-  font-family: var(--font-body);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
 .f2-hero__phone-grid {
   margin-top: 10px;
   display: grid;
@@ -412,9 +384,52 @@ onMounted(() => {
 }
 
 .f2-hero__phone-game-thumb {
-  height: 44px;
+  display: block;
+  width: 100%;
+  height: 72px;
+  object-fit: cover;
   border-radius: 6px;
 }
+
+/* Neutral sign-in prompt for anonymous visitors */
+.f2-hero__login-card {
+  width: 100%;
+  max-width: 320px;
+  padding: 32px 28px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.f2-hero__login-text {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.f2-hero__login-cta {
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.f2-hero__login-cta:hover { filter: brightness(0.95); }
 
 .f2-hero__phone-game-title {
   margin-top: 5px;
@@ -425,11 +440,6 @@ onMounted(() => {
   color: var(--color-text);
 }
 
-.f2-hero__phone-game-plays {
-  margin-top: 2px;
-  font-size: 8px;
-  color: var(--color-text-secondary);
-}
 
 @media (max-width: 1023px) {
   .f2-hero__card {
@@ -438,8 +448,11 @@ onMounted(() => {
   .f2-hero__inner {
     grid-template-columns: 1fr;
   }
-  .f2-hero__right {
+  .f2-hero__phone {
     display: none;
+  }
+  .f2-hero__right {
+    justify-content: flex-start;
   }
 }
 

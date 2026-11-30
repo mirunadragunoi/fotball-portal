@@ -54,6 +54,8 @@
     "history":  "Histoire"
   },
   "hero": {
+    "loginPrompt": "Connectez-vous pour accéder au contenu.",
+    "loginCta": "Se connecter",
     "eyebrow": {
       "kickoff":         "Tournoi 2026 · J-{days} avant le coup d'envoi",
       "kickoffToday":    "Tournoi 2026 · Coup d'envoi aujourd'hui",
@@ -101,10 +103,10 @@
     "playGames":            "Jouer",
     "watchVideos":          "Regarder les vidéos",
     "updatedDaily":         "Mis à jour chaque jour",
-    "eyebrowGames":         "{count} jeux · mis à jour chaque jour",
-    "eyebrowVideos":        "{count} vidéos · 8 catégories",
-    "eyebrowGamesF2":       "{count} jeux · 6 catégories",
-    "eyebrowVideosF2":      "{count} vidéos · mis à jour chaque jour",
+    "eyebrowGames":         "{count} jeux",
+    "eyebrowVideos":        "{count} vidéos",
+    "eyebrowGamesF2":       "{count} jeux",
+    "eyebrowVideosF2":      "{count} vidéos",
     "quickLinks":           "Liens rapides",
     "tilesChooseFrom":      "{count} au choix",
     "editorialF1Eyebrow":   "Spécial · Compte à rebours du tournoi",
@@ -510,7 +512,15 @@
     "privacy": "Confidentialité",
     "terms":   "Conditions",
     "cookies": "Cookies",
-    "copy":    "© 2026 Tous droits réservés."
+    "copy":    "© 2026 Tous droits réservés.",
+    "operator": {
+      "heading":      "Opérateur du service",
+      "registration": "N° d'immatriculation",
+      "vat":          "N° TVA",
+      "contact":      "Contact",
+      "subscription": "Abonnement",
+      "cancellation": "Résiliation"
+    }
   },
   "a11y": {
     "openMenu":   "Ouvrir le menu de navigation",

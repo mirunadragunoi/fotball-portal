@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useBrandStore } from '@/stores/brand'
 import { setLocale, availableLocales } from '@/i18n/index.js'
 import { getCountryKey } from '@/config/brand'
+import { getOperatorInfo } from '@/config/operatorInfo'
 import brandFooterLogo from '@brand/assets/logo-footer.svg'
 
 const { t, locale } = useI18n()
@@ -15,6 +16,10 @@ const showLangSwitcher = computed(() => availableLocales.length > 1)
 function onLangChange(e) {
   setLocale(e.target.value)
 }
+
+// Operator identity, price and cancellation — legally required to be visible on
+// every page for markets that have an entry in config/operatorInfo.js.
+const operator = computed(() => getOperatorInfo(brandStore.activeBrand, getCountryKey()))
 
 // Unsubscribe link is enabled only where the SMS-based unsubscribe flow applies.
 const UNSUBSCRIBE_COUNTRIES = new Set(['CZ', 'SK'])
@@ -72,6 +77,31 @@ const legalLinks = computed(() => {
         </nav>
 
       </div>
+
+      <!-- Operator identification + price + cancellation (per market) -->
+      <section v-if="operator" class="app-footer__operator" :aria-label="t('footer.operator.heading')">
+        <p class="app-footer__operator-line app-footer__operator-company">
+          <strong>{{ operator.company }}</strong>
+        </p>
+        <p class="app-footer__operator-line">{{ operator.address }}</p>
+        <p class="app-footer__operator-line">
+          {{ t('footer.operator.registration') }}: {{ operator.registration }}
+          <span aria-hidden="true"> · </span>
+          {{ t('footer.operator.vat') }}: {{ operator.vat }}
+        </p>
+        <p class="app-footer__operator-line">
+          {{ t('footer.operator.contact') }}:
+          <a :href="`mailto:${operator.email}`" class="app-footer__operator-link">{{ operator.email }}</a>
+          <span aria-hidden="true"> · </span>
+          {{ operator.phone }}
+        </p>
+        <p class="app-footer__operator-line app-footer__operator-key app-footer__operator-price">
+          {{ t('footer.operator.subscription') }}: <strong>{{ operator.price }}</strong>
+        </p>
+        <p class="app-footer__operator-line app-footer__operator-key">
+          {{ t('footer.operator.cancellation') }}: <strong>{{ operator.cancellation }}</strong>
+        </p>
+      </section>
 
       <!-- Bottom bar -->
       <div class="app-footer__bottom">
@@ -196,6 +226,36 @@ const legalLinks = computed(() => {
 }
 
 .app-footer--f2 .app-footer__legal-link:hover { color: #fff; }
+
+/* Operator block */
+.app-footer__operator {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.app-footer--f2 .app-footer__operator {
+  border-top-color: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.75);
+}
+
+.app-footer__operator-line { margin: 0; }
+
+.app-footer__operator-company,
+.app-footer__operator-key { color: var(--color-text); }
+
+.app-footer--f2 .app-footer__operator-company,
+.app-footer--f2 .app-footer__operator-key { color: #fff; }
+
+.app-footer__operator-price { margin-top: 8px; }
+
+.app-footer__operator-link {
+  color: inherit;
+  text-decoration: underline;
+}
 
 /* Bottom bar */
 .app-footer__bottom {

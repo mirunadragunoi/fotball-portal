@@ -107,8 +107,7 @@ function goBack() {
     <!-- HUD bottom bar -->
     <div class="game-play__hud game-play__hud--bottom">
       <div class="game-play__stats" aria-label="Game stats">
-        <span><AppIcon name="star" :size="13" stroke="var(--color-accent)" /> {{ game.rating }}</span>
-        <span>{{ t('games.playsCount', { count: game.plays }) }}</span>
+        <span v-if="game.rating > 0"><AppIcon name="star" :size="13" stroke="var(--color-accent)" /> {{ game.rating }}</span>
         <span v-if="game.duration !== '—'">
           <AppIcon name="clock" :size="13" /> {{ game.duration }}
         </span>

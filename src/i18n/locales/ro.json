@@ -54,6 +54,8 @@
     "history":  "Istorie"
   },
   "hero": {
+    "loginPrompt": "Autentifică-te pentru a accesa conținutul.",
+    "loginCta": "Autentificare",
     "eyebrow": {
       "kickoff":         "Turneul 2026 · {days} zile până la start",
       "kickoffToday":    "Turneul 2026 · Începe astăzi",
@@ -101,10 +103,10 @@
     "playGames":            "Joacă jocuri",
     "watchVideos":          "Urmărește videoclipuri",
     "updatedDaily":         "Actualizate zilnic",
-    "eyebrowGames":         "{count} jocuri · actualizate zilnic",
-    "eyebrowVideos":        "{count} videoclipuri · 8 categorii",
-    "eyebrowGamesF2":       "{count} jocuri · 6 categorii",
-    "eyebrowVideosF2":      "{count} videoclipuri · actualizate zilnic",
+    "eyebrowGames":         "{count} jocuri",
+    "eyebrowVideos":        "{count} videoclipuri",
+    "eyebrowGamesF2":       "{count} jocuri",
+    "eyebrowVideosF2":      "{count} videoclipuri",
     "quickLinks":           "Linkuri rapide",
     "tilesChooseFrom":      "{count} de ales",
     "editorialF1Eyebrow":   "Special · Numărătoare inversă",
@@ -510,7 +512,15 @@
     "privacy": "Confidențialitate",
     "terms":   "Termeni",
     "cookies": "Cookies",
-    "copy":    "© 2026 Toate drepturile rezervate."
+    "copy":    "© 2026 Toate drepturile rezervate.",
+    "operator": {
+      "heading":      "Operatorul serviciului",
+      "registration": "Număr de înregistrare",
+      "vat":          "Cod TVA",
+      "contact":      "Contact",
+      "subscription": "Abonament",
+      "cancellation": "Anulare"
+    }
   },
   "a11y": {
     "openMenu":   "Deschide meniu navigare",
