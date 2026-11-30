@@ -576,5 +576,12 @@
       "error_blocked":        "Nu putem procesa cereri de dezabonare de la această conexiune. Încercați din altă rețea sau contactați-ne.",
       "recaptcha_error":      "Verificarea reCAPTCHA a eșuat. Vă rugăm încercați din nou."
     }
+  },
+  "serviceNotice": {
+    "title":   "Serviciul de abonament a fost oprit",
+    "stopped": "Serviciul de abonament {brand} a fost oprit la data de {date}.",
+    "noNew":   "Nu se mai acceptă abonări noi.",
+    "access":  "Accesul deja plătit a rămas valabil până la expirarea perioadei plătite, cel târziu până la {date}.",
+    "support": "Suport:"
   }
 }

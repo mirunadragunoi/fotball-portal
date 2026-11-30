@@ -5,6 +5,9 @@ import { useBrandStore } from '@/stores/brand'
 import { useAuth } from '@/composables/useAuth'
 import { sanitizeAccessCodeInput } from '@/utils/accessCode'
 import { DEMO_ACCESS_CODE } from '@/config/auth'
+import { getCountryKey } from '@/config/brand'
+import { isSignupClosed } from '@/config/serviceNotices'
+import ServiceClosedBanner from '@/components/shared/ServiceClosedBanner.vue'
 
 const { t } = useI18n()
 const brandStore = useBrandStore()
@@ -17,6 +20,8 @@ const submitting = ref(false)
 const config = computed(() => brandStore.config)
 const isF2 = computed(() => brandStore.activeBrand === 'football2')
 const showDemoHint = import.meta.env.DEV
+// Discontinued markets accept no new subscriptions — hide the sign-up link.
+const signupClosed = computed(() => isSignupClosed(brandStore.activeBrand, getCountryKey()))
 
 onMounted(() => {
   ensureHydrated()
@@ -48,6 +53,7 @@ const errorMessage = computed(() =>
 
 <template>
   <div class="auth-page" :class="{ 'auth-page--f2': isF2 }">
+    <ServiceClosedBanner class="auth-page__notice" />
     <div class="auth-page__card">
       <RouterLink to="/" class="auth-page__brand">
         {{ config?.displayName }}
@@ -84,7 +90,7 @@ const errorMessage = computed(() =>
         </button>
       </form>
 
-      <p class="auth-page__footer">
+      <p v-if="!signupClosed" class="auth-page__footer">
         {{ t('auth.noAccount') }}
         <button type="button" class="auth-page__link" @click="goToSignup($route.query.redirect)">
           {{ t('auth.signupLink') }}
@@ -99,12 +105,20 @@ const errorMessage = computed(() =>
   min-height: 100dvh;
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 24px;
   padding: 48px var(--content-padding);
   background: var(--color-bg);
 }
 
 .auth-page--f2 {
   background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-soft, #edeef2) 100%);
+}
+
+.auth-page .auth-page__notice {
+  width: 100%;
+  max-width: 640px;
+  padding: 0;
 }
 
 .auth-page__card {

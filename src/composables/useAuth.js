@@ -3,6 +3,7 @@ import { useAuthStore } from '@/stores/auth'
 import { prefetchCatalog } from '@/composables/useCatalog'
 import { getBrandKey, getCountryKey } from '@/config/brand'
 import { getSubscribeLandingUrl } from '@/config/landingUrls'
+import { isSignupClosed } from '@/config/serviceNotices'
 
 export function useAuth() {
   const authStore = useAuthStore()
@@ -34,6 +35,9 @@ export function useAuth() {
   }
 
   function goToSignup(redirectTo) {
+    // Discontinued market (config/serviceNotices.js): no new subscriptions —
+    // never send anyone to a carrier landing or the internal phone form.
+    if (isSignupClosed(getBrandKey(), getCountryKey())) return
     // Active brand × country may have an external carrier landing page —
     // prefer it over the internal phone form. Falls back to /signup when
     // no mapping exists (e.g. GB on either brand).

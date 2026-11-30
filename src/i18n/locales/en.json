@@ -576,5 +576,12 @@
       "error_blocked":        "We cannot process unsubscribe requests from this connection. Please try from another network, or contact us.",
       "recaptcha_error":      "reCAPTCHA verification failed. Please try again."
     }
+  },
+  "serviceNotice": {
+    "title":   "Subscription service discontinued",
+    "stopped": "The {brand} subscription service was discontinued on {date}.",
+    "noNew":   "New subscriptions are no longer accepted.",
+    "access":  "Access already paid for remained valid until the end of the paid period, at the latest until {date}.",
+    "support": "Support:"
   }
 }

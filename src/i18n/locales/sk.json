@@ -576,5 +576,12 @@
     "errorTitle":    "Prihlásenie zlyhalo",
     "errorFallback": "Odkaz mohol vypršať. Prihláste sa prosím manuálne.",
     "goToLogin":     "Prejsť na prihlásenie"
+  },
+  "serviceNotice": {
+    "title":   "Predplatné bolo ukončené",
+    "stopped": "Predplatné služby {brand} bolo ukončené dňa {date}.",
+    "noNew":   "Nové predplatné už neprijímame.",
+    "access":  "Už zaplatený prístup platil do konca predplateného obdobia, najneskôr do {date}.",
+    "support": "Podpora:"
   }
 }

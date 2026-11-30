@@ -12,6 +12,7 @@ import AuthLink from '@/components/shared/AuthLink.vue'
 import { useLandingImages } from '@/composables/useLandingImages'
 import LiveNowWidget from '@/components/home/LiveNowWidget.vue'
 import NewsWidget from '@/components/news/NewsWidget.vue'
+import ServiceClosedBanner from '@/components/shared/ServiceClosedBanner.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useGamesStore } from '@/stores/games'
 import { useVideosStore } from '@/stores/videos'
@@ -61,6 +62,9 @@ const f2Tiles = computed(() => {
 
 <template>
   <main>
+    <!-- Discontinued-service notice (markets listed in config/serviceNotices.js) -->
+    <ServiceClosedBanner />
+
     <!-- Dynamic brand hero -->
     <component :is="HeroComponent" v-if="HeroComponent" />
 

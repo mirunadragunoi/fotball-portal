@@ -576,5 +576,12 @@
     "errorTitle":    "Logowanie nie powiodło się",
     "errorFallback": "Link mógł wygasnąć. Zaloguj się ręcznie.",
     "goToLogin":     "Przejdź do logowania"
+  },
+  "serviceNotice": {
+    "title":   "Subskrypcja została zakończona",
+    "stopped": "Usługa subskrypcji {brand} została zakończona {date}.",
+    "noNew":   "Nie przyjmujemy już nowych subskrypcji.",
+    "access":  "Opłacony dostęp obowiązywał do końca opłaconego okresu, najpóźniej do {date}.",
+    "support": "Pomoc:"
   }
 }
