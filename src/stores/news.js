@@ -16,6 +16,12 @@ export const useNewsStore = defineStore('news', () => {
   const lastFetched = ref(null)
   const sourceFilter = ref(null)   // null = all, 'bbc' | 'sky' | 'espn'
   const language = ref(null)       // null = all feed languages; else 'en'|'ro'|'pl'|'sk'|'cs'
+  // Whether this portal has news at all — drives the News nav entry and the
+  // homepage widget. 'unknown' until the first default (all-languages, page 1)
+  // response; the section stays hidden until it is confirmed 'available'.
+  const availability = ref('unknown') // 'unknown' | 'available' | 'empty'
+  const newsAvailable = computed(() => availability.value === 'available')
+  let availabilityPromise = null
 
   const authStore = useAuthStore()
   const creds = computed(() => authStore.getAuthQuery() || {})
@@ -54,6 +60,13 @@ export const useNewsStore = defineStore('news', () => {
       } else {
         articles.value = result.articles
       }
+      // Only the default view (no language filter, first page) decides whether
+      // the portal has news: a single language with no feed must not hide the
+      // section. Backend `empty: true` hides it; so does a first page left with
+      // nothing after the football-only filter in newsApi.
+      if (!language.value && (options.page || 1) === 1) {
+        availability.value = result.empty || result.articles.length === 0 ? 'empty' : 'available'
+      }
       total.value    = result.total
       page.value     = result.page
       hasMore.value  = result.hasMore
@@ -63,6 +76,33 @@ export const useNewsStore = defineStore('news', () => {
     } finally {
       loading.value = false
     }
+  }
+
+  // One shared check for the header + homepage. Uses the default view so it
+  // agrees with the rule in fetchNews. Never throws.
+  function checkAvailability() {
+    if (availability.value !== 'unknown') return Promise.resolve(newsAvailable.value)
+    if (!availabilityPromise) {
+      availabilityPromise = getNews(creds.value, { limit: limit.value, page: 1 })
+        .then((result) => {
+          availability.value = result.empty || result.articles.length === 0 ? 'empty' : 'available'
+          // Seed the list for the widget if nothing else has loaded yet.
+          if (!articles.value.length && !language.value && availability.value === 'available') {
+            articles.value = result.articles
+            total.value = result.total
+            page.value = result.page
+            hasMore.value = result.hasMore
+            lastFetched.value = new Date()
+          }
+          return newsAvailable.value
+        })
+        .catch(() => {
+          // Network/API failure: keep the section hidden, allow a later retry.
+          availabilityPromise = null
+          return false
+        })
+    }
+    return availabilityPromise
   }
 
   async function loadMore() {
@@ -97,6 +137,9 @@ export const useNewsStore = defineStore('news', () => {
     lastFetched,
     sourceFilter,
     language,
+    availability,
+    newsAvailable,
+    checkAvailability,
     fetchNews,
     loadMore,
     setSource,

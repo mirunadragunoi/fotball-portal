@@ -13,6 +13,7 @@ import { useGamesStore } from '@/stores/games'
 import { useVideosStore } from '@/stores/videos'
 import { useLiveScoreStore } from '@/stores/livescore'
 import LiveBadge from '@/components/livescore/LiveBadge.vue'
+import { useNewsStore } from '@/stores/news'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -36,6 +37,11 @@ function closeMobile() {
   mobileOpen.value = false
 }
 
+// News is listed only once the backend confirms this portal has news
+// (store.checkAvailability — hidden on `empty: true`).
+const newsStore = useNewsStore()
+newsStore.checkAvailability()
+
 // Always derive label from i18n — brand config labels are English-only fallbacks
 const navItems = computed(() =>
   filterVisibleNav(
@@ -49,7 +55,9 @@ const navItems = computed(() =>
       { key: 'trivia',       path: '/trivia' },
       { key: 'games',        path: '/games' },
       { key: 'videos',       path: '/videos' },
-    ]).map(item => ({ ...item, label: t(`nav.${item.key}`) }))
+    ])
+      .filter(item => item.key !== 'news' || newsStore.newsAvailable)
+      .map(item => ({ ...item, label: t(`nav.${item.key}`) }))
   )
 )
 

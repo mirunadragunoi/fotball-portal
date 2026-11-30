@@ -120,6 +120,9 @@ export async function getNews(_creds, { limit = 20, page = 1, source, langs } = 
     .map(normalize)
   return {
     articles,
+    // Backend sets `empty: true` when the portal has no news to show at all
+    // (e.g. a market with no football feed). Callers hide the News section.
+    empty:    Boolean(payload?.empty),
     total:    payload?.total ?? 0,
     page:     payload?.page ?? page,
     limit:    payload?.limit ?? limit,

@@ -13,6 +13,7 @@ import { useLandingImages } from '@/composables/useLandingImages'
 import LiveNowWidget from '@/components/home/LiveNowWidget.vue'
 import NewsWidget from '@/components/news/NewsWidget.vue'
 import ServiceClosedBanner from '@/components/shared/ServiceClosedBanner.vue'
+import { useNewsStore } from '@/stores/news'
 import { useAuthStore } from '@/stores/auth'
 import { useGamesStore } from '@/stores/games'
 import { useVideosStore } from '@/stores/videos'
@@ -43,6 +44,10 @@ watch(activeBrand, loadHero)
 
 // F2 editorial strip content
 const isF2 = computed(() => brandStore.activeBrand === 'football2')
+
+// News block only when the backend confirms there is news (not `empty: true`).
+const newsStore = useNewsStore()
+newsStore.checkAvailability()
 
 // Tile subtitles show a count only when it is the real, loaded catalogue size
 // (logged-in users). Anonymous visitors see no number at all.
@@ -103,7 +108,7 @@ const f2Tiles = computed(() => {
     <HomeShowcase />
 
     <!-- News widget -->
-    <section class="home-news" aria-label="Football News">
+    <section v-if="newsStore.newsAvailable" class="home-news" aria-label="Football News">
       <div class="home-news__inner">
         <NewsWidget :limit="5" />
       </div>
