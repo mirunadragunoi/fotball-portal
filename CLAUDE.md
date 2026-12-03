@@ -216,6 +216,17 @@ Triggered by a journalist complaint (possible ČTÚ / ČOI / ÚOOÚ escalation).
 - Typo fixed: "officiálních afiliací" → "oficiálních afiliací" (CZ) and the SK equivalent.
 - **Goal Plaza × CZ subscription discontinued** — billing stopped **2026-10-01**. Paid access ran to the end of each paid period — **no end date is shown**: billing retries pushed some access past 8 Oct (to late October), and a fixed date contradicted support's answers to customers. `src/config/serviceNotices.js` (`brand × country`) drives: the permanent `ServiceClosedBanner` (`components/shared/`, i18n `serviceNotice.*`, past tense) on Home (top of `<main>`) and `/login`; and **sign-up closure** — the `/login` "Sign up" link is hidden, `goToSignup()` is a no-op, and the router guard sends `/signup` to `/login`. Don't just delete the `landingUrls.js` mapping to "close" a market: `goToSignup` would then fall back to the internal `/signup` form. Nation Foot × CZ is deliberately untouched. The operator footer (incl. the 99 Kč price line) stays on purpose.
 
+### Own HTML5 games catalogue v1.2 (2026-12, branch `feature/html5-v1.2-games`)
+
+All licensed games (10 HTML5 + 17 Android) on Nation Foot (portal 80) and Goal Plaza (portal 81) are replaced by 20 own HTML5 football games (catalogue `jocuri_html`, release v1.2). `/football/products` now returns **only type 1** for games — 0 Android. Videos unchanged. DB work is done in RVDPlatform, not here; **deploy only after the games are live on both portals in the DB.**
+
+- Game files: `https://media.rvdhub.com/games4/<code>/<slug>.html`, all portrait. Poster 480x480 in `banner_small`/`icon_small` (`icon_large` is NULL — `thumbnailUrl()` already falls through). Titles stay **English** in every locale; descriptions come translated from the API.
+- `featuredSamples.js` `SAMPLE_GAMES` = Sand Volley / Valley Cup / Twelve Yards / Cage Duel. **Their `id` is a placeholder (the product code) until the real `store.product.id`s are known** — see the TODO there; don't deploy with placeholders.
+- Game filters are **data-driven** (`games` store `platformCounts` / `availablePlatforms`): no platform option with 0 games, platform bar hidden with ≤1 real platform, category pills hidden with ≤1 category, and a selected platform/category that no longer exists falls back to `'all'`. Android support stays in the code.
+- `GamePlayView`: for `games4/` URLs only, `?lang=<UI locale>` is appended to the iframe src (games also read `document.referrer`). **Never** put `referrerpolicy="no-referrer"` on that iframe.
+- Posters have the title lettered into the art: `GameCard` thumbnails are **square** (no 16:10 crop), the poster platform badge shows only for non-HTML5 (it covered the title), the detail hero shows the whole poster (`contain` over a blurred copy), and the Goal Plaza hero phone tiles are square.
+- Games subtitles no longer promise Android (base + both brands, all locales).
+
 ### CZ market on Nation Foot — added 2026-08-27
 - `football1.countries` is now `['UK', 'SK', 'PL', 'CZ']`; Nation Foot serves the Czech market from `cz.nationfoot.com` (subdomain `cz.` → `CZ` was already in `countries.js`, shared with Goal Plaza).
 - No new locale needed: the `cz` base locale and the `src/brands/football1/i18n/locales/cz.json` override already existed and are key-complete. Czech UI copy, `Europe/Prague` kickoffs and the `cz→cs-CZ` date fallback all came for free.

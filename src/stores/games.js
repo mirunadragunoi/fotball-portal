@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { PRODUCT_TYPES, GAME_PRODUCT_TYPES, isGameProductType } from '@/config/api'
 import * as footballApi from '@/services/footballApi'
 import { mapProductToGame } from '@/utils/productMapper'
@@ -20,6 +20,35 @@ export const useGamesStore = defineStore('games', () => {
   const categories = computed(() => {
     const cats = [...new Set(all.value.map((g) => g.category).filter(Boolean))]
     return ['all', ...cats]
+  })
+
+  // Games per real platform. Android support stays in the code even when the
+  // catalogue has none (since the HTML5 v1.2 swap the API returns 0 Android).
+  const platformCounts = computed(() => ({
+    html5:   all.value.filter((g) => g.productType === PRODUCT_TYPES.html).length,
+    android: all.value.filter((g) => g.productType === PRODUCT_TYPES.android).length,
+  }))
+
+  // Platforms that actually have games, in display order.
+  const availablePlatforms = computed(() =>
+    platforms.filter((p) => p !== 'all' && platformCounts.value[p] > 0)
+  )
+
+  function isValidPlatform(p) {
+    return p === 'all' || availablePlatforms.value.includes(p)
+  }
+
+  function isValidCategory(c) {
+    return c === 'all' || categories.value.includes(c)
+  }
+
+  // A selection that no longer exists in the data (e.g. 'android' kept in
+  // state from an older catalogue) silently falls back to 'all'. Only once the
+  // catalogue is loaded — an empty list must not wipe a valid choice.
+  watch([availablePlatforms, categories, loaded], () => {
+    if (!loaded.value) return
+    if (!isValidPlatform(selectedPlatform.value)) selectedPlatform.value = 'all'
+    if (!isValidCategory(selectedCategory.value)) selectedCategory.value = 'all'
   })
 
   const filtered = computed(() => {
@@ -127,8 +156,12 @@ export const useGamesStore = defineStore('games', () => {
   }
 
   function setFilters({ platform, category, sort }) {
-    if (platform !== undefined) selectedPlatform.value = platform
-    if (category !== undefined) selectedCategory.value = category
+    if (platform !== undefined) {
+      selectedPlatform.value = !loaded.value || isValidPlatform(platform) ? platform : 'all'
+    }
+    if (category !== undefined) {
+      selectedCategory.value = !loaded.value || isValidCategory(category) ? category : 'all'
+    }
     if (sort !== undefined) sortBy.value = sort
   }
 
@@ -156,6 +189,8 @@ export const useGamesStore = defineStore('games', () => {
     sortBy,
     selectedGame,
     platforms,
+    platformCounts,
+    availablePlatforms,
     categories,
     getBySlug,
     getById,

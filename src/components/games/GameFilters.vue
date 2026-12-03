@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FilterBar from '@/components/shared/FilterBar.vue'
 import { useGamesStore } from '@/stores/games'
-import { PRODUCT_TYPES } from '@/config/api'
 
 const { t } = useI18n()
 const store = useGamesStore()
@@ -16,19 +15,29 @@ const categoryColors = {
   Card:     '#7C4DFF',
 }
 
-const platformOptions = computed(() => [
-  { value: 'all',     label: t('games.filterAll'),    count: store.all.length },
-  { value: 'html5',   label: t('games.filterHtml5'),  count: store.all.filter(g => g.productType === PRODUCT_TYPES.html).length },
-  { value: 'android', label: t('games.filterAndroid'), count: store.all.filter(g => g.productType === PRODUCT_TYPES.android).length },
-])
+const PLATFORM_LABEL_KEYS = { html5: 'games.filterHtml5', android: 'games.filterAndroid' }
 
-const categoryOptions = computed(() =>
-  store.categories.map(c => ({
+// Data-driven: a platform with 0 games is never offered ("Android (0)"), and
+// with a single real platform there is nothing to choose — the bar is hidden
+// (FilterBar skips an empty list).
+const platformOptions = computed(() => {
+  const available = store.availablePlatforms
+  if (available.length <= 1) return []
+  return [
+    { value: 'all', label: t('games.filterAll'), count: store.all.length },
+    ...available.map(p => ({ value: p, label: t(PLATFORM_LABEL_KEYS[p]), count: store.platformCounts[p] })),
+  ]
+})
+
+// Hidden when there is a single category besides "all" (e.g. only "HTML5").
+const categoryOptions = computed(() => {
+  if (store.categories.length <= 2) return []
+  return store.categories.map(c => ({
     value: c,
     label: c === 'all' ? t('games.filterAll') : c,
     color: c === 'all' ? null : categoryColors[c] || null,
   }))
-)
+})
 
 const sortOptions = [
   { value: 'rating',  label: t('games.sortRating') },

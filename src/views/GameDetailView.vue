@@ -54,6 +54,12 @@ onMounted(async () => {
           <div class="gd-hero__screenshot" :class="{ 'gd-hero__screenshot--f2': isF2 }">
             <img
               :src="game.thumbnail"
+              alt=""
+              aria-hidden="true"
+              class="gd-hero__screenshot-backdrop"
+            />
+            <img
+              :src="game.thumbnail"
               :alt="`${game.title} gameplay screenshot`"
               class="gd-hero__screenshot-img"
             />
@@ -224,9 +230,23 @@ onMounted(async () => {
 }
 
 .gd-hero__screenshot-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Whole poster visible whatever its shape (posters are square 480x480). */
+  object-fit: contain;
+}
+
+.gd-hero__screenshot-backdrop {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: blur(24px) saturate(1.2);
+  transform: scale(1.15);
+  opacity: 0.6;
 }
 
 .gd-hero__screenshot-overlay {

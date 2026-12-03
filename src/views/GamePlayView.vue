@@ -6,7 +6,7 @@ import { useGamesStore } from '@/stores/games'
 import { useBrandStore } from '@/stores/brand'
 import AppIcon from '@/components/shared/AppIcon.vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const store = useGamesStore()
@@ -15,6 +15,26 @@ const brandStore = useBrandStore()
 const game = computed(() => store.getById(route.params.id))
 const isF2 = computed(() => brandStore.activeBrand === 'football2')
 const isFullscreen = ref(false)
+
+// Own HTML5 games (catalogue jocuri_html, v1.2) pick their language from
+// document.referrer (the portal subdomain, e.g. pl.nationfoot.com). As a
+// safety net, pass the portal's UI locale explicitly too — the games accept
+// the portal codes (en, pl, cz, ro, sk; cz == cs). Other products' URLs are
+// left exactly as they are. Keep the default referrer policy on the iframe:
+// "no-referrer" would break the games' own detection.
+const OWN_HTML5_GAMES_PREFIX = 'https://media.rvdhub.com/games4/'
+
+const iframeSrc = computed(() => {
+  const url = game.value?.playUrl
+  if (!url || !url.startsWith(OWN_HTML5_GAMES_PREFIX)) return url
+  try {
+    const u = new URL(url)
+    if (!u.searchParams.has('lang')) u.searchParams.set('lang', locale.value)
+    return u.toString()
+  } catch {
+    return url
+  }
+})
 const isMuted = ref(false)
 
 onMounted(async () => {
@@ -83,7 +103,7 @@ function goBack() {
     <div class="game-play__frame-wrap" role="region" :aria-label="t('games.canvasLabel')">
       <iframe
         v-if="game.playUrl"
-        :src="game.playUrl"
+        :src="iframeSrc"
         :title="t('games.playLabel', { title: game.title })"
         class="game-play__iframe"
         allowfullscreen

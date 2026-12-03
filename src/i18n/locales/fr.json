@@ -129,7 +129,7 @@
   },
   "games": {
     "title":            "Jeux",
-    "subtitle":         "Jouez aux meilleurs jeux de football dans votre navigateur ou sur Android.",
+    "subtitle":         "Jouez aux meilleurs jeux de football directement dans votre navigateur.",
     "filterAll":        "Tous",
     "filterHtml5":      "HTML5",
     "filterAndroid":    "Android",

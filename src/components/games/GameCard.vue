@@ -13,6 +13,7 @@ const props = defineProps({
 const { t } = useI18n()
 const brandStore = useBrandStore()
 const isF2 = computed(() => brandStore.activeBrand === 'football2')
+const overlayPlatforms = computed(() => (props.game.platform || []).filter(p => p !== 'html5'))
 </script>
 
 <template>
@@ -32,9 +33,11 @@ const isF2 = computed(() => brandStore.activeBrand === 'football2')
         />
         <div class="game-card__thumb-overlay" aria-hidden="true"></div>
 
-        <!-- Platform badges -->
-        <div class="game-card__badges" aria-label="Available on">
-          <PlatformBadge v-for="p in game.platform" :key="p" :kind="p" />
+        <!-- Platform badge on the poster only for non-HTML5 (Android = APK
+             download): HTML5 is the default, is already shown under the
+             poster, and the badge would cover the title lettered into the art. -->
+        <div v-if="overlayPlatforms.length" class="game-card__badges" aria-label="Available on">
+          <PlatformBadge v-for="p in overlayPlatforms" :key="p" :kind="p" />
         </div>
 
         <!-- Rating chip -->
@@ -106,11 +109,15 @@ const isF2 = computed(() => brandStore.activeBrand === 'football2')
 
 .game-card__thumb {
   position: relative;
-  aspect-ratio: 16 / 10;
+  /* Square: game posters are 480x480 with the title lettered into the art,
+     so a 16:10 crop would cut the name off. */
+  aspect-ratio: 1 / 1;
   overflow: hidden;
+  background: var(--game-color, var(--color-surface));
 }
 
 .game-card__img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;

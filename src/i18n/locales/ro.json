@@ -129,7 +129,7 @@
   },
   "games": {
     "title":            "Jocuri",
-    "subtitle":         "Joacă cele mai bune jocuri de fotbal în browser sau pe Android.",
+    "subtitle":         "Joacă cele mai bune jocuri de fotbal direct în browser.",
     "filterAll":        "Toate",
     "filterHtml5":      "HTML5",
     "filterAndroid":    "Android",
