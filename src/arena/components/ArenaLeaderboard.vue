@@ -184,6 +184,15 @@ function reportable(e) {
 .lb__who { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
 .lb__name { min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lb__cpu { flex: 0 0 auto; color: var(--color-text-secondary); }
+/* Phones: narrower rank/score/flag columns and a text-only CPU chip, so two-word names fit. */
+@media (max-width: 420px) {
+  .lb__c-rank, .lb--compact .lb__c-rank { width: 42px; }
+  .lb__c-score, .lb--compact .lb__c-score { width: 4.2em; }
+  .lb__c-act { width: 28px; }
+  .lb__who { gap: 6px; }
+  .lb__cpu :deep(svg) { display: none; }
+  .lb__cpu { padding-left: 5px; }
+}
 .lb__you {
   flex: 0 0 auto;
   font-size: 12px;
