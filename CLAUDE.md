@@ -216,6 +216,41 @@ Triggered by a journalist complaint (possible ČTÚ / ČOI / ÚOOÚ escalation).
 - Typo fixed: "officiálních afiliací" → "oficiálních afiliací" (CZ) and the SK equivalent.
 - **Goal Plaza × CZ subscription discontinued** — billing stopped **2026-10-01**. Paid access ran to the end of each paid period — **no end date is shown**: billing retries pushed some access past 8 Oct (to late October), and a fixed date contradicted support's answers to customers. `src/config/serviceNotices.js` (`brand × country`) drives: the permanent `ServiceClosedBanner` (`components/shared/`, i18n `serviceNotice.*`, past tense) on Home (top of `<main>`) and `/login`; and **sign-up closure** — the `/login` "Sign up" link is hidden, `goToSignup()` is a no-op, and the router guard sends `/signup` to `/login`. Don't just delete the `landingUrls.js` mapping to "close" a market: `goToSignup` would then fall back to the internal `/signup` form. Nation Foot × CZ is deliberately untouched. The operator footer (incl. the 99 Kč price line) stays on purpose.
 
+### ARENA (Phase 1a, behind `VITE_ARENA_ENABLED`) — branch `interactive-games`
+
+Interactive, ranked football games: **Quiz Sprint** (60 s, server-authoritative) and **Spot-Kick Showdown** (live
+penalty duel over WebSocket). Contract: `RVDPlatform/docs/arena/API_SPEC.md`. Rules for working on it:
+`.claude/skills/arena-games/SKILL.md`. Everything lives in `src/arena/` (views, components, stores, services, games, i18n).
+
+- **Flag, default OFF.** `VITE_ARENA_ENABLED=true` turns it on. Shared files test the flag **inline**
+  (`import.meta.env.VITE_ARENA_ENABLED === 'true'`): `main.js` (dynamic `import('./arena/install.js')`, which adds the
+  routes and merges the strings **before** `app.use(router)`), `config/navigation.js` (`withArenaNav` puts "Arena"
+  after "Games"; `AppHeader` passes `item.public` to `AuthLink`), `HomeView.vue` (block after `<FeaturedGames />`),
+  `GamesView.vue` (entry banner). With the flag off nothing Arena is in the bundle — check with
+  `grep -ri arena dist/` after a build.
+- **Env:** `VITE_ARENA_API=mock|real` (default `mock`: in-memory REST + WebSocket mock, CPU-only matchmaking, same code
+  paths), `VITE_ARENA_API_BASE` (default `VITE_API_BASE_URL`; `same-origin` = relative URLs via the dev proxy),
+  `VITE_ARENA_RT_URL` (default `ws://127.0.0.1:8765/arena/ws`; `rt_url` from `GET /football/arena/games` wins).
+  See `.env.arena-local.example` (copy to `.env.football2.local` / `.env.football1.local`, gitignored).
+- **Routes:** `/arena` (hub), `/arena/quiz`, `/arena/spotkick` are **public** (intro + leaderboard; playing asks for
+  sign-in), `/arena/profile` is gated by the normal guard.
+- **Auth:** `stores/arenaSession.js` exchanges the access code **once** via `POST /football/arena/session` (body only),
+  keeps the arena token **in memory** (never `localStorage`/URL), refreshes silently on `401/4602`, and never logs the
+  user out of the portal (Arena does not use `footballApi.request`, whose 401 handler logs out).
+- **Leaderboards for anonymous visitors — deliberate exception.** The 2026-11-30 compliance rule says anonymous
+  visitors see no leaderboard. Arena is an **owner's decision exception** to it, and **only while the flag is on**:
+  anonymous visitors see the board **blurred**, built from **server-masked** rows (`masked: true`, username/score
+  `null`) rendered as neutral placeholder bars — no names or numbers are invented and none leave the server — plus a
+  sign-in CTA. CPU seed rows (`is_seed: true`) always carry the **CPU** marker, and the CPU opponent is labelled CPU
+  everywhere. If the flag is turned off, the original rule applies unchanged.
+- **No prizes**, no predictions game, no purchases: Arena points and Elo only (Elo moves only human vs human).
+- **Strings:** `src/arena/i18n/{en,pl,cz,ro,sk}.json`, merged at install; **not** in the base locale files and **not**
+  in fr (fr falls back to en). Portal `cz` = API `cs` (`toApiLang`). Quiz attribution
+  ("J. Fjelstul, The Fjelstul World Cup Database, CC BY-SA 4.0") is shown under Quiz Sprint and on the hub — the only
+  place the words "World Cup" may appear.
+- **Dev helpers (mock + dev only):** `window.__arenaMock.expireAllTokens()` (tests the silent refresh) and
+  `window.__arenaMock.dropSocket()` (tests reconnect + resume mid-match).
+
 ### Own HTML5 games catalogue v1.2 (2026-12, branch `feature/html5-v1.2-games`)
 
 All licensed games (10 HTML5 + 17 Android) on Nation Foot (portal 80) and Goal Plaza (portal 81) are replaced by 20 own HTML5 football games (catalogue `jocuri_html`, release v1.2). `/football/products` now returns **only type 1** for games — 0 Android. Videos unchanged. DB work is done in RVDPlatform, not here; **deploy only after the games are live on both portals in the DB.**
