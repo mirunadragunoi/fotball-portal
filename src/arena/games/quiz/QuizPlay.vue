@@ -3,7 +3,7 @@
  * Quiz Sprint client. Server-authoritative: the client sends choices and a
  * timing hint; correctness, points, streak and the clock come from the server.
  */
-import { ref, computed, onBeforeUnmount, onMounted } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useArenaSessionStore } from '../../stores/arenaSession'
 import { startQuizRun, answerQuiz, finishQuiz } from '../../services/arenaApi'
@@ -59,6 +59,12 @@ function loop() {
   if (phase.value === 'playing') raf = requestAnimationFrame(loop)
 }
 
+const quizRoot = ref(null)
+function bringIntoView(el) {
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  el?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+}
+
 async function start() {
   phase.value = 'starting'
   errorMsg.value = ''
@@ -76,6 +82,7 @@ async function start() {
     shownAt = performance.now()
     phase.value = 'playing'
     raf = requestAnimationFrame(loop)
+    nextTick(() => bringIntoView(quizRoot.value))
   } catch (e) {
     if (e?.code === ARENA_ERR.NAME_REQUIRED) session.needsUsername = true
     errorMsg.value = t(`arena.errors.${errorKey(e)}`)
@@ -162,7 +169,7 @@ function optionState(i) {
 </script>
 
 <template>
-  <div class="quiz arena-floodlit" :class="{ 'is-shake': shake }">
+  <div ref="quizRoot" class="quiz arena-floodlit" :class="{ 'is-shake': shake }">
     <p class="arena-sr" aria-live="assertive">{{ live }}</p>
 
     <!-- Ready / error -->
@@ -247,6 +254,7 @@ function optionState(i) {
 </template>
 
 <style scoped>
+.quiz { scroll-margin-top: calc(var(--header-height, 64px) + 8px); }
 .quiz {
   position: relative;
   border-radius: calc(var(--radius-card) + 4px);

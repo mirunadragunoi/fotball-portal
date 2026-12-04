@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, onBeforeUnmount } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useArenaSessionStore } from '../../stores/arenaSession'
 import { useSpotKickClient } from './useSpotKickClient'
@@ -46,10 +46,18 @@ function doLeave() {
 
 watch(() => s.round?.round, () => { power.value = 'normal' })
 watch(() => s.phase, (p) => { if (p === 'ended') emit('ended') })
+
+// On a phone the goal sits below the intro: bring the pitch into view when a match is found.
+const skRoot = ref(null)
+watch(() => s.phase, (p) => {
+  if (p !== 'matched') return
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  nextTick(() => skRoot.value?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }))
+})
 </script>
 
 <template>
-  <div class="sk arena-floodlit">
+  <div ref="skRoot" class="sk arena-floodlit">
     <!-- Lobby -->
     <div v-if="s.phase === 'idle' || s.phase === 'connecting'" class="sk__center">
       <p v-if="s.error" class="sk__err" role="alert">{{ t(`arena.${s.error}`) }}</p>
@@ -184,6 +192,7 @@ watch(() => s.phase, (p) => { if (p === 'ended') emit('ended') })
 </template>
 
 <style scoped>
+.sk { scroll-margin-top: calc(var(--header-height, 64px) + 8px); }
 .sk {
   position: relative;
   border-radius: calc(var(--radius-card) + 4px);

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { QUIZ_ATTRIBUTION, QUIZ_ATTRIBUTION_URL, QUIZ_LICENSE_URL } from '../config'
 import { getGamesCached } from '../services/arenaApi'
@@ -11,13 +11,15 @@ onMounted(async () => {
   const quiz = (await getGamesCached()).find((g) => g.slug === 'quiz')
   if (quiz?.attribution) text.value = quiz.attribution
 })
+// The attribution string already ends with the licence name; show it once, as the licence link.
+const source = computed(() => text.value.replace(/,?\s*CC BY-SA 4\.0\s*$/, ''))
 </script>
 
 <template>
   <p class="credits">
     {{ t('arena.quiz.credits') }}
-    <a :href="QUIZ_ATTRIBUTION_URL" target="_blank" rel="noopener noreferrer">{{ text }}</a>
-    (<a :href="QUIZ_LICENSE_URL" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>).
+    <a :href="QUIZ_ATTRIBUTION_URL" target="_blank" rel="noopener noreferrer">{{ source }}</a>,
+    <a :href="QUIZ_LICENSE_URL" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
   </p>
 </template>
 
