@@ -5,7 +5,7 @@
 import { ArenaApiError } from './errors'
 import { MOCK_QUESTIONS } from './mockQuestions'
 import {
-  state, portalFromName, isoNow, rid, issueToken, playerFromToken, ensurePlayer, deletePlayer,
+  state, portalFromRef, isoNow, rid, issueToken, playerFromToken, ensurePlayer, deletePlayer,
   publicPlayer, usernameProblem, addPoints, buildBoard, periodStart, TOKEN_TTL_MS,
 } from './mockState'
 
@@ -62,7 +62,7 @@ function board(game, query, token) {
   const p = playerFromToken(token)
   const period = ['day', 'week', 'all'].includes(query.period) ? query.period : 'week'
   const limit = Math.min(50, Math.max(1, Number(query.limit) || 20))
-  const portal = p ? p.portal : portalFromName(query.portal_name)
+  const portal = p ? p.portal : portalFromRef(query.portal_id, query.portal_name)
   const full = buildBoard(game, period, portal)
   const base = {
     game, period, period_start: periodStart(period).toISOString().slice(0, 10),
@@ -92,7 +92,7 @@ const routes = [
   ['POST', /^\/football\/arena\/session$/, ({ body }) => {
     const code = String(body?.access_code || '')
     if (!/^\d{6}$/.test(code) || code === '000000') fail(401, 4601, 'invalid access code')
-    const p = ensurePlayer(portalFromName(body?.portal_name), code)
+    const p = ensurePlayer(portalFromRef(body?.portal_id, body?.portal_name), code)
     const { token, exp } = issueToken(p.id)
     return {
       token, expires_in: TOKEN_TTL_MS / 1000, expires_at: isoNow(exp), lang: lang(body?.lang),

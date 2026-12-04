@@ -20,8 +20,8 @@ if (IS_MOCK) {
 const P = '/football/arena'
 
 /** The access code travels ONLY here, in the body. Never log it. */
-export const createSession = ({ accessCode, portalName, lang }) =>
-  transport('POST', `${P}/session`, { body: { access_code: accessCode, portal_name: portalName, lang } })
+export const createSession = ({ accessCode, portalId, lang }) =>
+  transport('POST', `${P}/session`, { body: { access_code: accessCode, portal_id: portalId, lang } })
 
 export const getMe = (token) => transport('GET', `${P}/me`, { token })
 export const checkUsername = (token, username) => transport('GET', `${P}/username/check`, { token, query: { username } })
@@ -39,10 +39,10 @@ export const finishQuiz = (token, runId) =>
   transport('POST', `${P}/quiz/runs/${encodeURIComponent(runId)}/finish`, { token })
 
 /** Public: token optional (anonymous → masked response). */
-export const getLeaderboard = (token, game, { period = 'week', portalName, limit = 20 } = {}) =>
-  transport('GET', `${P}/leaderboards/${game}`, { token, query: { period, portal_name: portalName, limit } })
-export const getHome = (token, { portalName } = {}) =>
-  transport('GET', `${P}/home`, { token, query: { portal_name: portalName } })
+export const getLeaderboard = (token, game, { period = 'week', portalId, limit = 20 } = {}) =>
+  transport('GET', `${P}/leaderboards/${game}`, { token, query: { period, portal_id: portalId, limit } })
+export const getHome = (token, { portalId } = {}) =>
+  transport('GET', `${P}/home`, { token, query: { portal_id: portalId } })
 export const getGames = () => transport('GET', `${P}/games`, {})
 
 let gamesPromise = null

@@ -10,9 +10,8 @@
 import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
 import { useAuthStore } from '@/stores/auth'
-import { getPortalName } from '@/config/api'
 import { i18n } from '@/i18n'
-import { toApiLang } from '../config'
+import { toApiLang, getArenaPortalId } from '../config'
 import * as api from '../services/arenaApi'
 import { ArenaApiError, ARENA_ERR } from '../services/errors'
 
@@ -58,7 +57,7 @@ export const useArenaSessionStore = defineStore('arenaSession', () => {
     try {
       const data = await api.createSession({
         accessCode: auth.accessCode,
-        portalName: getPortalName(),
+        portalId: getArenaPortalId(),
         lang: toApiLang(i18n.global.locale.value),
       })
       token.value = data.token

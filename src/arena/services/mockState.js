@@ -16,9 +16,16 @@ export const state = {
   reports: [], // { from, target }
 }
 
-const PORTALS = { nationfoot: 80, goalplaza: 81 }
+const PORTALS = { nationfoot: 80, goalplaza: 81, footballportal2: 81 }
 export function portalFromName(name) {
   return PORTALS[String(name || '').toLowerCase()] || 81
+}
+
+/** Same rule as the server: portal_id 80/81 wins, then the name (FootballPortal2 → Goalplaza). */
+export function portalFromRef(id, name) {
+  const n = Number(id)
+  if (n === 80 || n === 81) return n
+  return portalFromName(name)
 }
 
 export function isoNow(ms = Date.now()) {

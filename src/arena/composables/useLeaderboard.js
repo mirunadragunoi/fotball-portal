@@ -1,5 +1,5 @@
 import { ref, watch, onScopeDispose } from 'vue'
-import { getPortalName } from '@/config/api'
+import { getArenaPortalId } from '../config'
 import { useAuthStore } from '@/stores/auth'
 import { useArenaSessionStore } from '../stores/arenaSession'
 import { getLeaderboard } from '../services/arenaApi'
@@ -20,7 +20,7 @@ export function useLeaderboard(game, { period = 'week', limit = 20 } = {}) {
     error.value = null
     try {
       const data = await session.callPublic((t) =>
-        getLeaderboard(t, game, { period: currentPeriod.value, portalName: getPortalName(), limit }))
+        getLeaderboard(t, game, { period: currentPeriod.value, portalId: getArenaPortalId(), limit }))
       if (my === seq) board.value = data
     } catch (e) {
       if (my === seq) error.value = e

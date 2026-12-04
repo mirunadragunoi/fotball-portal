@@ -14,7 +14,8 @@ Contract: `RVDPlatform/docs/arena/API_SPEC.md` (REST + WebSocket). Implement aga
    `grep -ri arena dist/` must find nothing.
 2. **Never trust the client.** The server decides correctness, scores, outcomes, points, ranks and the clock.
    The client sends choices and, at most, a timing hint (clamped server-side). No score is ever computed in the UI.
-3. **Identity.** A game only knows `player_id`, `username`, `portal`, `country`, `lang` - from the arena token
+3. **Identity.** Arena identifies the portal by **id** (80 Nationfoot, 81 Goalplaza) via `getArenaPortalId()` in
+   `src/arena/config.js` (brand key → id, the only place), never by `VITE_PORTAL_NAME`. A game only knows `player_id`, `username`, `portal`, `country`, `lang` - from the arena token
    exchange. Never the access code, phone, subscription or IP. The access code goes **only** in the body of
    `POST /football/arena/session`, once per session; never in a URL, never in a log. The arena token lives in
    memory (Pinia `arenaSession`), never in `localStorage` or a URL. On `401/4602` refresh silently once.

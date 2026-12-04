@@ -7,11 +7,10 @@
 import '../styles/arena-tokens.css'
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { getPortalName } from '@/config/api'
 import { useAuthStore } from '@/stores/auth'
 import { useArenaSessionStore } from '../stores/arenaSession'
 import { getHome } from '../services/arenaApi'
-import { ARENA_GAMES, HOME_POLL_MS } from '../config'
+import { ARENA_GAMES, HOME_POLL_MS, getArenaPortalId } from '../config'
 import ArenaGameCard from './ArenaGameCard.vue'
 import PitchMarks from './PitchMarks.vue'
 
@@ -32,7 +31,7 @@ async function load() {
   loading.value = true
   error.value = null
   try {
-    data.value = await session.callPublic((tk) => getHome(tk, { portalName: getPortalName() }))
+    data.value = await session.callPublic((tk) => getHome(tk, { portalId: getArenaPortalId() }))
     lastLoad = Date.now()
   } catch (e) {
     error.value = e

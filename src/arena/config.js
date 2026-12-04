@@ -7,6 +7,7 @@
  * with a literal and Rollup drops the Arena imports when the flag is off.
  */
 import { getApiBaseUrl } from '@/config/api'
+import { getBrandKey } from '@/config/brand'
 
 export const ARENA_ENABLED = import.meta.env.VITE_ARENA_ENABLED === 'true'
 
@@ -35,6 +36,16 @@ export function getArenaApiBase() {
 export function getArenaRealtimeUrl() {
   const raw = import.meta.env.VITE_ARENA_RT_URL
   return raw && String(raw).trim() ? String(raw).trim() : 'ws://127.0.0.1:8765/arena/ws'
+}
+
+/**
+ * store.portal id of this build (80 Nationfoot = football1, 81 Goalplaza = football2). Arena
+ * identifies the portal by id, never by VITE_PORTAL_NAME (whose local value for football2 is
+ * "FootballPortal2", not the store name). The one place where brand → portal id lives.
+ */
+export const ARENA_PORTAL_IDS = { football1: 80, football2: 81 }
+export function getArenaPortalId() {
+  return ARENA_PORTAL_IDS[getBrandKey()] ?? 80
 }
 
 /** Portal locale → API language. Portal uses `cz`, the API `cs`; fr & co → en. */
