@@ -33,12 +33,11 @@ function publicHistory(m) {
 }
 
 function currentFor(m) {
-  if (!m.current) return null
   const c = m.current
+  if (!c) return { round: m.history.length, finished: Boolean(m.ended) }
   return {
     round: c.round, shooter: c.shooter, your_role: c.shooter === m.human ? 'shooter' : 'keeper',
-    deadline: isoNow(c.deadline), turn_ms: TURN_MS,
-    you_committed: Boolean(c.commits[m.human]), opponent_committed: Boolean(c.cpuShown),
+    deadline: isoNow(c.deadline), turn_ms: TURN_MS, committed: Boolean(c.commits[m.human]), finished: false,
   }
 }
 
@@ -125,7 +124,8 @@ function endMatch(m, winner, reason) {
     if (won && reason === 'normal') points = addPoints(p, 'spotkick', 2, 'spotkick_cpu', 6)
   }
   m.ended = {
-    type: 'match_end', match_id: m.id, winner, reason, score: { ...m.score }, elo: null, points_awarded: points,
+    type: 'match_end', match_id: m.id, winner, reason, forfeit_side: reason === 'forfeit' ? other(winner) : null,
+    score: { ...m.score }, elo: null, points_awarded: points,
   }
   send(m.conn, m.ended)
 }
@@ -151,6 +151,7 @@ function onMessage(conn, msg) {
   if (msg.type === 'auth') {
     const p = playerFromToken(msg.token)
     if (!p) return conn.socket._serverClose(4401, 'unauthorized')
+    if (!p.username) return conn.socket._serverClose(4409, 'username required')
     conn.pid = p.id
     return send(conn, { type: 'hello', player: { id: p.id, username: p.username }, server_now: isoNow() })
   }
@@ -160,7 +161,8 @@ function onMessage(conn, msg) {
     case 'ping':
       return send(conn, { type: 'pong', t: msg.t, server_now: isoNow() })
     case 'queue': {
-      if (!p?.username) return send(conn, { type: 'error', code: 4620, message: 'username required' })
+      const busy = [...matches.values()].find((x) => x.pid === conn.pid && !x.ended && x.conn && x.conn !== conn)
+      if (busy) return send(conn, { type: 'error', code: 4621, message: 'already in a match' })
       clearTimeout(conn.queueTimer)
       send(conn, { type: 'queued', search_ms: SEARCH_MS, queued_at: isoNow() })
       conn.queueTimer = setTimeout(() => createMatch(conn), SEARCH_MS)
@@ -207,8 +209,7 @@ function onMessage(conn, msg) {
       return send(conn, {
         type: 'match_state', match_id: m.id, you: m.human, mode: 'cpu',
         opponent: { username: 'Arena CPU', is_cpu: true, elo: null }, rounds: 5, turn_ms: TURN_MS,
-        score: { ...m.score }, history: publicHistory(m), current: currentFor(m),
-        opponent_status: 'cpu',
+        score: { ...m.score }, history: publicHistory(m), ...currentFor(m),
       })
     }
     case 'leave': {

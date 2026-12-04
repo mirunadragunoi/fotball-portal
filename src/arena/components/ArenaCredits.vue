@@ -1,14 +1,22 @@
 <script setup>
+import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { QUIZ_ATTRIBUTION, QUIZ_ATTRIBUTION_URL, QUIZ_LICENSE_URL } from '../config'
+import { getGamesCached } from '../services/arenaApi'
 
 const { t } = useI18n()
+// The server's `attribution` (GET /games) wins; the constant is the fallback.
+const text = ref(QUIZ_ATTRIBUTION)
+onMounted(async () => {
+  const quiz = (await getGamesCached()).find((g) => g.slug === 'quiz')
+  if (quiz?.attribution) text.value = quiz.attribution
+})
 </script>
 
 <template>
   <p class="credits">
     {{ t('arena.quiz.credits') }}
-    <a :href="QUIZ_ATTRIBUTION_URL" target="_blank" rel="noopener noreferrer">{{ QUIZ_ATTRIBUTION }}</a>
+    <a :href="QUIZ_ATTRIBUTION_URL" target="_blank" rel="noopener noreferrer">{{ text }}</a>
     (<a :href="QUIZ_LICENSE_URL" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>).
   </p>
 </template>

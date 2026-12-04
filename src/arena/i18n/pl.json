@@ -194,6 +194,7 @@
       "notScored": "bez gola",
       "pending": "jeszcze nie",
       "kicksOf": "Strzały: {name}",
+      "alreadyInMatch": "Już grasz mecz (może w innej karcie).",
       "matchError": "Nie udało się dokończyć meczu."
     }
   }

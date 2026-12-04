@@ -230,7 +230,7 @@ const routes = [
     }
   }],
   ['GET', /^\/football\/arena\/games$/, () => [
-    { slug: 'quiz', kind: 'leaderboard', rules_version: RULES_VERSION },
+    { slug: 'quiz', kind: 'leaderboard', rules_version: RULES_VERSION, attribution: 'J. Fjelstul, The Fjelstul World Cup Database, CC BY-SA 4.0' },
     { slug: 'spotkick', kind: 'live', rules_version: RULES_VERSION },
   ]],
 ]

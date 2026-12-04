@@ -10,11 +10,13 @@ import { getApiBaseUrl } from '@/config/api'
 
 export const ARENA_ENABLED = import.meta.env.VITE_ARENA_ENABLED === 'true'
 
-/** 'mock' (default) or 'real'. Same code paths; only the transport differs. */
-export const ARENA_API_MODE =
-  String(import.meta.env.VITE_ARENA_API || 'mock').trim().toLowerCase() === 'real' ? 'real' : 'mock'
-
-export const IS_MOCK = ARENA_API_MODE === 'mock'
+/**
+ * 'mock' (default) or 'real' (exact, lower case). Same code paths; only the
+ * transport differs. Written as a plain comparison so Vite inlines it and the
+ * mock chunks are dropped from a real-mode build.
+ */
+export const IS_MOCK = import.meta.env.VITE_ARENA_API !== 'real'
+export const ARENA_API_MODE = IS_MOCK ? 'mock' : 'real'
 
 /**
  * REST base. Defaults to VITE_API_BASE_URL. `same-origin` = relative URLs

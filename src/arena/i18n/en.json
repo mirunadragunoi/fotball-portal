@@ -194,6 +194,7 @@
       "notScored": "not scored",
       "pending": "to come",
       "kicksOf": "Kicks of {name}",
+      "alreadyInMatch": "You're already in a match (maybe in another tab).",
       "matchError": "The match couldn't continue."
     }
   }

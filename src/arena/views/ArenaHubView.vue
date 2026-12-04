@@ -53,7 +53,7 @@ const session = useArenaSessionStore()
 .arena-page__foot > * { max-width: var(--max-content-width); margin-inline: auto; }
 .arena-page__foot p { margin-bottom: 6px; font-size: 14px; color: var(--color-text-secondary); }
 @media (max-width: 899px) {
-  .arena-page__cards, .arena-page__boards { grid-template-columns: 1fr; }
+  .arena-page__cards, .arena-page__boards { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 767px) {
   .arena-page__section { padding: 28px 16px 0; }

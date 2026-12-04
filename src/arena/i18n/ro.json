@@ -194,6 +194,7 @@
       "notScored": "fără gol",
       "pending": "urmează",
       "kicksOf": "Loviturile lui {name}",
+      "alreadyInMatch": "Ești deja într-un meci (poate în alt tab).",
       "matchError": "Meciul nu a putut continua."
     }
   }

@@ -27,7 +27,8 @@ defineProps({
 .phero__title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(40px, 7vw, 76px);
+  font-size: clamp(34px, 7vw, 76px);
+  overflow-wrap: anywhere;
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.01em;

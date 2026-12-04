@@ -44,3 +44,13 @@ export const getLeaderboard = (token, game, { period = 'week', portalName, limit
 export const getHome = (token, { portalName } = {}) =>
   transport('GET', `${P}/home`, { token, query: { portal_name: portalName } })
 export const getGames = () => transport('GET', `${P}/games`, {})
+
+let gamesPromise = null
+/** GET /games once per page load (public, cache-friendly). Never rejects: [] on failure. */
+export function getGamesCached() {
+  gamesPromise ||= getGames().then((g) => (Array.isArray(g) ? g : [])).catch(() => {
+    gamesPromise = null
+    return []
+  })
+  return gamesPromise
+}

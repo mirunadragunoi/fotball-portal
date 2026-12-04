@@ -9,7 +9,7 @@
  *                     so the light portal gets a deep navy stadium.
  */
 :root {
-  --arena-night: color-mix(in srgb, var(--color-bg) 84%, var(--color-primary));
+  --arena-night: color-mix(in srgb, var(--color-bg) 70%, var(--color-primary));
   --arena-night-2: color-mix(in srgb, var(--arena-night) 86%, #ffffff);
   --arena-night-line: color-mix(in srgb, #ffffff 14%, transparent);
   --arena-on-night: #f2f5f8;

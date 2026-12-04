@@ -120,11 +120,11 @@ watch(() => auth.isAuthenticated, () => { lastLoad = 0; load() })
 .arena-home__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
 @media (max-width: 1023px) {
-  .arena-home__inner { grid-template-columns: 1fr; padding: 28px; }
+  .arena-home__inner { grid-template-columns: minmax(0, 1fr); padding: 28px; }
 }
 @media (max-width: 767px) {
   .arena-home { padding: 16px 16px; }
   .arena-home__inner { padding: 22px 16px; gap: 20px; }
-  .arena-home__cards { grid-template-columns: 1fr; }
+  .arena-home__cards { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

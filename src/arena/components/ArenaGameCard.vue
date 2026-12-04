@@ -68,7 +68,7 @@ const { t } = useI18n()
   background: var(--arena-night);
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--arena-cut)) 100%, 0 100%);
 }
-.gcard__head { position: relative; display: flex; align-items: center; gap: 22px; }
+.gcard__head { position: relative; display: flex; align-items: center; gap: 22px; min-height: 72px; }
 .gcard__glyph { color: var(--arena-on-night); flex: 0 0 auto; margin: -2px 0 0 0; }
 .gcard__titles { display: grid; gap: 2px; padding-left: 4px; }
 .gcard__kind { font-size: 13px; font-weight: 700; color: var(--color-text-secondary); }

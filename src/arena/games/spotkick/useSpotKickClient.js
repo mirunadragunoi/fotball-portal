@@ -50,6 +50,7 @@ export function useSpotKickClient() {
   let attempt = 0
   let closingOnPurpose = false
   let disposed = false
+  let authRetried = false
 
   const serverToLocal = (iso) => Date.parse(iso) - s.clockOffset
 
@@ -108,7 +109,24 @@ export function useSpotKickClient() {
     ws = null
     s.connection = 'offline'
     if (closingOnPurpose || disposed) return
-    if (ev?.code === 4401) session.invalidate() // token refused → refresh on next connect
+    if (ev?.code === 4409) {
+      // No username yet: the PlayGate shows the username prompt.
+      session.needsUsername = true
+      s.phase = 'idle'
+      return
+    }
+    if (ev?.code === 4401) {
+      // Token refused: refresh the session, then reconnect ONCE with the same intent.
+      session.invalidate()
+      if (!authRetried) {
+        authRetried = true
+        intent = intent || (s.matchId ? 'resume' : 'queue')
+        connect()
+        return
+      }
+      fail('errors.session')
+      return
+    }
     const inMatch = s.matchId && (s.phase === 'matched' || s.phase === 'playing')
     if (!inMatch) {
       if (s.phase === 'queued' || s.phase === 'connecting') {
@@ -163,6 +181,7 @@ export function useSpotKickClient() {
   function handle(msg) {
     switch (msg.type) {
       case 'hello':
+        authRetried = false
         setOffset(msg.server_now)
         s.connection = 'online'
         clearInterval(pingTimer)
@@ -229,7 +248,14 @@ export function useSpotKickClient() {
         if (Array.isArray(msg.history)) s.history = msg.history.map((h) => ({ ...h }))
         if (msg.opponent_status) s.oppStatus = msg.opponent_status
         if (msg.reconnect_deadline) s.oppReconnectAt = serverToLocal(msg.reconnect_deadline)
-        if (msg.current) startRound(msg.current)
+        // Spec: flat fields (round, shooter, your_role, deadline, committed, finished).
+        // `current` is accepted too (older mock shape).
+        const cur = msg.current || (msg.round && !msg.finished && msg.deadline
+          ? { round: msg.round, shooter: msg.shooter, your_role: msg.your_role, deadline: msg.deadline,
+              turn_ms: msg.turn_ms, you_committed: Boolean(msg.committed) }
+          : null)
+        const resolved = cur && s.history.some((h) => h.round === cur.round)
+        if (cur && !resolved) startRound(cur)
         else s.phase = s.history.length ? 'playing' : 'matched'
         break
       }
@@ -250,7 +276,13 @@ export function useSpotKickClient() {
   }
 
   function handleError(msg) {
-    if (msg.code === 4620) {
+    if (msg.code === 4621 && (s.phase === 'queued' || s.phase === 'connecting')) {
+      // Already in a match (e.g. another tab).
+      fail('spotkick.alreadyInMatch')
+      closeQuietly()
+      return
+    }
+    if (msg.code === 4620 || msg.code === 4409) {
       session.needsUsername = true
       s.phase = 'idle'
       closeQuietly()

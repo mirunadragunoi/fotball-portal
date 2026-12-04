@@ -194,6 +194,7 @@
       "notScored": "bez gólu",
       "pending": "ještě ne",
       "kicksOf": "Kopy: {name}",
+      "alreadyInMatch": "Už hraješ zápas (možná v jiné záložce).",
       "matchError": "Zápas nemohl pokračovat."
     }
   }

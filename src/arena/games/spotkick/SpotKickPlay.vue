@@ -19,7 +19,7 @@ const power = ref('normal')
 const now = ref(Date.now())
 const confirmLeave = ref(false)
 const reportTarget = ref(null)
-let clock = setInterval(() => { now.value = Date.now() }, 200)
+const clock = setInterval(() => { now.value = Date.now() }, 200)
 onBeforeUnmount(() => clearInterval(clock))
 
 const opp = computed(() => (s.you === 'a' ? 'b' : 'a'))
@@ -124,7 +124,7 @@ watch(() => s.phase, (p) => { if (p === 'ended') emit('ended') })
         <p v-if="choosing" class="sk__hint">{{ s.round.role === 'shooter' ? t('arena.spotkick.pickSide') : t('arena.spotkick.pickDive') }}</p>
         <p v-if="s.round && !s.reveal" class="sk__status" aria-live="polite">
           <span v-if="s.round.committed" class="sk__locked">{{ t('arena.spotkick.lockedIn') }}</span>
-          <span :class="{ 'is-on': s.round.oppCommitted }" class="sk__opp">
+          <span v-if="s.round.oppCommitted || s.round.committed" :class="{ 'is-on': s.round.oppCommitted }" class="sk__opp">
             <span class="sk__opp-dot" aria-hidden="true"></span>
             {{ s.round.oppCommitted ? t('arena.spotkick.oppChosen') : (s.round.committed ? t('arena.spotkick.waitingOpp') : '') }}
           </span>
