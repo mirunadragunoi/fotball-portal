@@ -15,10 +15,10 @@ const visible = computed(() => count.value > 0)
   <span
     v-if="visible"
     class="live-badge"
-    :aria-label="`${count} matches live`"
+    :aria-label="$t('a11y.liveMatches', { count })"
   >
     <span class="live-badge__dot" aria-hidden="true"></span>
-    <span class="live-badge__text">LIVE</span>
+    <span class="live-badge__text">{{ $t('live.badge') }}</span>
     <span v-if="showCount" class="live-badge__count">{{ count }}</span>
   </span>
 </template>

@@ -48,7 +48,7 @@ const legalLinks = computed(() => {
 
         <!-- Brand column -->
         <div class="app-footer__brand">
-          <RouterLink to="/" class="app-footer__logo-link" aria-label="Homepage">
+          <RouterLink to="/" class="app-footer__logo-link" :aria-label="t('a11y.homepage')">
             <img
               :src="brandFooterLogo"
               :alt="config?.displayName || 'Football Portal'"
@@ -65,7 +65,7 @@ const legalLinks = computed(() => {
         </div>
 
         <!-- Legal links column -->
-        <nav class="app-footer__legal-nav" aria-label="Legal pages">
+        <nav class="app-footer__legal-nav" :aria-label="t('a11y.legalPages')">
           <RouterLink
             v-for="link in legalLinks"
             :key="link.key"
@@ -108,7 +108,7 @@ const legalLinks = computed(() => {
         <p class="app-footer__copy">{{ t('footer.copy') }}</p>
 
         <div class="app-footer__bottom-right">
-          <label v-if="showLangSwitcher" class="app-footer__lang-wrap" aria-label="Language">
+          <label v-if="showLangSwitcher" class="app-footer__lang-wrap" :aria-label="t('common.language')">
             <select
               class="app-footer__lang-select"
               :value="locale"

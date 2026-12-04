@@ -14,17 +14,17 @@ function red(p) {
 
 <template>
   <div class="disc">
-    <p v-if="loading" class="disc__hint">Loading discipline…</p>
-    <p v-else-if="!players.length" class="disc__hint">No disciplinary data yet.</p>
+    <p v-if="loading" class="disc__hint">{{ $t('live.loadingDiscipline') }}</p>
+    <p v-else-if="!players.length" class="disc__hint">{{ $t('live.noDiscipline') }}</p>
     <div v-else class="disc__wrap">
       <table class="disc__table">
         <thead>
           <tr>
             <th>#</th>
-            <th class="disc__col-player">Player</th>
-            <th>Team</th>
-            <th title="Yellow cards">YC</th>
-            <th title="Red cards">RC</th>
+            <th class="disc__col-player">{{ $t('table.player') }}</th>
+            <th>{{ $t('table.team') }}</th>
+            <th :title="$t('table.yellowCards')">{{ $t('table.yellowShort') }}</th>
+            <th :title="$t('table.redCards')">{{ $t('table.redShort') }}</th>
           </tr>
         </thead>
         <tbody>

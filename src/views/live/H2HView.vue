@@ -46,7 +46,7 @@ const team2Info = computed(() => h2hData.value.team2 || h2hData.value.away_team 
 
         <div class="h2h-view__vs">
           <span class="h2h-view__vs-label">{{ t('live.headToHead', 'Head to Head') }}</span>
-          <span class="h2h-view__vs-vs">VS</span>
+          <span class="h2h-view__vs-vs">{{ t('common.vs') }}</span>
         </div>
 
         <div class="h2h-view__team h2h-view__team--right">

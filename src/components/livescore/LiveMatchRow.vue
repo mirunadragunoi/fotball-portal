@@ -121,7 +121,7 @@ function onCompetitionClick() {
         >{{ homeName }}</span>
       </div>
 
-      <div class="live-row__score-block" aria-label="Score">
+      <div class="live-row__score-block" :aria-label="t('a11y.score')">
         <span class="live-row__goals">{{ score.home ?? '–' }}</span>
         <span
           class="live-row__minute"

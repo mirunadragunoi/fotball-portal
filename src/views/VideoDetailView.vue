@@ -122,7 +122,7 @@ function formatDate(iso) {
     <section class="vd-player-section">
       <div class="vd-player-section__inner">
         <!-- Breadcrumb -->
-        <nav class="vd-breadcrumb" aria-label="Breadcrumb">
+        <nav class="vd-breadcrumb" :aria-label="t('a11y.breadcrumb')">
           <RouterLink to="/videos">{{ t('nav.videos') }}</RouterLink>
           <span aria-hidden="true">/</span>
           <span>{{ video.category }}</span>

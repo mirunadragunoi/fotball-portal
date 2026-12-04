@@ -144,7 +144,7 @@ function isQuickActive(id) {
 
     <div v-if="errorMessage" class="live-page__error" role="alert">
       <span>{{ errorMessage }}</span>
-      <button type="button" class="live-page__retry" @click="store.loadTabData()">Retry</button>
+      <button type="button" class="live-page__retry" @click="store.loadTabData()">{{ t('common.retry') }}</button>
     </div>
 
     <section class="live-page__main" aria-labelledby="live-heading">

@@ -1,5 +1,9 @@
 <script setup>
+import { useI18n } from 'vue-i18n'
 import MatchStatsBar from './MatchStatsBar.vue'
+import { statLabel } from '@/utils/statLabel'
+
+const { t, te } = useI18n()
 
 defineProps({
   stats: { type: Array, default: () => [] },
@@ -9,13 +13,13 @@ defineProps({
 
 <template>
   <div class="stats-panel">
-    <p v-if="loading" class="stats-panel__hint">Loading stats…</p>
-    <p v-else-if="!stats.length" class="stats-panel__hint">No stats available yet.</p>
+    <p v-if="loading" class="stats-panel__hint">{{ $t('live.loadingStats') }}</p>
+    <p v-else-if="!stats.length" class="stats-panel__hint">{{ $t('live.noStats') }}</p>
     <div v-else class="stats-panel__list">
       <MatchStatsBar
         v-for="stat in stats"
         :key="stat.type"
-        :label="stat.label || stat.type"
+        :label="statLabel(stat, t, te)"
         :home="stat.home"
         :away="stat.away"
       />

@@ -17,7 +17,7 @@ const awayPct = computed(() => 100 - homePct.value)
 </script>
 
 <template>
-  <div class="stat-bar" :aria-label="`${label}: ${home} vs ${away}`">
+  <div class="stat-bar" :aria-label="$t('a11y.statLine', { label, home, away })">
     <div class="stat-bar__row">
       <span class="stat-bar__val">{{ home }}</span>
       <span class="stat-bar__label">{{ label }}</span>

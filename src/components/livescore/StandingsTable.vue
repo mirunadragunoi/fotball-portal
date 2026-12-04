@@ -24,17 +24,17 @@ function formList(row) {
       <thead>
         <tr>
           <th scope="col">#</th>
-          <th scope="col" class="standings__th-team">Team</th>
-          <th scope="col" title="Played">P</th>
-          <th scope="col" title="Won">W</th>
-          <th scope="col" title="Drawn">D</th>
-          <th scope="col" title="Lost">L</th>
+          <th scope="col" class="standings__th-team">{{ $t('table.team') }}</th>
+          <th scope="col" :title="$t('table.played')">{{ $t('table.playedShort') }}</th>
+          <th scope="col" :title="$t('table.won')">{{ $t('table.wonShort') }}</th>
+          <th scope="col" :title="$t('table.drawn')">{{ $t('table.drawnShort') }}</th>
+          <th scope="col" :title="$t('table.lost')">{{ $t('table.lostShort') }}</th>
           <template v-if="showGoals">
-            <th scope="col" title="Goals For">GF</th>
-            <th scope="col" title="Goals Against">GA</th>
-            <th scope="col" title="Goal Difference">GD</th>
+            <th scope="col" :title="$t('table.goalsFor')">{{ $t('table.goalsForShort') }}</th>
+            <th scope="col" :title="$t('table.goalsAgainst')">{{ $t('table.goalsAgainstShort') }}</th>
+            <th scope="col" :title="$t('table.goalDiff')">{{ $t('table.goalDiffShort') }}</th>
           </template>
-          <th scope="col" title="Points">Pts</th>
+          <th scope="col" :title="$t('table.points')">{{ $t('table.pointsShort') }}</th>
           <th v-if="showForm" scope="col" class="standings__th-form">{{ formLabel }}</th>
         </tr>
       </thead>

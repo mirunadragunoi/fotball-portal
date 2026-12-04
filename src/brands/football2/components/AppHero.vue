@@ -35,7 +35,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="f2-hero" aria-label="Hero banner">
+  <section class="f2-hero" :aria-label="t('a11y.heroBanner')">
     <div class="f2-hero__card">
       <div class="f2-hero__photo" aria-hidden="true">
         <img
@@ -76,7 +76,7 @@ onMounted(() => {
           </div>
 
           <!-- Trust strip -->
-          <div class="f2-hero__trust" aria-label="Platform statistics">
+          <div class="f2-hero__trust" :aria-label="t('a11y.platformStats')">
             <template v-for="(stat, i) in heroStats" :key="stat.labelKey">
               <span>
                 <strong class="f2-hero__stat-value">{{ stat.value }}</strong>

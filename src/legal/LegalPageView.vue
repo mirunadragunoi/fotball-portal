@@ -9,7 +9,7 @@
       </header>
 
       <!-- Loading skeletons -->
-      <div v-if="isLoading" class="legal-skeletons" aria-busy="true" aria-label="Loading">
+      <div v-if="isLoading" class="legal-skeletons" aria-busy="true" :aria-label="t('common.loading')">
         <div class="skeleton-line skeleton-line--wide" />
         <div class="skeleton-line" />
         <div class="skeleton-line skeleton-line--narrow" />

@@ -53,6 +53,12 @@ function segmentMatches(segment, token) {
 }
 
 export function isFootballArticle(article) {
+  // Backend-classified articles are trusted as-is. Needed for sources whose
+  // URLs carry no football category at all (e.g. Arabic feeds such as
+  // /sport/1860180-…, /node/5345830): the backend tags them after its own
+  // keyword classification. See the request sent to the backend 2026-12-04.
+  if (article?.category === 'football') return true
+
   let path
   try {
     path = new URL(article?.link || '').pathname.toLowerCase()

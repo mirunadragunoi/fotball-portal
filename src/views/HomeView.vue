@@ -108,14 +108,14 @@ const f2Tiles = computed(() => {
     <HomeShowcase />
 
     <!-- News widget -->
-    <section v-if="newsStore.newsAvailable" class="home-news" aria-label="Football News">
+    <section v-if="newsStore.newsAvailable" class="home-news" :aria-label="t('a11y.footballNews')">
       <div class="home-news__inner">
         <NewsWidget :limit="5" />
       </div>
     </section>
 
     <!-- F1 editorial strip -->
-    <section v-if="!isF2" class="home-editorial" aria-label="Editorial feature">
+    <section v-if="!isF2" class="home-editorial" :aria-label="t('a11y.editorialFeature')">
       <div class="home-editorial__inner">
         <div class="home-editorial__card">
           <div class="home-editorial__text">
@@ -141,7 +141,7 @@ const f2Tiles = computed(() => {
     </section>
 
     <!-- F2 editorial strip -->
-    <section v-if="isF2" class="home-editorial home-editorial--f2" aria-label="Editorial feature">
+    <section v-if="isF2" class="home-editorial home-editorial--f2" :aria-label="t('a11y.editorialFeature')">
       <div class="home-editorial__inner">
         <div class="home-editorial__card home-editorial__card--f2">
           <div class="home-editorial__image home-editorial__image--f2">

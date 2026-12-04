@@ -18,7 +18,7 @@ defineProps({
       <img
         v-if="team.logo"
         :src="team.logo"
-        :alt="`${team.name} logo`"
+        :alt="$t('a11y.teamLogo', { name: team.name })"
         class="tb__logo"
         width="80"
         height="80"

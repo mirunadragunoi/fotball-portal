@@ -71,10 +71,10 @@ function teamHasLink(row) {
       <thead>
         <tr>
           <th class="group-card__th-team">{{ t('worldcup.groupColTeam') }}</th>
-          <th>P</th>
-          <th>W</th>
-          <th>D</th>
-          <th>L</th>
+          <th :title="t('table.played')">{{ t('table.playedShort') }}</th>
+          <th :title="t('table.won')">{{ t('table.wonShort') }}</th>
+          <th :title="t('table.drawn')">{{ t('table.drawnShort') }}</th>
+          <th :title="t('table.lost')">{{ t('table.lostShort') }}</th>
           <th>{{ t('worldcup.groupColPts') }}</th>
         </tr>
       </thead>

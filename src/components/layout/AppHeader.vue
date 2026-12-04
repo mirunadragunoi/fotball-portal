@@ -89,7 +89,7 @@ function onMobileAuthClick() {
   <header class="app-header" :class="{ 'app-header--f2': isF2 }">
     <div class="app-header__inner">
       <!-- Logo -->
-      <RouterLink to="/" class="app-header__logo" aria-label="Go to homepage" @click="closeMobile">
+      <RouterLink to="/" class="app-header__logo" :aria-label="t('a11y.goHome')" @click="closeMobile">
         <img
           :src="brandLogo"
           :alt="config?.displayName || 'Football Portal'"
@@ -98,7 +98,7 @@ function onMobileAuthClick() {
       </RouterLink>
 
       <!-- Desktop nav -->
-      <nav v-if="!isAuthPage" class="app-header__nav" aria-label="Main navigation">
+      <nav v-if="!isAuthPage" class="app-header__nav" :aria-label="t('a11y.mainNav')">
         <AuthLink
           v-for="item in navItems"
           :key="item.key"
@@ -149,7 +149,7 @@ function onMobileAuthClick() {
     <!-- Mobile menu -->
     <Transition name="mobile-menu">
       <div v-if="mobileOpen && !isAuthPage" class="app-header__mobile-menu" role="dialog" aria-modal="true" :aria-label="t('a11y.openMenu')">
-        <nav aria-label="Mobile navigation">
+        <nav :aria-label="t('a11y.mobileNav')">
           <AuthLink
             v-for="item in navItems"
             :key="item.key"

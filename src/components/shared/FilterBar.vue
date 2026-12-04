@@ -17,9 +17,9 @@ const emit = defineEmits(['platform', 'category', 'sort'])
 </script>
 
 <template>
-  <div class="filter-bar" role="toolbar" aria-label="Filter and sort">
+  <div class="filter-bar" role="toolbar" :aria-label="$t('a11y.filterAndSort')">
     <!-- Platform toggle group -->
-    <div v-if="platformOptions.length" class="filter-bar__toggle-group" role="group" aria-label="Filter by platform">
+    <div v-if="platformOptions.length" class="filter-bar__toggle-group" role="group" :aria-label="$t('a11y.filterByPlatform')">
       <button
         v-for="opt in platformOptions"
         :key="opt.value"
@@ -52,13 +52,13 @@ const emit = defineEmits(['platform', 'category', 'sort'])
 
     <!-- Sort dropdown (styled as button) -->
     <div v-if="sortOptions.length" class="filter-bar__sort-wrap">
-      <label :for="uid" class="visually-hidden">Sort by</label>
+      <label :for="uid" class="visually-hidden">{{ $t('common.sortBy') }}</label>
       <select
         :id="uid"
         class="filter-bar__sort"
         :value="activeSort"
         @change="emit('sort', $event.target.value)"
-        aria-label="Sort games"
+        :aria-label="$t('a11y.sortGames')"
       >
         <option v-for="opt in sortOptions" :key="opt.value" :value="opt.value">
           {{ opt.label }}

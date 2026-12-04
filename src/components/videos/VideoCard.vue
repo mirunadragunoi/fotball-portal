@@ -51,12 +51,12 @@ function formatDate(iso) {
     <AuthLink
       :to="`/videos/${video.id}`"
       class="video-card__thumb-link"
-      :aria-label="`Watch: ${video.title}`"
+      :aria-label="$t('a11y.watchItem', { title: video.title })"
     >
       <div class="video-card__thumb">
         <img
           :src="video.thumbnail"
-          :alt="`${video.title} video thumbnail`"
+          :alt="$t('a11y.videoThumb', { title: video.title })"
           loading="lazy"
           class="video-card__img"
         />

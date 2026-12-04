@@ -6,7 +6,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="skeleton-card" aria-busy="true" aria-label="Loading…">
+  <div class="skeleton-card" aria-busy="true" :aria-label="$t('common.loading')">
     <div class="skeleton-card__thumb" :style="{ aspectRatio }"></div>
     <div class="skeleton-card__body">
       <div

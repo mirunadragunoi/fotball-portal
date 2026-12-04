@@ -33,7 +33,7 @@ function initials(name) {
 <template>
   <button
     class="ppc"
-    :aria-label="`Photo of ${player.name}, ${player.position} for ${team.name}`"
+    :aria-label="t('a11y.playerCard', { name: player.name, position: player.position, team: team.name })"
     @click="emit('select', player)"
   >
     <!-- headshot -->
@@ -41,7 +41,7 @@ function initials(name) {
       <img
         v-if="player.photo"
         :src="player.photo"
-        :alt="`Photo of ${player.name}`"
+        :alt="t('a11y.playerPhoto', { name: player.name })"
         class="ppc__photo"
         loading="lazy"
       />

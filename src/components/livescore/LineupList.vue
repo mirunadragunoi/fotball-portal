@@ -23,8 +23,8 @@ const hasData = computed(() => home.value || away.value)
 
 <template>
   <div class="lineup">
-    <p v-if="loading" class="lineup__hint">Loading lineups…</p>
-    <p v-else-if="!hasData" class="lineup__hint">Lineups not announced yet.</p>
+    <p v-if="loading" class="lineup__hint">{{ $t('live.loadingLineups') }}</p>
+    <p v-else-if="!hasData" class="lineup__hint">{{ $t('live.noLineups') }}</p>
 
     <div v-else class="lineup__grid">
       <section v-for="(team, side) in { home, away }" :key="side" class="lineup__team">
@@ -34,7 +34,7 @@ const hasData = computed(() => home.value || away.value)
         </h3>
 
         <div class="lineup__group">
-          <p class="lineup__group-label">Starting XI</p>
+          <p class="lineup__group-label">{{ $t('live.startingXI') }}</p>
           <ol class="lineup__list">
             <li
               v-for="player in team.starting"
@@ -49,7 +49,7 @@ const hasData = computed(() => home.value || away.value)
         </div>
 
         <div v-if="team.subs.length" class="lineup__group">
-          <p class="lineup__group-label">Substitutes</p>
+          <p class="lineup__group-label">{{ $t('live.substitutes') }}</p>
           <ol class="lineup__list lineup__list--subs">
             <li
               v-for="player in team.subs"

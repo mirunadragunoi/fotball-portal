@@ -7,17 +7,17 @@ defineProps({
 
 <template>
   <div class="scorers">
-    <p v-if="loading" class="scorers__hint">Loading top scorers…</p>
-    <p v-else-if="!scorers.length" class="scorers__hint">No scorer data yet.</p>
+    <p v-if="loading" class="scorers__hint">{{ $t('live.loadingScorers') }}</p>
+    <p v-else-if="!scorers.length" class="scorers__hint">{{ $t('live.noScorers') }}</p>
     <div v-else class="scorers__wrap">
       <table class="scorers__table">
         <thead>
           <tr>
             <th>#</th>
-            <th class="scorers__col-player">Player</th>
-            <th>Team</th>
-            <th title="Goals">G</th>
-            <th title="Appearances">A</th>
+            <th class="scorers__col-player">{{ $t('table.player') }}</th>
+            <th>{{ $t('table.team') }}</th>
+            <th :title="$t('table.goals')">{{ $t('table.goalsShort') }}</th>
+            <th :title="$t('table.appearances')">{{ $t('table.appsShort') }}</th>
           </tr>
         </thead>
         <tbody>

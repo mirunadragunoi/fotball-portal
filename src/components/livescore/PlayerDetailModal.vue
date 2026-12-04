@@ -134,13 +134,13 @@ function fmtRating(val) {
       class="pdm-backdrop"
       role="dialog"
       aria-modal="true"
-      :aria-label="`${player.name} details`"
+      :aria-label="t('a11y.playerDetails', { name: player.name })"
       @click="closeOnBackdrop"
       @keydown.esc="emit('close')"
     >
       <div class="pdm">
         <!-- close button -->
-        <button class="pdm__close" aria-label="Close" @click="emit('close')">✕</button>
+        <button class="pdm__close" :aria-label="t('common.close')" @click="emit('close')">✕</button>
 
         <!-- header -->
         <div class="pdm__header">
@@ -148,7 +148,7 @@ function fmtRating(val) {
             <img
               v-if="player.photo"
               :src="player.photo"
-              :alt="`Photo of ${player.name}`"
+              :alt="t('a11y.playerPhoto', { name: player.name })"
               class="pdm__photo"
               loading="lazy"
             />
@@ -229,19 +229,19 @@ function fmtRating(val) {
         <!-- WC 2026 fantasy stats (aggregated across matches) -->
         <template v-if="fantasy">
           <div class="pdm__section-title">
-            {{ t('worldcup.playerWcStats', 'Tournament 2026') }}
-            <span class="pdm__season-badge">{{ fantasy.matches }} {{ fantasy.matches === 1 ? t('worldcup.playerWcMatch', 'match') : t('worldcup.playerWcMatches', 'matches') }}</span>
+            {{ t('worldcup.playerWcStats') }}
+            <span class="pdm__season-badge">{{ fantasy.matches }} {{ fantasy.matches === 1 ? t('worldcup.playerWcMatch') : t('worldcup.playerWcMatches') }}</span>
           </div>
           <div class="pdm__grid-3">
             <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.goals }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerGoals') }}</div></div>
             <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.assists }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerAssists') }}</div></div>
-            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.shots }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcShots', 'Shots') }}</div></div>
-            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.passes }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcPasses', 'Passes') }}</div></div>
-            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.tackles }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcTackles', 'Tackles') }}</div></div>
-            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.duels }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcDuels', 'Duels') }}</div></div>
-            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.interceptions }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcIntercepts', 'Intercepts') }}</div></div>
-            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.clearances }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcClearances', 'Clearances') }}</div></div>
-            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.ball_touches }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcTouches', 'Touches') }}</div></div>
+            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.shots }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcShots') }}</div></div>
+            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.passes }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcPasses') }}</div></div>
+            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.tackles }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcTackles') }}</div></div>
+            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.duels }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcDuels') }}</div></div>
+            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.interceptions }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcIntercepts') }}</div></div>
+            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.clearances }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcClearances') }}</div></div>
+            <div class="pdm__stat"><div class="pdm__stat-val">{{ fantasy.ball_touches }}</div><div class="pdm__stat-lbl">{{ t('worldcup.playerWcTouches') }}</div></div>
           </div>
         </template>
 

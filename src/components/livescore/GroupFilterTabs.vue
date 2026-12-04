@@ -7,7 +7,7 @@ const emit = defineEmits(['update:active'])
 </script>
 
 <template>
-  <div class="gft" role="tablist" aria-label="Filter by group">
+  <div class="gft" role="tablist" :aria-label="$t('a11y.filterByGroup')">
     <button
       class="gft__btn"
       :class="{ 'gft__btn--active': active === 'all' }"
@@ -15,7 +15,7 @@ const emit = defineEmits(['update:active'])
       :aria-selected="active === 'all'"
       @click="emit('update:active', 'all')"
     >
-      All
+      {{ $t('common.all') }}
     </button>
     <button
       v-for="g in groups"

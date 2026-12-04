@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { statLabel } from '@/utils/statLabel'
 import { useLiveScoreStore } from '@/stores/livescore'
 import { useAuthStore } from '@/stores/auth'
 import { LIVESCORE_POLL, WC_2026_COMPETITION_ID } from '@/config/livescore'
@@ -12,7 +13,7 @@ import MatchCenterTabs from '@/components/livescore/MatchCenterTabs.vue'
 
 const route  = useRoute()
 const router = useRouter()
-const { t }  = useI18n()
+const { t, te }  = useI18n()
 const store  = useLiveScoreStore()
 const authStore = useAuthStore()
 
@@ -121,7 +122,7 @@ const statsNormalized = computed(() =>
       const av = parseFloat(stat.away_value ?? stat.away ?? 0) || 0
       const total = hv + av
       return {
-        type: stat.type || stat.name || stat.stat_name || '',
+        type: stat._rawKey ? statLabel(stat, t, te) : (stat.type || stat.name || stat.stat_name || ''),
         homeVal: String(stat.home ?? hv),
         awayVal: String(stat.away ?? av),
         homePercent: total > 0 ? Math.round((hv / total) * 100) : 50,
@@ -341,7 +342,7 @@ watch(matchId, async (id) => {
                 class="vplayer__back"
                 type="button"
                 @click="router.push({ name: 'Live' })"
-                aria-label="Back to live matches"
+                :aria-label="t('a11y.backToLive')"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
                 <span>{{ t('live.title') }}</span>
@@ -349,7 +350,7 @@ watch(matchId, async (id) => {
               <div class="vplayer__status" :class="{ 'vplayer__status--live': live }">
                 <span v-if="live" class="vplayer__live-dot" aria-hidden="true"></span>
                 <span v-if="live">LIVE · {{ minute }}'</span>
-                <span v-else-if="finished">FINAL</span>
+                <span v-else-if="finished">{{ t('live.final') }}</span>
                 <span v-else>{{ match?.status || '' }}</span>
               </div>
             </div>
@@ -358,7 +359,7 @@ watch(matchId, async (id) => {
             <div
               class="vplayer__board"
               role="region"
-              :aria-label="`${homeTeam.name} vs ${awayTeam.name}`"
+              :aria-label="t('a11y.matchup', { home: homeTeam.name, away: awayTeam.name })"
             >
               <!-- Home side -->
               <div class="vplayer__side vplayer__side--home">
@@ -378,7 +379,7 @@ watch(matchId, async (id) => {
                 </div>
                 <span class="vplayer__team-name">{{ homeTeam.name || '—' }}</span>
                 <!-- Show home goals only when we can attribute by side -->
-                <ul v-if="hasSidedGoals && homeGoals.length" class="vplayer__goals" aria-label="Home goals">
+                <ul v-if="hasSidedGoals && homeGoals.length" class="vplayer__goals" :aria-label="t('a11y.homeGoals')">
                   <li v-for="(g, i) in homeGoals" :key="g.id || i" class="vplayer__goal">
                     <span aria-hidden="true">⚽</span>
                     <span class="vplayer__goal-name">{{ playerName(g) }}</span>
@@ -389,13 +390,13 @@ watch(matchId, async (id) => {
 
               <!-- Score -->
               <div class="vplayer__score-wrap">
-                <div class="vplayer__score" aria-label="Score">
+                <div class="vplayer__score" :aria-label="t('a11y.score')">
                   <span class="vplayer__score-num">{{ score.home ?? '–' }}</span>
                   <span class="vplayer__score-sep" aria-hidden="true">:</span>
                   <span class="vplayer__score-num">{{ score.away ?? '–' }}</span>
                 </div>
                 <!-- Fallback: all goals in center when side is unknown -->
-                <ul v-if="!hasSidedGoals && allGoals.length" class="vplayer__goals vplayer__goals--center" aria-label="Goals">
+                <ul v-if="!hasSidedGoals && allGoals.length" class="vplayer__goals vplayer__goals--center" :aria-label="t('a11y.goals')">
                   <li v-for="(g, i) in allGoals" :key="g.id || i" class="vplayer__goal vplayer__goal--center">
                     <span aria-hidden="true">⚽</span>
                     <span class="vplayer__goal-min">{{ g.time ?? g.minute ?? g.sort ?? '' }}'</span>
@@ -423,7 +424,7 @@ watch(matchId, async (id) => {
                 </div>
                 <span class="vplayer__team-name">{{ awayTeam.name || '—' }}</span>
                 <!-- Show away goals only when we can attribute by side -->
-                <ul v-if="hasSidedGoals && awayGoals.length" class="vplayer__goals vplayer__goals--away" aria-label="Away goals">
+                <ul v-if="hasSidedGoals && awayGoals.length" class="vplayer__goals vplayer__goals--away" :aria-label="t('a11y.awayGoals')">
                   <li v-for="(g, i) in awayGoals" :key="g.id || i" class="vplayer__goal">
                     <span aria-hidden="true">⚽</span>
                     <span class="vplayer__goal-name">{{ playerName(g) }}</span>
@@ -467,7 +468,7 @@ watch(matchId, async (id) => {
             </div>
 
             <!-- ── Fake video controls ────────────────────────────────── -->
-            <div class="vplayer__controls" aria-label="Player controls">
+            <div class="vplayer__controls" :aria-label="t('a11y.playerControls')">
 
               <!-- Competition / venue line -->
               <div v-if="match?.competition?.name" class="vplayer__meta-line">
@@ -519,7 +520,7 @@ watch(matchId, async (id) => {
                   </button>
 
                   <!-- Next -->
-                  <button class="vplayer__btn" type="button" aria-label="Skip forward">
+                  <button class="vplayer__btn" type="button" :aria-label="t('a11y.skipForward')">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <polygon points="5,4 15,12 5,20"/>
                       <rect x="15" y="4" width="4" height="16" rx="1"/>
@@ -527,7 +528,7 @@ watch(matchId, async (id) => {
                   </button>
 
                   <!-- Volume -->
-                  <button class="vplayer__btn" type="button" aria-label="Volume">
+                  <button class="vplayer__btn" type="button" :aria-label="t('a11y.volume')">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                       <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
@@ -541,7 +542,7 @@ watch(matchId, async (id) => {
 
                 <div class="vplayer__ctrls-right">
                   <!-- Settings -->
-                  <button class="vplayer__btn" type="button" aria-label="Settings">
+                  <button class="vplayer__btn" type="button" :aria-label="t('a11y.settings')">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <circle cx="12" cy="12" r="3"/>
                       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -549,7 +550,7 @@ watch(matchId, async (id) => {
                   </button>
 
                   <!-- Picture-in-picture / quality -->
-                  <button class="vplayer__btn" type="button" aria-label="Quality">
+                  <button class="vplayer__btn" type="button" :aria-label="t('a11y.quality')">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
                       <line x1="8" y1="21" x2="16" y2="21"/>
@@ -558,7 +559,7 @@ watch(matchId, async (id) => {
                   </button>
 
                   <!-- Fullscreen -->
-                  <button class="vplayer__btn" type="button" aria-label="Fullscreen">
+                  <button class="vplayer__btn" type="button" :aria-label="t('a11y.fullscreen')">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polyline points="15 3 21 3 21 9"/>
                       <polyline points="9 21 3 21 3 15"/>
@@ -582,7 +583,7 @@ watch(matchId, async (id) => {
         <div class="details-col">
 
           <div v-if="store.detailError && !store.detailLoading" class="details-col__error" role="alert">
-            <span v-if="store.detailError === 'match_id_missing'">Match data unavailable.</span>
+            <span v-if="store.detailError === 'match_id_missing'">{{ t('live.matchUnavailable') }}</span>
             <span v-else>{{ t('live.errorLoad') }}</span>
           </div>
 
@@ -602,7 +603,7 @@ watch(matchId, async (id) => {
             <div class="ds__body">
               <p v-if="store.detailLoading" class="ds__hint">{{ t('live.loadingEvents') }}</p>
               <p v-else-if="!summaryEventsDescending.length" class="ds__hint">{{ t('live.noEvents') }}</p>
-              <ul v-else class="event-list" aria-label="Key events">
+              <ul v-else class="event-list" :aria-label="t('a11y.keyEvents')">
                 <li
                   v-for="(ev, i) in summaryEventsDescending"
                   :key="ev.id || i"
@@ -617,7 +618,7 @@ watch(matchId, async (id) => {
                       <span v-if="eventTeamName(ev)" class="event-item__team">({{ eventTeamName(ev) }})</span>
                     </span>
                     <span v-if="secondPlayerName(ev)" class="event-item__row event-item__second">
-                      {{ (ev.event || ev.type || '').toUpperCase() === 'SUBSTITUTION' ? '↑' : 'Assist:' }}
+                      {{ (ev.event || ev.type || '').toUpperCase() === 'SUBSTITUTION' ? '↑' : t('live.assistLabel') }}
                       {{ secondPlayerName(ev) }}
                     </span>
                   </span>
@@ -641,7 +642,7 @@ watch(matchId, async (id) => {
                 </div>
                 <div v-for="s in statsNormalized" :key="s.type" class="stat-row">
                   <span class="stat-row__val">{{ s.homeVal }}</span>
-                  <div class="stat-row__track" :aria-label="`${s.type}: home ${s.homeVal}, away ${s.awayVal}`">
+                  <div class="stat-row__track" :aria-label="t('a11y.statRow', { type: s.type, home: s.homeVal, away: s.awayVal })">
                     <div class="stat-row__fill stat-row__fill--home" :style="{ width: s.homePercent + '%' }"></div>
                     <div class="stat-row__fill stat-row__fill--away" :style="{ width: (100 - s.homePercent) + '%' }"></div>
                   </div>
@@ -666,15 +667,15 @@ watch(matchId, async (id) => {
                     <span class="lineups__name">{{ lineups[side].name }}</span>
                     <span v-if="lineups[side].formation" class="lineups__formation">{{ lineups[side].formation }}</span>
                   </div>
-                  <ul class="lineup-list" :aria-label="`${lineups[side].name} starting XI`">
+                  <ul class="lineup-list" :aria-label="t('a11y.startingXIOf', { team: lineups[side].name })">
                     <li v-for="(p, i) in lineups[side].starting" :key="p.id || i" class="lineup-item">
                       <span class="lineup-item__num">{{ lineupsPlayerNumber(p) || (i + 1) }}</span>
                       <span class="lineup-item__name">{{ lineupsPlayerName(p) }}</span>
                     </li>
                   </ul>
                   <template v-if="lineups[side].substitutes.length">
-                    <div class="lineups__subs-label">Substitutes</div>
-                    <ul class="lineup-list lineup-list--subs" :aria-label="`${lineups[side].name} substitutes`">
+                    <div class="lineups__subs-label">{{ t('live.substitutes') }}</div>
+                    <ul class="lineup-list lineup-list--subs" :aria-label="t('a11y.substitutesOf', { team: lineups[side].name })">
                       <li v-for="(p, i) in lineups[side].substitutes" :key="p.id || i" class="lineup-item lineup-item--sub">
                         <span class="lineup-item__num">{{ lineupsPlayerNumber(p) }}</span>
                         <span class="lineup-item__name">{{ lineupsPlayerName(p) }}</span>

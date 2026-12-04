@@ -71,7 +71,7 @@ function redirectUser() {
       <div class="dologin-page__brand" aria-hidden="true">⚽</div>
 
       <template v-if="status === 'loading'">
-        <div class="dologin-page__spinner" aria-label="Loading…"></div>
+        <div class="dologin-page__spinner" :aria-label="t('common.loading')"></div>
         <p class="dologin-page__text">{{ t('dologin.loading') }}</p>
       </template>
 

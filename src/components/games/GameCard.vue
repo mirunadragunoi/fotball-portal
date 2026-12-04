@@ -21,13 +21,13 @@ const overlayPlatforms = computed(() => (props.game.platform || []).filter(p => 
     <AuthLink
       :to="`/games/${game.id}`"
       class="game-card__thumb-link"
-      :aria-label="`View ${game.title}`"
+      :aria-label="t('a11y.viewItem', { title: game.title })"
       tabindex="-1"
     >
       <div class="game-card__thumb" :style="{ '--game-color': game.color }">
         <img
           :src="game.thumbnail"
-          :alt="`${game.title} game thumbnail`"
+          :alt="t('a11y.gameThumb', { title: game.title })"
           loading="lazy"
           class="game-card__img"
         />
@@ -36,12 +36,12 @@ const overlayPlatforms = computed(() => (props.game.platform || []).filter(p => 
         <!-- Platform badge on the poster only for non-HTML5 (Android = APK
              download): HTML5 is the default, is already shown under the
              poster, and the badge would cover the title lettered into the art. -->
-        <div v-if="overlayPlatforms.length" class="game-card__badges" aria-label="Available on">
+        <div v-if="overlayPlatforms.length" class="game-card__badges" :aria-label="t('a11y.availableOn')">
           <PlatformBadge v-for="p in overlayPlatforms" :key="p" :kind="p" />
         </div>
 
         <!-- Rating chip -->
-        <div v-if="game.rating > 0" class="game-card__rating" aria-label="Rating">
+        <div v-if="game.rating > 0" class="game-card__rating" :aria-label="t('a11y.rating')">
           <AppIcon name="star" :size="11" stroke="var(--color-accent)" />
           {{ game.rating }}
         </div>

@@ -19,14 +19,14 @@ function navigate() {
   <button
     class="tfc"
     :class="{ 'tfc--no-link': !team.id }"
-    :aria-label="`${team.name}, Group ${team.group}`"
+    :aria-label="t('a11y.teamGroup', { name: team.name, group: team.group })"
     @click="navigate"
   >
     <div class="tfc__logo-wrap">
       <img
         v-if="team.logo"
         :src="team.logo"
-        :alt="`${team.name} logo`"
+        :alt="t('a11y.teamLogo', { name: team.name })"
         class="tfc__logo"
         loading="lazy"
         width="56"

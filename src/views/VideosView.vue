@@ -40,14 +40,14 @@ onMounted(() => {
     </section>
 
     <!-- F1: featured hero grid -->
-    <section v-if="!isF2 && store.featured.length" class="videos-hero-grid" aria-label="Featured videos">
+    <section v-if="!isF2 && store.featured.length" class="videos-hero-grid" :aria-label="t('a11y.featuredVideos')">
       <div class="videos-hero-grid__inner">
         <div class="videos-hero-grid__layout">
           <!-- Big featured card -->
           <RouterLink
             :to="`/videos/${store.featured[0].id}`"
             class="videos-hero-card videos-hero-card--big"
-            :aria-label="`Watch: ${store.featured[0].title}`"
+            :aria-label="t('a11y.watchItem', { title: store.featured[0].title })"
           >
             <img
               :src="store.featured[0].thumbnail"
@@ -62,7 +62,7 @@ onMounted(() => {
               </div>
             </div>
             <div class="videos-hero-card__info">
-              <span class="videos-hero-card__featured-tag">Featured</span>
+              <span class="videos-hero-card__featured-tag">{{ t('common.featured') }}</span>
               <h3 class="videos-hero-card__title">{{ store.featured[0].title }}</h3>
               <p class="videos-hero-card__meta">{{ [store.featured[0].duration, store.featured[0].category].filter(Boolean).join(' · ') }}</p>
             </div>
@@ -74,7 +74,7 @@ onMounted(() => {
             :key="video.id"
             :to="`/videos/${video.id}`"
             class="videos-hero-card"
-            :aria-label="`Watch: ${video.title}`"
+            :aria-label="t('a11y.watchItem', { title: video.title })"
           >
             <img :src="video.thumbnail" :alt="video.title" class="videos-hero-card__img" loading="lazy" />
             <div class="videos-hero-card__overlay" aria-hidden="true"></div>

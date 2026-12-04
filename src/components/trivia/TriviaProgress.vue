@@ -7,7 +7,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="trivia-progress" role="status" :aria-label="`Question ${current} of ${total}`">
+  <div class="trivia-progress" role="status" :aria-label="$t('a11y.questionOf', { current, total })">
     <div class="trivia-progress__meta">
       <span class="trivia-progress__label">{{ current }} / {{ total }}</span>
       <span class="trivia-progress__score">{{ score }}</span>

@@ -65,9 +65,9 @@ function goBack() {
   <div v-if="game" class="game-play" :class="{ 'game-play--fs': isFullscreen, 'game-play--f2': isF2 }">
     <!-- HUD top bar -->
     <div class="game-play__hud">
-      <button class="game-play__back" @click="goBack" :aria-label="`Back to ${game.title} details`">
+      <button class="game-play__back" @click="goBack" :aria-label="t('a11y.backToGame', { title: game.title })">
         <AppIcon name="chev-l" :size="16" />
-        Back
+        {{ t('common.back') }}
       </button>
 
       <div class="game-play__title-wrap">
@@ -85,7 +85,7 @@ function goBack() {
         <button
           class="game-play__hud-btn"
           @click="isMuted = !isMuted"
-          :aria-label="isMuted ? 'Unmute' : 'Mute'"
+          :aria-label="isMuted ? t('a11y.unmute') : t('a11y.mute')"
           :aria-pressed="isMuted"
         >
           <AppIcon :name="isMuted ? 'x' : 'volume'" :size="16" />
@@ -93,12 +93,12 @@ function goBack() {
         <button
           class="game-play__hud-btn"
           @click="isFullscreen = !isFullscreen"
-          :aria-label="isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'"
+          :aria-label="isFullscreen ? t('a11y.exitFullscreen') : t('a11y.enterFullscreen')"
           :aria-pressed="isFullscreen"
         >
           <AppIcon name="fs" :size="16" />
         </button>
-        <button class="game-play__hud-btn" aria-label="Share this game">
+        <button class="game-play__hud-btn" :aria-label="t('a11y.shareGame')">
           <AppIcon name="share" :size="16" />
         </button>
       </div>
@@ -131,17 +131,17 @@ function goBack() {
 
     <!-- HUD bottom bar -->
     <div class="game-play__hud game-play__hud--bottom">
-      <div class="game-play__stats" aria-label="Game stats">
+      <div class="game-play__stats" :aria-label="t('a11y.gameStats')">
         <span v-if="game.rating > 0"><AppIcon name="star" :size="13" stroke="var(--color-accent)" /> {{ game.rating }}</span>
         <span v-if="game.duration !== '—'">
           <AppIcon name="clock" :size="13" /> {{ game.duration }}
         </span>
       </div>
       <div class="game-play__hud-actions">
-        <button class="game-play__hud-btn" aria-label="Save to favourites">
+        <button class="game-play__hud-btn" :aria-label="t('a11y.saveFavourite')">
           <AppIcon name="heart" :size="16" />
         </button>
-        <RouterLink :to="`/games/${game.id}`" class="game-play__hud-btn" aria-label="View game details">
+        <RouterLink :to="`/games/${game.id}`" class="game-play__hud-btn" :aria-label="t('a11y.viewGameDetails')">
           <AppIcon name="settings" :size="16" />
         </RouterLink>
       </div>

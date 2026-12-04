@@ -41,7 +41,7 @@ onMounted(async () => {
     <section class="gd-hero" aria-labelledby="game-title">
       <div class="gd-hero__inner">
         <!-- Breadcrumb -->
-        <nav class="gd-breadcrumb" aria-label="Breadcrumb">
+        <nav class="gd-breadcrumb" :aria-label="t('a11y.breadcrumb')">
           <RouterLink to="/games">{{ t('nav.games') }}</RouterLink>
           <span aria-hidden="true">/</span>
           <span>{{ game.category }}</span>
@@ -60,7 +60,7 @@ onMounted(async () => {
             />
             <img
               :src="game.thumbnail"
-              :alt="`${game.title} gameplay screenshot`"
+              :alt="t('a11y.gameScreenshot', { title: game.title })"
               class="gd-hero__screenshot-img"
             />
             <div class="gd-hero__screenshot-overlay" aria-hidden="true"></div>
@@ -100,7 +100,7 @@ onMounted(async () => {
 
             <h1 id="game-title" class="gd-hero__title">{{ game.title }}</h1>
 
-            <div v-if="game.rating > 0" class="gd-hero__stats" aria-label="Game statistics">
+            <div v-if="game.rating > 0" class="gd-hero__stats" :aria-label="t('a11y.gameStats')">
               <div class="gd-hero__stat">
                 <div class="gd-hero__stat-label">{{ t('games.rating') }}</div>
                 <div class="gd-hero__stat-value">
@@ -145,7 +145,7 @@ onMounted(async () => {
     </section>
 
     <!-- About + sidebar -->
-    <section class="gd-about" aria-label="Game information">
+    <section class="gd-about" :aria-label="t('a11y.gameInfo')">
       <div class="gd-about__inner">
         <div class="gd-about__main">
           <h2 class="gd-about__heading">{{ t('games.about') }}</h2>

@@ -89,7 +89,7 @@ const stageOptions = computed(() => [
         </div>
         <div class="history-match__body">
           <p class="history-match__name">{{ item.matchName }}</p>
-          <div class="history-match__score" aria-label="Score">
+          <div class="history-match__score" :aria-label="t('a11y.score')">
             <span class="history-match__team">{{ item.homeTeamName }}</span>
             <strong class="history-match__result">{{ item.score }}</strong>
             <span class="history-match__team">{{ item.awayTeamName }}</span>

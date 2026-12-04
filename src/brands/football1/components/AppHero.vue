@@ -35,7 +35,7 @@ watch(
 </script>
 
 <template>
-  <section class="f1-hero" aria-label="Hero banner">
+  <section class="f1-hero" :aria-label="t('a11y.heroBanner')">
     <div class="f1-hero__bg" aria-hidden="true">
       <img
         :src="landing.hero"
@@ -78,7 +78,7 @@ watch(
       </div>
 
       <!-- Right: live scores widget (phase 2) -->
-      <aside v-if="showLiveWidget" class="f1-hero__scores" aria-label="Live match scores">
+      <aside v-if="showLiveWidget" class="f1-hero__scores" :aria-label="t('a11y.liveMatchScores')">
         <div class="f1-hero__scores-header">
           <span class="f1-hero__live-dot" aria-hidden="true"></span>
           <span>{{ t('hero.f1.liveLabel') }}</span>
@@ -116,7 +116,7 @@ watch(
     </div>
 
     <!-- Breaking news ticker -->
-    <div class="f1-hero__ticker" aria-label="Breaking news ticker">
+    <div class="f1-hero__ticker" :aria-label="t('a11y.newsTicker')">
       <span class="f1-hero__ticker-label">{{ t('hero.f1.tickerLabel') }}</span>
       <span class="f1-hero__ticker-item">{{ t('hero.f1.tickerItem1') }}</span>
       <span class="f1-hero__ticker-sep" aria-hidden="true">·</span>

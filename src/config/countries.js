@@ -13,8 +13,10 @@ export const COUNTRIES = {
   SK: { code: 'SK', defaultLanguage: 'sk', languages: ['sk'] },
   PL: { code: 'PL', defaultLanguage: 'pl', languages: ['pl'] },
   FR: { code: 'FR', defaultLanguage: 'fr', languages: ['fr'] },
-  // Iraq — Arabic, right-to-left (RTL handled in i18n/index.js + logical CSS).
-  IQ: { code: 'IQ', defaultLanguage: 'ar', languages: ['ar'] },
+  // Iraq — Arabic by default (right-to-left, see i18n/index.js + logical CSS),
+  // English selectable in the footer; the choice is kept in the
+  // '<storagePrefix>-locale-IQ' cookie (same mechanism as GB en/ro).
+  IQ: { code: 'IQ', defaultLanguage: 'ar', languages: ['ar', 'en'] },
 }
 
 /**
