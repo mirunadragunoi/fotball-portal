@@ -5,6 +5,10 @@ defineProps({
   stroke: { type: String, default: 'currentColor' },
   strokeWidth: { type: Number, default: 1.75 },
 })
+
+// Icons that point "forward"/"back": mirrored in right-to-left locales
+// (global .rtl-flip rule in styles/main.scss). Play/media icons are not.
+const DIRECTIONAL_ICONS = new Set(['chev-l', 'chev-r'])
 </script>
 
 <template>
@@ -18,6 +22,7 @@ defineProps({
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
+    :class="{ 'rtl-flip': DIRECTIONAL_ICONS.has(name) }"
     style="display: block; flex: 0 0 auto"
   >
     <path v-if="name === 'menu'" d="M3 6h18M3 12h18M3 18h18"/>

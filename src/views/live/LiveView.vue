@@ -174,7 +174,7 @@ function isQuickActive(id) {
           <template v-else-if="store.filterEurope && !Object.keys(store.matchesByCompetition).length && store.liveMatches.length">
             <p class="live-page__no-europe">{{ t('live.noEuropeMatches') }}</p>
             <button class="live-page__show-all" @click="store.toggleEuropeFilter">
-              {{ t('live.showAll') }} →
+              {{ t('live.showAll') }} <span class="rtl-flip" aria-hidden="true">→</span>
             </button>
           </template>
           <EmptyState v-else :message="t('live.emptyLiveMessage')" :show-reset="false" />
@@ -197,7 +197,7 @@ function isQuickActive(id) {
           <template v-else-if="store.filterEurope && !store.filteredFixtures.length && store.fixtures.length">
             <p class="live-page__no-europe">{{ t('live.noEuropeMatches') }}</p>
             <button class="live-page__show-all" @click="store.toggleEuropeFilter">
-              {{ t('live.showAll') }} →
+              {{ t('live.showAll') }} <span class="rtl-flip" aria-hidden="true">→</span>
             </button>
           </template>
           <EmptyState v-else :message="t('live.emptyFixturesMessage')" :show-reset="false" />

@@ -23,13 +23,18 @@ const isFullscreen = ref(false)
 // left exactly as they are. Keep the default referrer policy on the iframe:
 // "no-referrer" would break the games' own detection.
 const OWN_HTML5_GAMES_PREFIX = 'https://media.rvdhub.com/games4/'
+// Languages the games are translated into. Any other portal locale (ar on
+// iq.goalplaza.com, fr on fr.goalplaza.com) gets English explicitly instead
+// of a code the game would not recognise.
+const GAME_LANGS = new Set(['en', 'pl', 'cz', 'cs', 'ro', 'sk'])
 
 const iframeSrc = computed(() => {
   const url = game.value?.playUrl
   if (!url || !url.startsWith(OWN_HTML5_GAMES_PREFIX)) return url
   try {
     const u = new URL(url)
-    if (!u.searchParams.has('lang')) u.searchParams.set('lang', locale.value)
+    const lang = GAME_LANGS.has(locale.value) ? locale.value : 'en'
+    if (!u.searchParams.has('lang')) u.searchParams.set('lang', lang)
     return u.toString()
   } catch {
     return url
@@ -252,7 +257,7 @@ function goBack() {
 .game-play__hud-actions {
   display: flex;
   gap: 6px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .game-play__hud-btn {

@@ -22,7 +22,7 @@ onMounted(() => {
   <section class="nw">
     <header class="nw__header">
       <h2 class="nw__title">📰 {{ t('news.latest') }}</h2>
-      <RouterLink to="/news" class="nw__see-all">{{ t('news.seeAll') }} →</RouterLink>
+      <RouterLink to="/news" class="nw__see-all">{{ t('news.seeAll') }} <span class="rtl-flip" aria-hidden="true">→</span></RouterLink>
     </header>
 
     <div v-if="store.loading" class="nw__list">

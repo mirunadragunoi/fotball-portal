@@ -18,7 +18,7 @@ const store = useNews({ autoRefresh: true })
 const brandLanguages = computed(() => brandStore.config?.newsLanguages || ['en'])
 
 // Native language names (shown in their own language, locale-independent).
-const NATIVE_NAME = { en: 'English', ro: 'Română', pl: 'Polski', sk: 'Slovenčina', cs: 'Čeština', fr: 'Français' }
+const NATIVE_NAME = { en: 'English', ro: 'Română', pl: 'Polski', sk: 'Slovenčina', cs: 'Čeština', fr: 'Français', ar: 'العربية' }
 function langName(code) {
   return NATIVE_NAME[code] || String(code).toUpperCase()
 }

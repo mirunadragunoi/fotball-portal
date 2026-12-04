@@ -13,6 +13,7 @@ const LOCALE_BCP47 = {
   sk: 'sk-SK',
   pl: 'pl-PL',
   fr: 'fr-FR',
+  ar: 'ar-IQ-u-nu-latn', // Arabic, Western digits (matches scores/API numbers)
 }
 
 const EN_FALLBACK = {

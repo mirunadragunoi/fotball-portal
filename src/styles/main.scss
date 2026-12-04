@@ -5,6 +5,23 @@
 @use '../brands/football1/styles/overrides' as f1;
 @use '../brands/football2/styles/overrides' as f2;
 
+// Right-to-left (Arabic, iq.goalplaza.com). Layout mirrors via <html dir="rtl">
+// + logical CSS properties; only direction-bound glyphs need flipping.
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] span.rtl-flip {
+  display: inline-block;
+}
+
+// Latin brand fonts have no Arabic glyphs: put an Arabic face first. Higher
+// specificity than the brand overrides (:root[data-brand=…]).
+:root[data-brand][lang="ar"] {
+  --font-heading: 'Cairo', 'Poppins', 'Inter', sans-serif;
+  --font-body: 'Cairo', 'Inter', system-ui, sans-serif;
+}
+
 // Utility classes
 .visually-hidden {
   position: absolute;

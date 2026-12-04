@@ -173,7 +173,8 @@ const emit = defineEmits(['platform', 'category', 'sort'])
 .filter-bar__sort {
   appearance: none;
   height: 38px;
-  padding: 0 36px 0 14px;
+  padding-block: 0;
+  padding-inline: 14px 36px;
   border-radius: var(--radius-button);
   background: var(--color-surface);
   border: 1px solid var(--color-line);
@@ -191,7 +192,7 @@ const emit = defineEmits(['platform', 'category', 'sort'])
 
 .filter-bar__sort-icon {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   pointer-events: none;
   color: var(--color-text-secondary);
 }

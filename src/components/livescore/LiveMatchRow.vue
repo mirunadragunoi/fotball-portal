@@ -162,7 +162,7 @@ function onCompetitionClick() {
 <style scoped>
 .live-row {
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: 14px 16px;
   border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
   border-radius: var(--radius-card);
@@ -251,7 +251,7 @@ function onCompetitionClick() {
 
 .live-row__team--away {
   flex-direction: row-reverse;
-  text-align: right;
+  text-align: end;
 }
 
 .live-row__logo {

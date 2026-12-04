@@ -3,7 +3,7 @@ export default {
   name: 'Goal Plaza',
   displayName: 'Goal Plaza',
   tagline: 'Football, but make it fun.',
-  countries: ['GB', 'RO', 'CZ', 'FR'],
+  countries: ['GB', 'RO', 'CZ', 'FR', 'IQ'],
   // Feed languages offered on the News page (in order). Uses feed lang codes
   // (Czech = 'cs'). Goal Plaza covers GB/RO/CZ (no French football feed yet).
   newsLanguages: ['en', 'ro', 'cs'],

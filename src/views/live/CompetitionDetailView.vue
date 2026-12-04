@@ -315,7 +315,7 @@ const tabs = computed(() => [
 <template>
   <main class="comp-view">
     <div class="comp-view__inner">
-      <button class="comp-view__back" @click="router.back()">← {{ t('common.back', 'Back') }}</button>
+      <button class="comp-view__back" @click="router.back()"><span class="rtl-flip" aria-hidden="true">←</span> {{ t('common.back', 'Back') }}</button>
 
       <div class="comp-view__head">
         <div class="comp-view__title-wrap">
@@ -324,7 +324,7 @@ const tabs = computed(() => [
           <span v-if="competition?.country" class="comp-view__country">{{ competition.country }}</span>
         </div>
         <RouterLink :to="`/live/standings/${competitionId}`" class="comp-view__standings-link">
-          {{ t('live.fullStandings', 'Full Standings') }} →
+          {{ t('live.fullStandings', 'Full Standings') }} <span class="rtl-flip" aria-hidden="true">→</span>
         </RouterLink>
       </div>
 
@@ -660,7 +660,7 @@ const tabs = computed(() => [
 }
 
 .comp-view__fx-home {
-  text-align: right;
+  text-align: end;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -668,7 +668,7 @@ const tabs = computed(() => [
 }
 
 .comp-view__fx-away {
-  text-align: left;
+  text-align: start;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -725,7 +725,7 @@ const tabs = computed(() => [
   letter-spacing: 0.06em;
   color: var(--color-text-secondary);
 }
-.comp-view__aftable-l, .comp-view__afname { text-align: left; min-width: 120px; }
+.comp-view__aftable-l, .comp-view__afname { text-align: start; min-width: 120px; }
 .comp-view__afrank { color: var(--color-text-secondary); font-size: 12px; }
 .comp-view__afname { font-weight: 600; }
 .comp-view__afteam { font-size: 12px; color: var(--color-text-secondary); }
@@ -747,7 +747,7 @@ const tabs = computed(() => [
 .comp-view__injury-info { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .comp-view__injury-name { font-weight: 600; font-size: 13px; color: var(--color-text); }
 .comp-view__injury-team { font-size: 11px; color: var(--color-text-secondary); }
-.comp-view__injury-reason { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; text-align: right; }
+.comp-view__injury-reason { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; text-align: end; }
 .comp-view__injury-why { font-size: 12px; color: var(--color-text); }
 .comp-view__injury-type { font-size: 10px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
 

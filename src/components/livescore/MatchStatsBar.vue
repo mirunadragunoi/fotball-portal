@@ -73,11 +73,13 @@ const awayPct = computed(() => 100 - homePct.value)
 
 .stat-bar__fill--home {
   background: var(--color-primary);
-  border-radius: 3px 0 0 3px;
+  border-start-start-radius: 3px;
+  border-end-start-radius: 3px;
 }
 
 .stat-bar__fill--away {
   background: var(--color-text-secondary);
-  border-radius: 0 3px 3px 0;
+  border-start-end-radius: 3px;
+  border-end-end-radius: 3px;
 }
 </style>

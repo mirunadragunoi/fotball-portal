@@ -268,8 +268,8 @@ function onMobileAuthClick() {
 
 .app-header__nav-indicator {
   position: absolute;
-  left: 10px;
-  right: 10px;
+  inset-inline-start: 10px;
+  inset-inline-end: 10px;
   bottom: 4px;
   height: 2px;
   background: var(--nav-indicator);
@@ -368,8 +368,8 @@ function onMobileAuthClick() {
 .app-header__mobile-menu {
   position: absolute;
   top: 100%;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-line);
   padding: 16px var(--content-padding);

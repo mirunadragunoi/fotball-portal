@@ -248,7 +248,7 @@ function goBack() {
 
     <!-- ═══ Club / generic team mode ═══ -->
     <div v-else class="team-view__inner">
-      <button class="team-view__back" @click="goBack">← {{ t('common.back', 'Back') }}</button>
+      <button class="team-view__back" @click="goBack"><span class="rtl-flip" aria-hidden="true">←</span> {{ t('common.back', 'Back') }}</button>
 
       <div v-if="loading" class="team-view__loading">
         <div class="team-view__skel team-view__skel--head"></div>
@@ -492,7 +492,7 @@ function goBack() {
 
 /* ── API-Football enrichment ── */
 .team-view__form { display: flex; align-items: center; gap: 5px; margin: 8px 0 12px; }
-.team-view__form-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-secondary); margin-right: 4px; }
+.team-view__form-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-secondary); margin-inline-end: 4px; }
 .team-view__form-dot {
   width: 22px; height: 22px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
@@ -517,14 +517,14 @@ function goBack() {
 .team-view__fx-date { font-size: 11px; color: var(--color-text-secondary); white-space: nowrap; display: flex; align-items: center; gap: 5px; }
 .team-view__fx-status { font-size: 9px; font-weight: 800; letter-spacing: 0.04em; color: var(--color-accent, #dc2626); border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; }
 .team-view__fixture--off { opacity: 0.7; }
-.team-view__fx-home { text-align: right; font-weight: 600; }
+.team-view__fx-home { text-align: end; font-weight: 600; }
 .team-view__fx-vs { color: var(--color-text-secondary); }
 .team-view__fx-away { font-weight: 600; }
 
 .team-view__injuries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
 .team-view__injury { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 7px 10px; border-radius: 7px; background: color-mix(in srgb, var(--color-text) 4%, transparent); }
 .team-view__injury-name { font-weight: 600; color: var(--color-text); }
-.team-view__injury-reason { margin-left: auto; font-size: 12px; color: var(--color-text-secondary); }
+.team-view__injury-reason { margin-inline-start: auto; font-size: 12px; color: var(--color-text-secondary); }
 
 .team-view__matches { display: flex; flex-direction: column; gap: 4px; }
 
@@ -545,8 +545,8 @@ function goBack() {
 .team-view__match:hover { background: color-mix(in srgb, var(--color-text) 6%, transparent); }
 
 .team-view__match-date { font-size: 11px; color: var(--color-text-secondary); white-space: nowrap; }
-.team-view__match-home { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.team-view__match-away { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team-view__match-home { text-align: end; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team-view__match-away { text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .team-view__match-name--bold { font-weight: 700; }
 
 .team-view__match-score {

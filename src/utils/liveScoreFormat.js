@@ -32,9 +32,12 @@ const COUNTRY_TZ = {
   SK: 'Europe/Bratislava',
   PL: 'Europe/Warsaw',
   FR: 'Europe/Paris',
+  IQ: 'Asia/Baghdad',
 }
 
-const LOCALE_BCP47 = { en: 'en-GB', ro: 'ro-RO', cz: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL', fr: 'fr-FR' }
+// ar: Arabic formatting with Western digits, so kickoff times match the scores
+// (which arrive from the API in Western digits).
+const LOCALE_BCP47 = { en: 'en-GB', ro: 'ro-RO', cz: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL', fr: 'fr-FR', ar: 'ar-IQ-u-nu-latn' }
 
 export function getCountryTimezone() {
   return COUNTRY_TZ[getCountryKey()] || 'UTC'

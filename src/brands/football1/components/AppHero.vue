@@ -330,7 +330,7 @@ watch(
 }
 
 .f1-hero__match-home {
-  text-align: right;
+  text-align: end;
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;

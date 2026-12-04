@@ -131,7 +131,7 @@ function optionClass(index) {
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: 15px;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
 }

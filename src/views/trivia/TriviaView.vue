@@ -207,7 +207,7 @@ function onPlayAgain() {
 
 .trivia-intro__highlights li {
   position: relative;
-  padding-left: 28px;
+  padding-inline-start: 28px;
   font-size: 14px;
   line-height: 1.45;
   color: var(--color-text-secondary);
@@ -216,7 +216,7 @@ function onPlayAgain() {
 .trivia-intro__highlights li::before {
   content: '';
   position: absolute;
-  left: 4px;
+  inset-inline-start: 4px;
   top: 7px;
   width: 8px;
   height: 8px;

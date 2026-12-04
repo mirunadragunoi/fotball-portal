@@ -325,7 +325,7 @@ const predPercent = computed(() => prediction.value?.predictions?.percent || nul
   background: var(--color-surface);
   border: 1px solid color-mix(in srgb, var(--color-text) 6%, transparent);
 }
-.mc__event-min { font-size: 11px; font-weight: 800; color: var(--color-text-secondary); text-align: right; font-variant-numeric: tabular-nums; }
+.mc__event-min { font-size: 11px; font-weight: 800; color: var(--color-text-secondary); text-align: end; font-variant-numeric: tabular-nums; }
 .mc__event-icon { font-size: 14px; line-height: 1.4; }
 .mc__event-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .mc__event-player { font-size: 13px; font-weight: 700; color: var(--color-text); }
@@ -345,7 +345,7 @@ const predPercent = computed(() => prediction.value?.predictions?.percent || nul
 .mc__rating-row--top { background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); }
 .mc__rating-name { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: 13px; font-weight: 600; color: var(--color-text); }
 .mc__rating-meta { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); }
-.mc__rating-badge { font-size: 10px; font-weight: 800; color: var(--color-primary); margin-left: 6px; }
+.mc__rating-badge { font-size: 10px; font-weight: 800; color: var(--color-primary); margin-inline-start: 6px; }
 .mc__rating-val {
   flex-shrink: 0;
   font-family: var(--font-heading);
@@ -372,7 +372,7 @@ const predPercent = computed(() => prediction.value?.predictions?.percent || nul
 .mc__pred-track { height: 8px; border-radius: 8px; background: color-mix(in srgb, var(--color-text) 10%, transparent); overflow: hidden; }
 .mc__pred-fill { height: 100%; background: var(--color-primary); border-radius: 8px; }
 .mc__pred-fill--draw { background: var(--color-text-secondary); }
-.mc__pred-pct { font-size: 12px; font-weight: 800; color: var(--color-text); min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+.mc__pred-pct { font-size: 12px; font-weight: 800; color: var(--color-text); min-width: 40px; text-align: end; font-variant-numeric: tabular-nums; }
 .mc__pred-advice { font-size: 13px; color: var(--color-text); margin: 0; padding: 8px 10px; border-radius: 7px; background: color-mix(in srgb, var(--color-primary) 8%, transparent); }
 .mc__pred-meta { font-size: 12px; color: var(--color-text-secondary); margin: 0; }
 </style>

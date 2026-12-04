@@ -13,6 +13,8 @@ export const COUNTRIES = {
   SK: { code: 'SK', defaultLanguage: 'sk', languages: ['sk'] },
   PL: { code: 'PL', defaultLanguage: 'pl', languages: ['pl'] },
   FR: { code: 'FR', defaultLanguage: 'fr', languages: ['fr'] },
+  // Iraq — Arabic, right-to-left (RTL handled in i18n/index.js + logical CSS).
+  IQ: { code: 'IQ', defaultLanguage: 'ar', languages: ['ar'] },
 }
 
 /**
@@ -29,6 +31,7 @@ const SUBDOMAIN_COUNTRY = {
   sk:    'SK',
   pl:    'PL',
   fr:    'FR',
+  iq:    'IQ',
 }
 
 export function subdomainToCountry(subdomain) {

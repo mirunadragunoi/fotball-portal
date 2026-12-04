@@ -80,7 +80,7 @@ function initials(name) {
   overflow: hidden;
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
-  text-align: left;
+  text-align: start;
   width: 100%;
   padding: 0;
 }
@@ -125,7 +125,7 @@ function initials(name) {
 .ppc__number {
   position: absolute;
   top: 7px;
-  left: 7px;
+  inset-inline-start: 7px;
   background: var(--color-primary);
   color: #fff;
   font-family: var(--font-heading);
@@ -168,7 +168,7 @@ function initials(name) {
 .ppc__team-logo {
   position: absolute;
   bottom: 8px;
-  right: 8px;
+  inset-inline-end: 8px;
   width: 20px;
   height: 20px;
   object-fit: contain;

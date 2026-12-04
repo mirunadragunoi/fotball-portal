@@ -141,7 +141,7 @@ const overlayPlatforms = computed(() => (props.game.platform || []).filter(p => 
 .game-card__badges {
   position: absolute;
   top: 12px;
-  left: 12px;
+  inset-inline-start: 12px;
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
@@ -150,7 +150,7 @@ const overlayPlatforms = computed(() => (props.game.platform || []).filter(p => 
 .game-card__rating {
   position: absolute;
   top: 12px;
-  right: 12px;
+  inset-inline-end: 12px;
   display: inline-flex;
   align-items: center;
   gap: 4px;

@@ -175,7 +175,7 @@ onMounted(() => {
 
 .f2-hero__blob--1 {
   top: -60px;
-  right: -60px;
+  inset-inline-end: -60px;
   width: 280px;
   height: 280px;
   background: radial-gradient(circle, rgba(255, 196, 0, 0.4) 0%, transparent 70%);
@@ -183,7 +183,7 @@ onMounted(() => {
 
 .f2-hero__blob--2 {
   bottom: -120px;
-  left: 30%;
+  inset-inline-start: 30%;
   width: 360px;
   height: 360px;
   background: radial-gradient(circle, rgba(255, 23, 68, 0.33) 0%, transparent 70%);
@@ -317,7 +317,7 @@ onMounted(() => {
   font-size: 22px;
   font-weight: 800;
   color: #fff;
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 
 .f2-hero__trust-sep {

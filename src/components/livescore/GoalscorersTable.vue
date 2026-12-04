@@ -67,7 +67,7 @@ defineProps({
 
 .scorers__col-player,
 .scorers__player {
-  text-align: left;
+  text-align: start;
   min-width: 120px;
 }
 

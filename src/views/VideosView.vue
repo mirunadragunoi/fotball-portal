@@ -260,16 +260,16 @@ onMounted(() => {
 
 .videos-hero-card__info {
   position: absolute;
-  left: 24px;
+  inset-inline-start: 24px;
   bottom: 24px;
-  right: 24px;
+  inset-inline-end: 24px;
   color: var(--color-text);
 }
 
 .videos-hero-card__info--small {
-  left: 14px;
+  inset-inline-start: 14px;
   bottom: 14px;
-  right: 14px;
+  inset-inline-end: 14px;
 }
 
 .videos-hero-card__featured-tag {

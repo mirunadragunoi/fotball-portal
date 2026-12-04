@@ -150,7 +150,7 @@ function open() {
   background: color-mix(in srgb, var(--color-text) 8%, transparent);
 }
 .nc__sep { opacity: 0.4; }
-.nc__read-more { margin-left: auto; font-weight: 600; color: var(--color-primary); opacity: 0.8; }
+.nc__read-more { margin-inline-start: auto; font-weight: 600; color: var(--color-primary); opacity: 0.8; }
 
 @media (max-width: 480px) {
   .nc__img-wrap { width: 80px; }

@@ -108,7 +108,7 @@ function posChange(row, i) {
 
 .live-standings__th-team,
 .live-standings__team {
-  text-align: left;
+  text-align: start;
   min-width: 150px;
 }
 

@@ -143,7 +143,7 @@ watch(competitionId, () => {
     <!-- Hero -->
     <section class="tv-hero" :aria-label="competitionName">
       <div class="tv-hero__inner">
-        <RouterLink :to="{ name: 'Competitions' }" class="tv-hero__back">← {{ t('nav.competitions') }}</RouterLink>
+        <RouterLink :to="{ name: 'Competitions' }" class="tv-hero__back"><span class="rtl-flip" aria-hidden="true">←</span> {{ t('nav.competitions') }}</RouterLink>
         <div class="tv-hero__titles">
           <h1 class="tv-hero__title">{{ competitionName }}</h1>
           <span v-if="tierBadge" class="tv-hero__badge">{{ tierBadge }}</span>

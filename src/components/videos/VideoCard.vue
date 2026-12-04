@@ -163,7 +163,7 @@ function formatDate(iso) {
 
 .video-card__cat {
   position: absolute;
-  left: 10px;
+  inset-inline-start: 10px;
   top: 10px;
   padding: 3px 7px;
   border-radius: 3px;
@@ -175,7 +175,7 @@ function formatDate(iso) {
 }
 
 .video-card--f2 .video-card__cat {
-  left: 12px;
+  inset-inline-start: 12px;
   top: 12px;
   padding: 5px 10px;
   border-radius: 999px;
@@ -185,7 +185,7 @@ function formatDate(iso) {
 
 .video-card__duration {
   position: absolute;
-  left: 10px;
+  inset-inline-start: 10px;
   bottom: 10px;
   padding: 3px 7px;
   border-radius: 3px;
@@ -199,8 +199,8 @@ function formatDate(iso) {
 }
 
 .video-card--f2 .video-card__duration {
-  left: auto;
-  right: 12px;
+  inset-inline-start: auto;
+  inset-inline-end: 12px;
   bottom: 12px;
   border-radius: 6px;
   background: rgba(16, 17, 42, 0.85);

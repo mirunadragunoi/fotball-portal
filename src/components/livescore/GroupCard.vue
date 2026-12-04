@@ -163,7 +163,7 @@ function teamHasLink(row) {
 
 .group-card__th-team,
 .group-card__team {
-  text-align: left;
+  text-align: start;
 }
 
 .group-card__team {
@@ -182,7 +182,7 @@ function teamHasLink(row) {
   font-weight: 600;
   color: var(--color-text);
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   transition: color 0.15s ease;
 }
 
@@ -192,7 +192,7 @@ function teamHasLink(row) {
 }
 
 .group-card__live-score {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 10px;
   font-weight: 700;
   color: var(--color-accent);

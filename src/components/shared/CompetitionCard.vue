@@ -34,10 +34,12 @@ const subtitle = computed(() => {
   <RouterLink :to="target" class="comp-card">
     <span class="comp-card__crest" aria-hidden="true">{{ monogram }}</span>
     <span class="comp-card__text">
-      <span class="comp-card__name">{{ competition.name }}</span>
+      <!-- dir="auto": competition names are Latin data; in an RTL page the
+           ellipsis must still cut the END of the name, not its start. -->
+      <span class="comp-card__name" dir="auto">{{ competition.name }}</span>
       <span v-if="subtitle" class="comp-card__sub">{{ subtitle }}</span>
     </span>
-    <span class="comp-card__arrow" aria-hidden="true">→</span>
+    <span class="comp-card__arrow rtl-flip" aria-hidden="true">→</span>
   </RouterLink>
 </template>
 
@@ -96,6 +98,11 @@ const subtitle = computed(() => {
   white-space: nowrap;
 }
 
+/* Latin name in an RTL card: keep it next to the crest (right), see dir="auto". */
+[dir="rtl"] .comp-card__name {
+  text-align: right;
+}
+
 .comp-card__sub {
   font-size: 12px;
   color: var(--color-text-secondary);
@@ -111,5 +118,12 @@ const subtitle = computed(() => {
 .comp-card:hover .comp-card__arrow {
   color: var(--color-primary);
   transform: translateX(2px);
+}
+
+/* RTL: keep the mirrored arrow mirrored on hover (nudge goes the other way).
+   Plain ancestor selector on purpose: in scoped CSS `:global(...)` would
+   replace the WHOLE selector and hit <html>. */
+[dir="rtl"] .comp-card:hover .comp-card__arrow {
+  transform: scaleX(-1) translateX(2px);
 }
 </style>

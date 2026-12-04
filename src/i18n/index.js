@@ -7,6 +7,7 @@ import baseCz from '@/i18n/locales/cz.json'
 import baseSk from '@/i18n/locales/sk.json'
 import basePl from '@/i18n/locales/pl.json'
 import baseFr from '@/i18n/locales/fr.json'
+import baseAr from '@/i18n/locales/ar.json'
 
 // Brand overrides — only keys that differ from base
 import f1En from '@/brands/football1/i18n/locales/en.json'
@@ -21,6 +22,7 @@ import f2Cz from '@/brands/football2/i18n/locales/cz.json'
 import f2Sk from '@/brands/football2/i18n/locales/sk.json'
 import f2Pl from '@/brands/football2/i18n/locales/pl.json'
 import f2Fr from '@/brands/football2/i18n/locales/fr.json'
+import f2Ar from '@/brands/football2/i18n/locales/ar.json'
 
 import { getBrandConfig, getBrandKey, getCountry, getCountryKey } from '@/config/brand'
 import { getCookie, setCookie } from '@/utils/cookies'
@@ -44,7 +46,7 @@ function mergeMessages(base, override) {
 
 const BRAND_LOCALES = {
   football1: { en: f1En, ro: f1Ro, cz: f1Cz, sk: f1Sk, pl: f1Pl },
-  football2: { en: f2En, ro: f2Ro, cz: f2Cz, sk: f2Sk, pl: f2Pl, fr: f2Fr },
+  football2: { en: f2En, ro: f2Ro, cz: f2Cz, sk: f2Sk, pl: f2Pl, fr: f2Fr, ar: f2Ar },
 }
 
 const BASE_LOCALES = {
@@ -54,6 +56,7 @@ const BASE_LOCALES = {
   sk: baseSk,
   pl: basePl,
   fr: baseFr,
+  ar: baseAr,
 }
 
 const brand      = getBrandConfig()
@@ -90,17 +93,29 @@ export const i18n = createI18n({
   globalInjection: true,
 })
 
-if (typeof document !== 'undefined') {
-  document.documentElement.setAttribute('lang', initialLocale)
+// Right-to-left locales. <html dir> flips the whole layout: flex/grid mirror
+// on their own and component CSS uses logical properties (margin-inline-*,
+// inset-inline-*, text-align: start/end). Direction-bound glyphs (arrows,
+// chevrons) carry .rtl-flip, mirrored in styles/main.scss.
+const RTL_LOCALES = new Set(['ar'])
+
+export function isRtlLocale(locale) {
+  return RTL_LOCALES.has(locale)
 }
+
+function applyDocumentLocale(locale) {
+  if (typeof document === 'undefined') return
+  document.documentElement.setAttribute('lang', locale)
+  document.documentElement.setAttribute('dir', isRtlLocale(locale) ? 'rtl' : 'ltr')
+}
+
+applyDocumentLocale(initialLocale)
 
 export function setLocale(locale) {
   if (!country?.languages?.includes(locale)) return
   i18n.global.locale.value = locale
   setCookie(cookieName, locale)
-  if (typeof document !== 'undefined') {
-    document.documentElement.setAttribute('lang', locale)
-  }
+  applyDocumentLocale(locale)
 }
 
 export function getCurrentLocale() {
@@ -114,6 +129,7 @@ export const LOCALE_LABELS = {
   sk: 'Slovenčina',
   pl: 'Polski',
   fr: 'Français',
+  ar: 'العربية',
 }
 
 export const availableLocales = (country?.languages || ['en']).map(code => ({

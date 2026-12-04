@@ -288,9 +288,9 @@ onMounted(async () => {
 
 .gd-hero__screenshot-bottom {
   position: absolute;
-  left: 16px;
+  inset-inline-start: 16px;
   bottom: 16px;
-  right: 16px;
+  inset-inline-end: 16px;
 }
 
 .gd-hero__trending {

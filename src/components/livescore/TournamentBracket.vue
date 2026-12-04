@@ -99,7 +99,7 @@ function matchId(m) {
   flex-direction: column;
   gap: 4px;
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: 10px 12px;
   border-radius: var(--radius-card);
   border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);

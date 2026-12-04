@@ -36,7 +36,7 @@ const team2Info = computed(() => h2hData.value.team2 || h2hData.value.away_team 
 <template>
   <main class="h2h-view">
     <div class="h2h-view__inner">
-      <button class="h2h-view__back" @click="router.back()">← {{ t('common.back', 'Back') }}</button>
+      <button class="h2h-view__back" @click="router.back()"><span class="rtl-flip" aria-hidden="true">←</span> {{ t('common.back', 'Back') }}</button>
 
       <div class="h2h-view__head">
         <div class="h2h-view__team">

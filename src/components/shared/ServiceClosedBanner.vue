@@ -13,7 +13,7 @@ const brandStore = useBrandStore()
 
 const notice = computed(() => getServiceNotice(brandStore.activeBrand, getCountryKey()))
 
-const BCP47 = { en: 'en-GB', cz: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL', ro: 'ro-RO', fr: 'fr-FR' }
+const BCP47 = { en: 'en-GB', cz: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL', ro: 'ro-RO', fr: 'fr-FR', ar: 'ar-IQ-u-nu-latn' }
 
 // Parse YYYY-MM-DD as a local calendar date (no UTC shift).
 function formatDate(iso) {
@@ -52,7 +52,7 @@ const brandName = computed(() => brandStore.config?.displayName || '')
   padding: 16px 20px;
   border-radius: var(--radius-card);
   border: 1px solid var(--color-accent);
-  border-left-width: 6px;
+  border-inline-start-width: 6px;
   background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-body);

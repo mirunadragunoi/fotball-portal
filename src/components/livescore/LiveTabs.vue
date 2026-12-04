@@ -70,7 +70,7 @@ const { t } = useI18n()
 }
 
 .live-tabs__badge {
-  margin-left: 4px;
+  margin-inline-start: 4px;
   color: var(--color-accent);
   font-size: 10px;
 }

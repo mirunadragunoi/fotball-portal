@@ -35,7 +35,8 @@ const { t } = useI18n()
   align-items: center;
   gap: 8px;
   max-width: 420px;
-  padding: 4px 4px 4px 14px;
+  padding-block: 4px;
+  padding-inline: 14px 4px;
   border-radius: var(--radius-button);
   border: 1px solid var(--color-line);
   background: var(--color-surface);

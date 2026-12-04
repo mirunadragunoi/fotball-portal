@@ -23,7 +23,7 @@ const competitions = computed(() =>
       <div class="top-comps__head">
         <h2 id="top-comps-heading" class="top-comps__title">{{ t('home.topCompetitions') }}</h2>
         <RouterLink to="/competitions" class="top-comps__all">
-          {{ t('home.viewAllCompetitions') }} →
+          {{ t('home.viewAllCompetitions') }} <span class="rtl-flip" aria-hidden="true">→</span>
         </RouterLink>
       </div>
 
@@ -88,7 +88,9 @@ const competitions = computed(() =>
     padding: 24px 16px 0;
   }
   .top-comps__grid {
-    grid-template-columns: repeat(2, 1fr);
+    /* minmax(0, …): plain 1fr has an auto minimum, so long nowrap names
+       widened the columns past the screen (sideways scroll on mobile). */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 }

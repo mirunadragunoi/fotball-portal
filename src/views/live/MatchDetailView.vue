@@ -937,8 +937,8 @@ watch(matchId, async (id) => {
   gap: 8px;
 }
 
-.vplayer__side--home { align-items: flex-end; text-align: right; }
-.vplayer__side--away { align-items: flex-start; text-align: left; }
+.vplayer__side--home { align-items: flex-end; text-align: end; }
+.vplayer__side--away { align-items: flex-start; text-align: start; }
 
 .vplayer__logo-wrap {
   width: 64px;
@@ -1135,7 +1135,7 @@ watch(matchId, async (id) => {
   color: var(--color-primary, #69f0ae);
   min-width: 30px;
   flex-shrink: 0;
-  text-align: right;
+  text-align: end;
   padding-top: 1px;
   font-variant-numeric: tabular-nums;
 }
@@ -1160,8 +1160,8 @@ watch(matchId, async (id) => {
 .vplayer__stream-fade {
   position: absolute;
   bottom: 0;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   height: 70px;
   background: linear-gradient(to bottom, transparent, #080d11 80%);
   pointer-events: none;
@@ -1225,7 +1225,7 @@ watch(matchId, async (id) => {
 
 .vplayer__timeline-thumb {
   position: absolute;
-  right: -5px;
+  inset-inline-end: -5px;
   top: 50%;
   transform: translateY(-50%);
   width: 11px;
@@ -1297,7 +1297,7 @@ watch(matchId, async (id) => {
   flex-direction: column;
   min-height: calc(100dvh - var(--header-height, 64px));
   background: var(--color-bg);
-  border-left: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-inline-start: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
   order: 2;
   overflow-y: auto;
 }
@@ -1305,7 +1305,7 @@ watch(matchId, async (id) => {
 @media (max-width: 900px) {
   .details-col {
     order: 2;
-    border-left: none;
+    border-inline-start: none;
     border-top: 2px solid color-mix(in srgb, var(--color-text) 10%, transparent);
     min-height: unset;
     overflow-y: visible;
@@ -1404,7 +1404,7 @@ watch(matchId, async (id) => {
   font-size: 11px;
   font-weight: 800;
   color: var(--color-text-secondary);
-  text-align: right;
+  text-align: end;
   padding-top: 2px;
   font-variant-numeric: tabular-nums;
 }
@@ -1472,11 +1472,11 @@ watch(matchId, async (id) => {
   font-size: 13px;
   font-weight: 800;
   color: var(--color-text);
-  text-align: right;
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
 
-.stat-row__val--r { text-align: left; }
+.stat-row__val--r { text-align: start; }
 
 .stat-row__track {
   display: flex;
@@ -1493,12 +1493,14 @@ watch(matchId, async (id) => {
 
 .stat-row__fill--home {
   background: var(--color-primary);
-  border-radius: 4px 0 0 4px;
+  border-start-start-radius: 4px;
+  border-end-start-radius: 4px;
 }
 
 .stat-row__fill--away {
   background: var(--color-secondary);
-  border-radius: 0 4px 4px 0;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
 }
 
 .stat-row__label {

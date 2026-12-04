@@ -114,7 +114,7 @@ function formList(row) {
 
 .standings__th-team,
 .standings__team {
-  text-align: left;
+  text-align: start;
 }
 
 .standings__team {

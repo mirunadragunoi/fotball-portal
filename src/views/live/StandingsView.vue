@@ -39,7 +39,7 @@ const liveRows = computed(() => compStore.liveStandings || [])
 <template>
   <main class="standings-view">
     <div class="standings-view__inner">
-      <button class="standings-view__back" @click="router.back()">← {{ t('common.back', 'Back') }}</button>
+      <button class="standings-view__back" @click="router.back()"><span class="rtl-flip" aria-hidden="true">←</span> {{ t('common.back', 'Back') }}</button>
 
       <div class="standings-view__head">
         <h1 class="standings-view__title">{{ t('live.standings', 'Standings') }}</h1>

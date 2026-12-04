@@ -160,6 +160,8 @@ const PHONE_COUNTRIES = [
   { code: 'CZ', dialCode: '+420', hint: '6xxxxxxxx', length: 9,  pattern: /^[67]\d{8}$/ },
   { code: 'SK', dialCode: '+421', hint: '9xxxxxxxx', length: 9,  pattern: /^9\d{8}$/ },
   { code: 'PL', dialCode: '+48', hint: '5xxxxxxxx',  length: 9,  pattern: /^[5-9]\d{8}$/ },
+  // Iraq: mobiles are 7xx xxx xxxx (10 digits after +964: Zain 78x/79x, Asiacell 77x, Korek 75x).
+  { code: 'IQ', dialCode: '+964', hint: '7xxxxxxxxx', length: 10, pattern: /^7\d{9}$/ },
 ]
 
 const selectedPhoneCountry = computed(() => {
@@ -478,7 +480,7 @@ onBeforeUnmount(() => { recaptchaWidgetId.value = null })
 
 .legal-content :deep(p)  { margin: .75rem 0; }
 .legal-content :deep(ul),
-.legal-content :deep(ol) { padding-left: 1.5rem; margin: .75rem 0; }
+.legal-content :deep(ol) { padding-inline-start: 1.5rem; margin: .75rem 0; }
 .legal-content :deep(li) { margin-bottom: .35rem; }
 .legal-content :deep(a)  { color: var(--color-primary); }
 
@@ -572,7 +574,7 @@ onBeforeUnmount(() => { recaptchaWidgetId.value = null })
   font-size: .9rem;
   font-weight: 600;
   color: var(--color-text-secondary);
-  border-right: 1px solid var(--color-line, rgba(0,0,0,.1));
+  border-inline-end: 1px solid var(--color-line, rgba(0,0,0,.1));
   white-space: nowrap;
   user-select: none;
 }

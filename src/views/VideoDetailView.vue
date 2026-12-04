@@ -108,7 +108,7 @@ onMounted(async () => {
   if (!store.getById(route.params.id)) router.replace('/videos')
 })
 
-const LOCALE_BCP47 = { en: 'en-GB', ro: 'ro-RO', cz: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL' }
+const LOCALE_BCP47 = { en: 'en-GB', ro: 'ro-RO', cz: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL', fr: 'fr-FR', ar: 'ar-IQ-u-nu-latn' }
 function formatDate(iso) {
   if (!iso) return ''
   const bcp47 = LOCALE_BCP47[String(locale.value || 'en').toLowerCase()] || 'en-GB'
@@ -319,7 +319,7 @@ function formatDate(iso) {
 .vd-player__cat-label {
   position: absolute;
   top: 12px;
-  left: 12px;
+  inset-inline-start: 12px;
   padding: 4px 8px;
   border-radius: 3px;
   background: color-mix(in srgb, var(--color-accent) 20%, transparent);
@@ -334,7 +334,7 @@ function formatDate(iso) {
 .vd-player__duration {
   position: absolute;
   bottom: 12px;
-  right: 12px;
+  inset-inline-end: 12px;
   padding: 3px 7px;
   border-radius: 3px;
   background: rgba(0, 0, 0, 0.72);

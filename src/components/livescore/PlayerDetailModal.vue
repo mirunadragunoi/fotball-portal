@@ -253,7 +253,7 @@ function fmtRating(val) {
               <span class="pdm__transfer-date">{{ fmtTransferDate(tr.date) }}</span>
               <span class="pdm__transfer-move">
                 <span>{{ tr.teams?.out?.name || '—' }}</span>
-                <span class="pdm__transfer-arrow" aria-hidden="true">→</span>
+                <span class="pdm__transfer-arrow rtl-flip" aria-hidden="true">→</span>
                 <span>{{ tr.teams?.in?.name || '—' }}</span>
               </span>
               <span v-if="tr.type" class="pdm__transfer-type">{{ tr.type }}</span>
@@ -402,7 +402,7 @@ function fmtRating(val) {
 .pdm__close {
   position: absolute;
   top: 14px;
-  right: 14px;
+  inset-inline-end: 14px;
   width: 32px;
   height: 32px;
   border-radius: 50%;

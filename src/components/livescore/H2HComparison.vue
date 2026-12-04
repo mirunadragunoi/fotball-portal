@@ -226,7 +226,7 @@ function resultLabel(m) {
 }
 
 .h2h__home {
-  text-align: right;
+  text-align: end;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -234,7 +234,7 @@ function resultLabel(m) {
 }
 
 .h2h__away {
-  text-align: left;
+  text-align: start;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;

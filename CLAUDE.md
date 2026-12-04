@@ -216,6 +216,21 @@ Triggered by a journalist complaint (possible ČTÚ / ČOI / ÚOOÚ escalation).
 - Typo fixed: "officiálních afiliací" → "oficiálních afiliací" (CZ) and the SK equivalent.
 - **Goal Plaza × CZ subscription discontinued** — billing stopped **2026-10-01**. Paid access ran to the end of each paid period — **no end date is shown**: billing retries pushed some access past 8 Oct (to late October), and a fixed date contradicted support's answers to customers. `src/config/serviceNotices.js` (`brand × country`) drives: the permanent `ServiceClosedBanner` (`components/shared/`, i18n `serviceNotice.*`, past tense) on Home (top of `<main>`) and `/login`; and **sign-up closure** — the `/login` "Sign up" link is hidden, `goToSignup()` is a no-op, and the router guard sends `/signup` to `/login`. Don't just delete the `landingUrls.js` mapping to "close" a market: `goToSignup` would then fall back to the internal `/signup` form. Nation Foot × CZ is deliberately untouched. The operator footer (incl. the 99 Kč price line) stays on purpose.
 
+### Iraq market on Goal Plaza — Arabic, right-to-left (2026-12, branch `feature/goalplaza-iraq-arabic`)
+
+`iq.goalplaza.com` → country **IQ** (`defaultLanguage: 'ar'`, `languages: ['ar']`), added to `football2.countries` only. 7th locale **`ar`** (`src/i18n/locales/ar.json` base + `src/brands/football2/i18n/locales/ar.json`), key-identical to `en` (**497 keys** in every locale). Tournament copy is the generic **"بطولة 2026"** — no كأس العالم / FIFA. Iraqi month names (حزيران، تموز). Brand name stays Latin "Goal Plaza".
+
+- **RTL mechanism:** `i18n/index.js` sets `<html lang dir>` (`RTL_LOCALES = {'ar'}`, `applyDocumentLocale`). Flex/grid mirror by themselves; component CSS was converted to **logical properties** (`margin/padding-inline-*`, `inset-inline-*`, `border-inline-*`, `text-align: start|end`, `border-start-*-radius`). **New CSS must use logical properties, never `left`/`right`/`margin-left`…** — the only physical survivor is the `left:50% + translateX(-50%)` centring in the Goal Plaza hero notch.
+- Direction-bound glyphs: text arrows `→ ←` in templates are wrapped in `<span class="rtl-flip">`; `AppIcon` `chev-l`/`chev-r` get `.rtl-flip`; mirrored by `[dir="rtl"] .rtl-flip` in `styles/main.scss`. Write arrows in **Arabic strings** already pointing the RTL way (`←` = forward).
+- **Never use `:global(...)` in scoped CSS for RTL rules** — Vue replaces the whole selector with the inner part (`:global([dir=rtl]) .x` became `[dir=rtl]` and mirrored the entire `<html>`). Use a plain ancestor: `[dir="rtl"] .x`.
+- Latin data in RTL (competition/team names) that truncates with an ellipsis needs `dir="auto"` (see `CompetitionCard`), otherwise the ellipsis eats the start of the name.
+- Fonts: `Cairo` (Google Fonts link in `index.html`) is put first for `:root[data-brand][lang="ar"]`; Latin brand fonts have no Arabic glyphs.
+- Dates/times: `ar → 'ar-IQ-u-nu-latn'` (Arabic formatting, **Western digits**, to match scores from the API). Timezone `IQ → Asia/Baghdad`.
+- Own HTML5 games get `?lang=en` for locales they don't support (`ar`, `fr`).
+- Unsubscribe form knows `IQ` (+964, `7xxxxxxxxx`); the footer link stays CZ/SK-only.
+- Fixed along the way (all markets): the mobile Top Competitions grid overflowed sideways (`repeat(2, 1fr)` → `minmax(0, 1fr)`).
+- **Not wired yet:** no carrier landing for Goal Plaza × IQ (sign-up falls back to the internal `/signup` form), no operator/price footer data for IQ, backend must know country `IQ` + language `ar` for legal pages / news / login, no Arabic news feeds, live-score team names stay English (`LIVESCORE_LANG_MAP` has no `ar`), trivia falls back to English. ~94 hardcoded English strings in templates (all markets) still show in English.
+
 ### Own HTML5 games catalogue v1.2 (2026-12, branch `feature/html5-v1.2-games`)
 
 All licensed games (10 HTML5 + 17 Android) on Nation Foot (portal 80) and Goal Plaza (portal 81) are replaced by 20 own HTML5 football games (catalogue `jocuri_html`, release v1.2). `/football/products` now returns **only type 1** for games — 0 Android. Videos unchanged. DB work is done in RVDPlatform, not here; **deploy only after the games are live on both portals in the DB.**

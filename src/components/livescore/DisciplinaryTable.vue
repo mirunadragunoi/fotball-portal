@@ -74,7 +74,7 @@ function red(p) {
 
 .disc__col-player,
 .disc__player {
-  text-align: left;
+  text-align: start;
   min-width: 120px;
 }
 

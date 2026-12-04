@@ -65,12 +65,12 @@ const { t } = useI18n()
 .history-drawer {
   position: fixed;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: min(400px, 100vw);
   height: 100%;
   padding: 28px 24px;
   background: var(--color-surface);
-  border-left: 1px solid var(--color-line);
+  border-inline-start: 1px solid var(--color-line);
   box-shadow: -8px 0 32px rgba(0, 0, 0, 0.25);
   z-index: 201;
   overflow-y: auto;
@@ -79,7 +79,7 @@ const { t } = useI18n()
 .history-drawer__close {
   position: absolute;
   top: 16px;
-  right: 16px;
+  inset-inline-end: 16px;
   border: none;
   background: transparent;
   color: var(--color-text);
