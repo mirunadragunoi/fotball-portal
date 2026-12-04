@@ -15,8 +15,22 @@ document.title = brandConfig.displayName || 'Football Portal'
 const app = createApp(App)
 const pinia = createPinia()
 
-app.use(pinia)
-app.use(router)
-app.use(i18n)
+function start() {
+  app.use(pinia)
+  app.use(router)
+  app.use(i18n)
 
-app.mount('#app')
+  app.mount('#app')
+}
+
+// Arena (Phase 1a) — behind VITE_ARENA_ENABLED (default off). Vite inlines the
+// flag, so with it off this branch and the whole src/arena tree are dropped.
+// Routes must exist before app.use(router) starts the initial navigation.
+if (import.meta.env.VITE_ARENA_ENABLED === 'true') {
+  import('./arena/install.js')
+    .then((m) => m.installArena(router))
+    .catch((e) => console.error('[arena] install failed', e))
+    .finally(start)
+} else {
+  start()
+}

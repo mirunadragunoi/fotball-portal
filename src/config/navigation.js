@@ -23,7 +23,18 @@ export function getVisibleNavKeys() {
   if (PHASE2_FEATURES.trivia) keys.push('trivia')
   if (PHASE2_FEATURES.history) keys.push('history')
   if (PHASE2_FEATURES.live) keys.push('live')
+  // Arena (Phase 1a) — only when VITE_ARENA_ENABLED === 'true'.
+  if (import.meta.env.VITE_ARENA_ENABLED === 'true') keys.push('arena')
   return keys
+}
+
+/** Adds the Arena item right after Games when the Arena flag is on. */
+export function withArenaNav(navItems = []) {
+  if (import.meta.env.VITE_ARENA_ENABLED !== 'true') return navItems
+  if (navItems.some((item) => item.key === 'arena')) return navItems
+  return navItems.flatMap((item) =>
+    item.key === 'games' ? [item, { key: 'arena', path: '/arena', public: true }] : [item],
+  )
 }
 
 export function filterVisibleNav(navItems = []) {

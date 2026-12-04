@@ -5,8 +5,13 @@ import GameGrid from '@/components/games/GameGrid.vue'
 import SectionHeader from '@/components/shared/SectionHeader.vue'
 import AppIcon from '@/components/shared/AppIcon.vue'
 import { useGamesStore } from '@/stores/games'
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, defineAsyncComponent } from 'vue'
 import { useBrandStore } from '@/stores/brand'
+
+// Arena (Phase 1a) — prominent entry, only when VITE_ARENA_ENABLED === 'true'.
+const ArenaGamesEntry = import.meta.env.VITE_ARENA_ENABLED === 'true'
+  ? defineAsyncComponent(() => import('@/arena/components/ArenaGamesEntry.vue'))
+  : null
 
 const { t } = useI18n()
 const store = useGamesStore()
@@ -39,6 +44,8 @@ onMounted(() => {
         <p class="games-page-header__subtitle">{{ t('games.subtitle') }}</p>
       </div>
     </section>
+
+    <component :is="ArenaGamesEntry" v-if="ArenaGamesEntry" />
 
     <GameFilters />
 

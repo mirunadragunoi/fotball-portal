@@ -8,7 +8,7 @@ import { useAuth } from '@/composables/useAuth'
 import AppIcon from '@/components/shared/AppIcon.vue'
 import AuthLink from '@/components/shared/AuthLink.vue'
 import brandLogo from '@brand/assets/logo.svg'
-import { filterVisibleNav, PHASE2_LIVE_HERO_ENABLED } from '@/config/navigation'
+import { filterVisibleNav, withArenaNav, PHASE2_LIVE_HERO_ENABLED } from '@/config/navigation'
 import { useGamesStore } from '@/stores/games'
 import { useVideosStore } from '@/stores/videos'
 import { useLiveScoreStore } from '@/stores/livescore'
@@ -45,7 +45,7 @@ newsStore.checkAvailability()
 // Always derive label from i18n — brand config labels are English-only fallbacks
 const navItems = computed(() =>
   filterVisibleNav(
-    (config.value?.nav || [
+    withArenaNav(config.value?.nav || [
       { key: 'home',         path: '/' },
       { key: 'live',         path: '/live' },
       { key: 'competitions', path: '/competitions' },
@@ -103,7 +103,7 @@ function onMobileAuthClick() {
           v-for="item in navItems"
           :key="item.key"
           :to="item.path"
-          :public="item.path === '/'"
+          :public="item.public || item.path === '/'"
           class="app-header__nav-link"
           :class="{
             'app-header__nav-link--active': isActive(item),
@@ -154,7 +154,7 @@ function onMobileAuthClick() {
             v-for="item in navItems"
             :key="item.key"
             :to="item.path"
-            :public="item.path === '/'"
+            :public="item.public || item.path === '/'"
             class="app-header__mobile-link"
             :class="{
               'app-header__mobile-link--active': isActive(item),

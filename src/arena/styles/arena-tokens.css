@@ -1,0 +1,108 @@
+/*
+ * Arena identity — "floodlit broadcast".
+ * Every Arena surface that hosts play (hub hero, game stages, score bug) sits
+ * on a NIGHT plate derived from the brand's own variables, lit by the brand
+ * accent. Around it, normal brand surfaces. Loaded only by Arena chunks.
+ *
+ *  football1 (dark): night = brand bg pulled toward pitch green.
+ *  football2 (light): night = brand ink pulled toward electric blue,
+ *                     so the light portal gets a deep navy stadium.
+ */
+:root {
+  --arena-night: color-mix(in srgb, var(--color-bg) 84%, var(--color-primary));
+  --arena-night-2: color-mix(in srgb, var(--arena-night) 86%, #ffffff);
+  --arena-night-line: color-mix(in srgb, #ffffff 14%, transparent);
+  --arena-on-night: #f2f5f8;
+  --arena-on-night-dim: color-mix(in srgb, var(--arena-on-night) 68%, transparent);
+  --arena-light: var(--color-accent);
+  --arena-on-light: color-mix(in srgb, var(--arena-night) 92%, #000000);
+  --arena-good: color-mix(in srgb, var(--color-primary) 55%, #7cf29a);
+  --arena-bad: var(--color-red);
+  --arena-turf: color-mix(in srgb, var(--color-primary) 70%, #0b2a12);
+  --arena-turf-2: color-mix(in srgb, var(--color-primary) 52%, #0b2a12);
+  --arena-radius: var(--radius-card);
+  --arena-cut: 14px; /* the broadcast slant on plates and tabs */
+  --arena-ease: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+
+:root[data-brand='football2'] {
+  --arena-night: color-mix(in srgb, var(--color-text) 86%, var(--color-secondary));
+  --arena-night-2: color-mix(in srgb, var(--arena-night) 84%, #ffffff);
+  --arena-turf: color-mix(in srgb, var(--color-primary) 62%, #06331a);
+  --arena-turf-2: color-mix(in srgb, var(--color-primary) 46%, #06331a);
+}
+
+/* Floodlights: two soft beams from the top corners. Used on stage plates. */
+.arena-floodlit {
+  background:
+    radial-gradient(60% 90% at 8% -20%, color-mix(in srgb, var(--arena-light) 22%, transparent), transparent 60%),
+    radial-gradient(60% 90% at 92% -20%, color-mix(in srgb, var(--arena-light) 16%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--arena-night-2), var(--arena-night));
+  color: var(--arena-on-night);
+}
+
+.arena-tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.arena-focus:focus-visible,
+.arena-root :is(a, button, input, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--arena-light);
+  outline-offset: 2px;
+}
+
+.arena-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Primary Arena CTA: accent light on night ink — readable in both brands. */
+.arena-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--radius-button);
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--arena-light);
+  color: var(--arena-on-light);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.arena-btn:hover { filter: brightness(1.06); }
+.arena-btn:active { transform: translateY(1px) scale(0.99); }
+.arena-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.arena-btn--ghost {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.arena-btn--danger {
+  background: var(--arena-bad);
+  color: #ffffff;
+}
+.arena-btn--sm { min-height: 40px; font-size: 15px; padding: 0 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-root *,
+  .arena-root *::before,
+  .arena-root *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

@@ -1,5 +1,5 @@
 <script setup>
-import { shallowRef, onMounted, computed, watch } from 'vue'
+import { shallowRef, onMounted, computed, watch, defineAsyncComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useBrandStore } from '@/stores/brand'
 import AppIcon from '@/components/shared/AppIcon.vue'
@@ -17,6 +17,11 @@ import { useNewsStore } from '@/stores/news'
 import { useAuthStore } from '@/stores/auth'
 import { useGamesStore } from '@/stores/games'
 import { useVideosStore } from '@/stores/videos'
+
+// Arena (Phase 1a) — only when VITE_ARENA_ENABLED === 'true' (tree-shaken otherwise).
+const ArenaHomeBlock = import.meta.env.VITE_ARENA_ENABLED === 'true'
+  ? defineAsyncComponent(() => import('@/arena/components/ArenaHomeBlock.vue'))
+  : null
 
 const { t } = useI18n()
 const brandStore = useBrandStore()
@@ -104,6 +109,8 @@ const f2Tiles = computed(() => {
     <TopCompetitions />
 
     <FeaturedGames />
+
+    <component :is="ArenaHomeBlock" v-if="ArenaHomeBlock" />
 
     <HomeShowcase />
 
