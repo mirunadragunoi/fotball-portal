@@ -2,7 +2,7 @@
   "nav": { "arena": "Arena" },
   "arena": {
     "name": "Arena",
-    "tagline": "Dwie szybkie gry piłkarskie z tygodniowymi rankingami. Pobij swój rekord i pnij się w tabeli.",
+    "tagline": "Gry piłkarskie z tygodniowymi rankingami. Graj, pnij się w górę i wróć za tydzień.",
     "noPrizes": "Tylko dla zabawy: punkty i ranking. Bez nagród, zakładów i zakupów.",
     "hub": {
       "profile": "Mój profil w Arenie",
@@ -44,6 +44,8 @@
       "me": "Twoje miejsce: {rank}.",
       "meNone": "Nie ma cię jeszcze w tym rankingu.",
       "report": "Zgłoś gracza {name}",
+      "reportUsername": "Zgłoś nazwę gracza",
+      "reportUsernameOf": "Zgłoś nazwę gracza: {name}",
       "error": "Nie udało się wczytać rankingu.",
       "retry": "Spróbuj ponownie",
       "hiddenRow": "Ukryty wpis",
@@ -110,7 +112,8 @@
       "offensive_name": "Obraźliwa nazwa",
       "cheating": "Oszustwo",
       "other": "Inny powód",
-      "send": "Wyślij zgłoszenie",
+      "confirm": "Wysłać zgłoszenie do moderatorów? {name} nie dowie się, kto je wysłał.",
+      "send": "Zgłoś",
       "sent": "Dziękujemy. Sprawdzimy to.",
       "cancel": "Anuluj"
     },
@@ -148,6 +151,7 @@
       "cancel": "Anuluj",
       "noOpponent": "Nikogo nie ma online. Grasz z komputerem.",
       "onlineOpponent": "Rywal online",
+      "kickoff": "Za chwilę początek",
       "you": "Ty",
       "roleShoot": "Strzelasz",
       "roleKeep": "Bronisz",

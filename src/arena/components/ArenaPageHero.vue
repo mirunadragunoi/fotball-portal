@@ -1,5 +1,7 @@
 <script setup>
-/** The floodlit stage header shared by every Arena page. */
+/** The floodlit stage header shared by every Arena page, with chalk pitch marks behind the copy. */
+import PitchMarks from './PitchMarks.vue'
+
 defineProps({
   title: { type: String, required: true },
   lead: { type: String, default: '' },
@@ -9,6 +11,7 @@ defineProps({
 
 <template>
   <header class="phero arena-floodlit">
+    <PitchMarks class="phero__marks" />
     <div class="phero__inner">
       <div class="phero__back"><slot name="back" /></div>
       <h1 class="phero__title">{{ title }}</h1>
@@ -44,8 +47,19 @@ defineProps({
   background: repeating-linear-gradient(90deg, var(--arena-turf) 0 48px, var(--arena-turf-2) 48px 96px);
   box-shadow: 0 -1px 0 var(--arena-night-line);
 }
+/* Chalk pitch: right-anchored, faded out toward the copy so text contrast is untouched. */
+.phero__marks {
+  top: 6px;
+  right: 0;
+  bottom: 22px;
+  width: min(640px, 72%);
+  height: calc(100% - 28px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+}
 @media (max-width: 767px) {
   .phero { padding: 28px 16px 36px; }
+  .phero__marks { width: 92%; opacity: 0.75; }
   .phero__lead { font-size: 16px; }
 }
 </style>

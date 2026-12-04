@@ -8,11 +8,22 @@ const { t } = useI18n()
 // The server's `attribution` (GET /games) wins; the constant is the fallback.
 const text = ref(QUIZ_ATTRIBUTION)
 onMounted(async () => {
-  const quiz = (await getGamesCached()).find((g) => g.slug === 'quiz')
-  if (quiz?.attribution) text.value = quiz.attribution
+  try {
+    const quiz = (await getGamesCached()).find((g) => g.slug === 'quiz')
+    if (quiz?.attribution) text.value = quiz.attribution
+  } catch {
+    // Anonymous or offline: keep the constant. The credits must still render.
+  }
 })
-// The attribution string already ends with the licence name; show it once, as the licence link.
-const source = computed(() => text.value.replace(/,?\s*CC BY-SA 4\.0\s*$/, ''))
+// The attribution already names the licence; strip every trailing form of it ("…, CC BY-SA 4.0",
+// "… (CC BY-SA 4.0)", repeated) so the licence appears exactly once, as the link below.
+// Same output for logged-in and anonymous visitors, whatever variant the server sends.
+const LICENCE_TAIL = /[\s,;.]*\(?\s*CC BY-SA 4\.0\s*\)?[\s.]*$/i
+const source = computed(() => {
+  let v = String(text.value || '')
+  while (LICENCE_TAIL.test(v)) v = v.replace(LICENCE_TAIL, '')
+  return v.trim() || QUIZ_ATTRIBUTION.replace(LICENCE_TAIL, '')
+})
 </script>
 
 <template>

@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import CpuChip from './CpuChip.vue'
 import SignInCta from './SignInCta.vue'
 import { useArenaFormat } from '../composables/useArenaFormat'
+import { useArenaSessionStore } from '../stores/arenaSession'
 
 const props = defineProps({
   game: { type: String, required: true }, // quiz | spotkick
@@ -19,6 +20,7 @@ const props = defineProps({
 const emit = defineEmits(['retry', 'report'])
 const { t } = useI18n()
 const { num } = useArenaFormat()
+const session = useArenaSessionStore()
 
 const masked = computed(() => Boolean(props.board?.masked))
 const entries = computed(() => {
@@ -34,8 +36,13 @@ const BAR_WIDTHS = [62, 48, 70, 54, 40, 66, 50, 58, 44, 60]
 function barWidth(rank) {
   return `${BAR_WIDTHS[(rank - 1) % BAR_WIDTHS.length]}%`
 }
+// The flag is only for other real players: never yourself, never a CPU/seed row, never on
+// masked (anonymous) rows. The player-id check backs up `is_me` in case a row lacks it.
 function reportable(e) {
-  return props.canReport && !masked.value && !e.is_seed && !e.is_me && e.player_id
+  if (!props.canReport || masked.value || e._ph || e.masked) return false
+  if (e.is_seed || e.is_me || !e.player_id || e.username == null) return false
+  const myId = session.player?.id ?? session.player?.player_id
+  return !(myId != null && String(myId) === String(e.player_id))
 }
 </script>
 
@@ -56,7 +63,7 @@ function reportable(e) {
               <th scope="col" class="lb__c-rank">{{ t('arena.board.rank') }}</th>
               <th scope="col" class="lb__c-name">{{ t('arena.board.player') }}</th>
               <th scope="col" class="lb__c-score">{{ scoreLabel }}</th>
-              <th v-if="canReport && !masked" scope="col" class="lb__c-act"><span class="arena-sr">{{ t('arena.board.report', { name: '' }) }}</span></th>
+              <th v-if="canReport && !masked" scope="col" class="lb__c-act"><span class="arena-sr">{{ t('arena.board.reportUsername') }}</span></th>
             </tr>
           </thead>
           <tbody :class="{ 'lb__blur': masked || (loading && !board) }" :aria-hidden="masked ? 'true' : undefined">
@@ -72,11 +79,11 @@ function reportable(e) {
                   <span class="lb__bar" :style="{ width: barWidth(e.rank) }"></span>
                   <span class="arena-sr">{{ t('arena.board.hiddenRow') }}</span>
                 </template>
-                <template v-else>
-                  <span class="lb__name">{{ e.username }}</span>
+                <span v-else class="lb__who">
+                  <span class="lb__name" :title="e.username">{{ e.username }}</span>
                   <CpuChip v-if="e.is_seed" class="lb__cpu" />
                   <span v-if="e.is_me" class="lb__you">{{ t('arena.board.you') }}</span>
-                </template>
+                </span>
               </td>
               <td class="lb__c-score">
                 <span v-if="masked || e._ph || e.score == null" class="lb__bar lb__bar--score"></span>
@@ -87,8 +94,8 @@ function reportable(e) {
                   v-if="reportable(e)"
                   type="button"
                   class="lb__report"
-                  :aria-label="t('arena.board.report', { name: e.username })"
-                  :title="t('arena.board.report', { name: e.username })"
+                  :aria-label="t('arena.board.reportUsernameOf', { name: e.username })"
+                  :title="t('arena.board.reportUsername')"
                   @click="emit('report', { id: e.player_id, name: e.username })"
                 >
                   <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -124,6 +131,7 @@ function reportable(e) {
 .lb__frame { position: relative; }
 .lb__table {
   width: 100%;
+  table-layout: fixed; /* lets the name column shrink and ellipsise instead of wrapping */
   border-collapse: separate;
   border-spacing: 0 4px;
   font-family: var(--font-body);
@@ -141,13 +149,17 @@ function reportable(e) {
   background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
   color: var(--color-text);
   font-size: 16px;
+  white-space: nowrap;
 }
 .lb--compact .lb__table td { height: 42px; font-size: 15px; }
 .lb__table td:first-child { border-radius: 8px 0 0 8px; }
 .lb__table td:last-child { border-radius: 0 8px 8px 0; }
 .lb__c-rank { width: 56px; }
-.lb__c-score { text-align: right !important; width: 30%; }
-.lb__c-act { width: 44px; text-align: right; }
+.lb__c-name { overflow: hidden; }
+.lb__c-score { text-align: right !important; width: 6em; }
+.lb__c-act { width: 44px; text-align: right; padding-left: 0 !important; padding-right: 4px !important; }
+.lb--compact .lb__c-rank { width: 50px; }
+.lb--compact .lb__c-score { width: 5em; }
 
 /* Rank as a broadcast tab with a slanted edge. */
 .lb__rank {
@@ -168,10 +180,12 @@ function reportable(e) {
 .lb__row.is-me td:first-child { box-shadow: inset 4px 0 0 var(--arena-light); }
 .lb__row.is-seed .lb__name { color: var(--color-text-secondary); }
 
-.lb__name { font-weight: 700; overflow-wrap: anywhere; }
-.lb__cpu { margin-left: 8px; color: var(--color-text-secondary); }
+/* One line per row: the name takes what is left and ellipsises; chips never shrink. */
+.lb__who { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.lb__name { min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb__cpu { flex: 0 0 auto; color: var(--color-text-secondary); }
 .lb__you {
-  margin-left: 8px;
+  flex: 0 0 auto;
   font-size: 12px;
   font-weight: 800;
   color: var(--color-text);
@@ -188,7 +202,7 @@ function reportable(e) {
   background: color-mix(in srgb, var(--color-text) 22%, transparent);
   vertical-align: middle;
 }
-.lb__bar--score { width: 48px; }
+.lb__bar--score { width: 48px; max-width: 100%; }
 .lb__blur { filter: blur(5px); user-select: none; pointer-events: none; }
 
 .lb__lock {

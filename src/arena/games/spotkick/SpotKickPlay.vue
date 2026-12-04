@@ -57,7 +57,7 @@ watch(() => s.phase, (p) => {
 </script>
 
 <template>
-  <div ref="skRoot" class="sk arena-floodlit">
+  <div ref="skRoot" class="sk arena-floodlit" :class="{ 'sk--vs': s.phase === 'matched' }">
     <!-- Lobby -->
     <div v-if="s.phase === 'idle' || s.phase === 'connecting'" class="sk__center">
       <p v-if="s.error" class="sk__err" role="alert">{{ t(`arena.${s.error}`) }}</p>
@@ -77,19 +77,24 @@ watch(() => s.phase, (p) => {
       <button type="button" class="arena-btn arena-btn--ghost" @click="cancel">{{ t('arena.spotkick.cancel') }}</button>
     </div>
 
-    <!-- Matched: versus card -->
-    <div v-else-if="s.phase === 'matched'" class="sk__center sk__vs" aria-live="polite">
+    <!-- Matched: a compact versus strip (shown until the server's first round_start), so that
+         on a phone the leaderboard below stays in view. -->
+    <div v-else-if="s.phase === 'matched'" class="sk__vs" aria-live="polite">
       <div class="sk__vs-row">
-        <span class="sk__vs-name">{{ session.username || t('arena.spotkick.you') }}</span>
+        <span class="sk__vs-name sk__vs-name--me" :title="session.username || t('arena.spotkick.you')">{{ session.username || t('arena.spotkick.you') }}</span>
         <span class="sk__vs-x" aria-hidden="true">vs</span>
-        <span class="sk__vs-name">
-          {{ s.opponent?.username }}
-          <CpuChip v-if="s.opponent?.is_cpu" />
+        <span class="sk__vs-opp">
+          <span class="sk__vs-name" :title="s.opponent?.username">{{ s.opponent?.username }}</span>
+          <CpuChip v-if="s.opponent?.is_cpu" class="sk__vs-cpu" />
         </span>
       </div>
       <p class="sk__vs-note">
         <template v-if="s.opponent?.is_cpu">{{ t('arena.spotkick.noOpponent') }}</template>
         <template v-else>{{ t('arena.spotkick.onlineOpponent') }}<template v-if="s.opponent?.elo"> · {{ t('arena.spotkick.elo') }} {{ s.opponent.elo }}</template></template>
+      </p>
+      <p class="sk__kickoff">
+        <span class="sk__kickoff-bar" aria-hidden="true"><i></i></span>
+        <span>{{ t('arena.spotkick.kickoff') }}</span>
       </p>
     </div>
 
@@ -234,18 +239,50 @@ watch(() => s.phase, (p) => {
 }
 .sk__mm-text { margin: 0; font-size: 19px; font-weight: 700; }
 
-/* Versus */
-.sk__vs-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
-.sk__vs-name { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: clamp(24px, 5vw, 36px); font-weight: 800; }
+/* Versus: a compact strip, about half the stage height, while the server counts down to round 1. */
+.sk.sk--vs { min-height: 0; padding-block: 16px 14px; }
+.sk__vs { display: grid; gap: 8px; justify-items: center; text-align: center; }
+.sk__vs-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.sk__vs-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 4.4vw, 32px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.sk__vs-name--me { text-align: right; }
+.sk__vs-opp { min-width: 0; display: flex; align-items: center; gap: 6px; justify-content: flex-start; }
+.sk__vs-cpu { flex: 0 0 auto; }
 .sk__vs-x {
-  padding: 4px 12px;
+  padding: 3px 10px;
   font-family: var(--font-heading);
   font-weight: 800;
+  font-size: 15px;
   background: var(--arena-light);
   color: var(--arena-on-light);
-  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
 }
-.sk__vs-note { margin: 0; color: var(--arena-on-night-dim); max-width: 36ch; }
+.sk__vs-note { margin: 0; font-size: 15px; line-height: 1.35; color: var(--arena-on-night-dim); max-width: 40ch; }
+/* Kick-off cue: a whistle-length bar that fills once (decorative; the server starts round 1). */
+.sk__kickoff { margin: 2px 0 0; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; color: var(--arena-on-night); }
+.sk__kickoff-bar { width: 72px; height: 6px; border-radius: 3px; overflow: hidden; background: var(--arena-night-line); }
+.sk__kickoff-bar i {
+  display: block;
+  height: 100%;
+  background: var(--arena-light);
+  transform-origin: left center;
+  animation: sk-kickoff 1.8s linear forwards;
+}
+@keyframes sk-kickoff { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* Playing */
 .sk__play { display: grid; gap: 12px; }

@@ -175,3 +175,25 @@ export function buildBoard(game, period, portal) {
     .sort((a, b) => b.score - a.score || (a.is_seed ? 1 : 0) - (b.is_seed ? 1 : 0))
     .map((e, i) => ({ rank: i + 1, ...e }))
 }
+
+// ── mock rivals (other real players) ──────────────────────────────────────
+// Two non-CPU players per portal so the mock shows what a real board has: a
+// reportable row (flag) and a long name (one-line rows, ellipsis + tooltip).
+// Names follow the username rule (3–16 chars); none is a real person or club.
+const MOCK_RIVALS = [
+  { username: 'Midfield_Maestro', quiz: 870, spotkick: 12 },
+  { username: 'Late_Header_99', quiz: 610, spotkick: 7 },
+]
+;(function seedMockRivals() {
+  for (const portal of Object.values(PORTALS)) {
+    for (const r of MOCK_RIVALS) {
+      const id = state.nextPlayerId++
+      state.players.set(id, {
+        id, username: r.username, portal, country: 'GB', created_at: isoNow(), rename_available_at: null,
+        elo: 1200, live_games: 0, wins: 0, losses: 0, cpu_games: r.spotkick, mock_rival: true,
+      })
+      state.quizResults.push({ pid: id, portal, score: r.quiz, at: Date.now() })
+      state.ledger.push({ pid: id, portal, game: 'spotkick', pts: r.spotkick, at: Date.now(), source: 'mock' })
+    }
+  }
+})()

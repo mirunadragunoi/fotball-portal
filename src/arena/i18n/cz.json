@@ -2,7 +2,7 @@
   "nav": { "arena": "Aréna" },
   "arena": {
     "name": "Aréna",
-    "tagline": "Dvě rychlé fotbalové hry s týdenními žebříčky. Překonej svůj rekord a stoupej tabulkou.",
+    "tagline": "Fotbalové hry s týdenními žebříčky. Hraj, stoupej tabulkou a za týden se vrať.",
     "noPrizes": "Jen pro zábavu: body a hodnocení. Žádné výhry, sázky ani nákupy.",
     "hub": {
       "profile": "Můj profil v Aréně",
@@ -44,6 +44,8 @@
       "me": "Tvoje pořadí: {rank}.",
       "meNone": "V tomto žebříčku zatím nejsi.",
       "report": "Nahlásit hráče {name}",
+      "reportUsername": "Nahlásit uživatelské jméno",
+      "reportUsernameOf": "Nahlásit uživatelské jméno: {name}",
       "error": "Žebříček se nepodařilo načíst.",
       "retry": "Zkusit znovu",
       "hiddenRow": "Skrytý záznam",
@@ -110,7 +112,8 @@
       "offensive_name": "Urážlivé jméno",
       "cheating": "Podvádění",
       "other": "Jiný důvod",
-      "send": "Odeslat",
+      "confirm": "Odeslat hlášení moderátorům? {name} se nedozví, kdo ho nahlásil.",
+      "send": "Nahlásit",
       "sent": "Díky, prověříme to.",
       "cancel": "Zrušit"
     },
@@ -148,6 +151,7 @@
       "cancel": "Zrušit",
       "noOpponent": "Nikdo není online. Hraješ proti počítači.",
       "onlineOpponent": "Soupeř online",
+      "kickoff": "Výkop za okamžik",
       "you": "Ty",
       "roleShoot": "Střílíš",
       "roleKeep": "Chytáš",

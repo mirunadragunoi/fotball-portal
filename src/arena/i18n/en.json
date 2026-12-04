@@ -2,7 +2,7 @@
   "nav": { "arena": "Arena" },
   "arena": {
     "name": "Arena",
-    "tagline": "Two quick football games with weekly leaderboards. Beat your best, climb the table.",
+    "tagline": "Football games with weekly leaderboards. Play, climb, come back next week.",
     "noPrizes": "Just for fun: points and rating only. No prizes, no stakes, no purchases.",
     "hub": {
       "profile": "My Arena profile",
@@ -44,6 +44,8 @@
       "me": "Your rank: #{rank}",
       "meNone": "You're not on this board yet.",
       "report": "Report {name}",
+      "reportUsername": "Report username",
+      "reportUsernameOf": "Report username: {name}",
       "error": "Couldn't load the leaderboard.",
       "retry": "Try again",
       "hiddenRow": "Hidden entry",
@@ -110,7 +112,8 @@
       "offensive_name": "Offensive name",
       "cheating": "Cheating",
       "other": "Something else",
-      "send": "Send report",
+      "confirm": "Send this report to our moderators? {name} won't be told who reported them.",
+      "send": "Report",
       "sent": "Thanks. We'll review it.",
       "cancel": "Cancel"
     },
@@ -148,6 +151,7 @@
       "cancel": "Cancel",
       "noOpponent": "No player online. You're playing the computer.",
       "onlineOpponent": "Online opponent",
+      "kickoff": "Kick-off in a moment",
       "you": "You",
       "roleShoot": "You shoot",
       "roleKeep": "You keep",

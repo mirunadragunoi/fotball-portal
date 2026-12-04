@@ -2,7 +2,7 @@
   "nav": { "arena": "Arena" },
   "arena": {
     "name": "Arena",
-    "tagline": "Două jocuri rapide de fotbal, cu clasamente săptămânale. Bate-ți recordul și urcă în clasament.",
+    "tagline": "Jocuri de fotbal cu clasamente săptămânale. Joacă, urcă în clasament și revino săptămâna viitoare.",
     "noPrizes": "Doar pentru distracție: puncte și rating. Fără premii, pariuri sau cumpărături.",
     "hub": {
       "profile": "Profilul meu din Arena",
@@ -44,6 +44,8 @@
       "me": "Locul tău: {rank}",
       "meNone": "Încă nu ești în acest clasament.",
       "report": "Raportează-l pe {name}",
+      "reportUsername": "Raportează numele de utilizator",
+      "reportUsernameOf": "Raportează numele de utilizator: {name}",
       "error": "Clasamentul nu s-a putut încărca.",
       "retry": "Încearcă din nou",
       "hiddenRow": "Intrare ascunsă",
@@ -110,7 +112,8 @@
       "offensive_name": "Nume jignitor",
       "cheating": "Trișat",
       "other": "Alt motiv",
-      "send": "Trimite raportul",
+      "confirm": "Trimiți raportul moderatorilor? {name} nu va afla cine l-a raportat.",
+      "send": "Raportează",
       "sent": "Mulțumim. Vom verifica.",
       "cancel": "Anulează"
     },
@@ -148,6 +151,7 @@
       "cancel": "Anulează",
       "noOpponent": "Nimeni nu e online. Joci cu calculatorul.",
       "onlineOpponent": "Adversar online",
+      "kickoff": "Începem imediat",
       "you": "Tu",
       "roleShoot": "Tu șutezi",
       "roleKeep": "Tu aperi",

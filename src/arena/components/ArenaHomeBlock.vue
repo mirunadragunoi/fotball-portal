@@ -13,6 +13,7 @@ import { useArenaSessionStore } from '../stores/arenaSession'
 import { getHome } from '../services/arenaApi'
 import { ARENA_GAMES, HOME_POLL_MS } from '../config'
 import ArenaGameCard from './ArenaGameCard.vue'
+import PitchMarks from './PitchMarks.vue'
 
 const { t } = useI18n()
 const auth = useAuthStore()
@@ -70,6 +71,7 @@ watch(() => auth.isAuthenticated, () => { lastLoad = 0; load() })
 <template>
   <section ref="root" class="arena-home arena-root" aria-labelledby="arena-home-title">
     <div class="arena-home__inner arena-floodlit">
+      <PitchMarks side="left" class="arena-home__marks" />
       <div class="arena-home__intro">
         <h2 id="arena-home-title" class="arena-home__title">{{ t('arena.name') }}</h2>
         <p class="arena-home__tagline">{{ t('arena.tagline') }}</p>
@@ -94,6 +96,8 @@ watch(() => auth.isAuthenticated, () => { lastLoad = 0; load() })
 <style scoped>
 .arena-home { padding: 24px var(--content-padding) 24px; }
 .arena-home__inner {
+  position: relative;
+  overflow: hidden;
   max-width: var(--max-content-width);
   margin-inline: auto;
   display: grid;
@@ -102,6 +106,16 @@ watch(() => auth.isAuthenticated, () => { lastLoad = 0; load() })
   padding: 36px;
   border-radius: calc(var(--radius-card) + 4px);
 }
+/* Chalk pitch under the intro column (mirrored: goal on the left edge), faded toward the copy. */
+.arena-home__marks {
+  left: 0;
+  bottom: 0;
+  width: min(520px, 46%);
+  height: 78%;
+  -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent 100%);
+  mask-image: linear-gradient(0deg, #000 30%, transparent 100%);
+}
+.arena-home__intro, .arena-home__cards { position: relative; z-index: 1; }
 .arena-home__intro { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .arena-home__title {
   margin: 0;
@@ -121,6 +135,8 @@ watch(() => auth.isAuthenticated, () => { lastLoad = 0; load() })
 
 @media (max-width: 1023px) {
   .arena-home__inner { grid-template-columns: minmax(0, 1fr); padding: 28px; }
+  .arena-home__marks { width: 100%; height: 300px; top: 0; bottom: auto; transform: scaleX(-1); opacity: 0.8;
+    -webkit-mask-image: linear-gradient(180deg, #000 20%, transparent 100%); mask-image: linear-gradient(180deg, #000 20%, transparent 100%); }
 }
 @media (max-width: 767px) {
   .arena-home { padding: 16px 16px; }

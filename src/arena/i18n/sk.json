@@ -2,7 +2,7 @@
   "nav": { "arena": "Aréna" },
   "arena": {
     "name": "Aréna",
-    "tagline": "Dve rýchle futbalové hry s týždennými rebríčkami. Prekonaj svoj rekord a stúpaj tabuľkou.",
+    "tagline": "Futbalové hry s týždennými rebríčkami. Hraj, stúpaj tabuľkou a o týždeň sa vráť.",
     "noPrizes": "Len pre zábavu: body a hodnotenie. Žiadne výhry, stávky ani nákupy.",
     "hub": {
       "profile": "Môj profil v Aréne",
@@ -44,6 +44,8 @@
       "me": "Tvoje poradie: {rank}.",
       "meNone": "V tomto rebríčku ešte nie si.",
       "report": "Nahlásiť hráča {name}",
+      "reportUsername": "Nahlásiť používateľské meno",
+      "reportUsernameOf": "Nahlásiť používateľské meno: {name}",
       "error": "Rebríček sa nepodarilo načítať.",
       "retry": "Skúsiť znova",
       "hiddenRow": "Skrytý záznam",
@@ -110,7 +112,8 @@
       "offensive_name": "Urážlivé meno",
       "cheating": "Podvádzanie",
       "other": "Iný dôvod",
-      "send": "Odoslať",
+      "confirm": "Odoslať hlásenie moderátorom? {name} sa nedozvie, kto ho nahlásil.",
+      "send": "Nahlásiť",
       "sent": "Ďakujeme, preveríme to.",
       "cancel": "Zrušiť"
     },
@@ -148,6 +151,7 @@
       "cancel": "Zrušiť",
       "noOpponent": "Nikto nie je online. Hráš proti počítaču.",
       "onlineOpponent": "Súper online",
+      "kickoff": "Výkop o chvíľu",
       "you": "Ty",
       "roleShoot": "Strieľaš",
       "roleKeep": "Chytáš",

@@ -24,8 +24,10 @@ watch(() => props.target, () => {
   error.value = ''
 })
 
+// Nothing is sent until the player presses the explicit "Report" button below; Cancel, Esc,
+// the close button and the backdrop all close the dialog without calling the API.
 async function send() {
-  if (!props.target) return
+  if (!props.target || sending.value || done.value) return
   sending.value = true
   error.value = ''
   try {
@@ -46,7 +48,8 @@ async function send() {
     @update:open="(v) => !v && emit('close')"
   >
     <p v-if="done" role="status">{{ t('arena.report.sent') }}</p>
-    <fieldset v-else class="rep">
+    <p v-if="!done" class="rep__confirm">{{ t('arena.report.confirm', { name: target?.name || '' }) }}</p>
+    <fieldset v-if="!done" class="rep">
       <legend class="rep__legend">{{ t('arena.report.reasonLabel') }}</legend>
       <label v-for="r in ['offensive_name', 'cheating', 'other']" :key="r" class="rep__opt">
         <input v-model="reason" type="radio" name="arena-report-reason" :value="r" />
@@ -66,6 +69,7 @@ async function send() {
 </template>
 
 <style scoped>
+.rep__confirm { margin: 0 0 12px; color: var(--color-text); }
 .rep { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
 .rep__legend { font-weight: 700; color: var(--color-text); margin-bottom: 6px; }
 .rep__opt { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--color-text); cursor: pointer; }
