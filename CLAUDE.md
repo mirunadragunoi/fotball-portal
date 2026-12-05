@@ -254,6 +254,12 @@ Triggered by a journalist complaint (possible ČTÚ / ČOI / ÚOOÚ escalation).
 - **Season selector** (`CompetitionDetailView`): `/livescore/seasons` is the global list of every season (incl. single-year ones pre-created for future tournaments, e.g. "2028", "2030"), so the options are the competition's config `seasonId` + up to 3 **earlier** seasons in the **same format** (split `2026/2027` vs single-year), never the list's highest ids. No `seasonId` (national cups) → no selector. (Bug seen 2026-12-05 on the Iraq Stars League: 2028 / 2030 offered.)
 - **News images are generic on purpose** (compliance round 2026-11-30, copyright) — publisher images are never shown.
 
+### Deploy prerequisites (checked 2026-12-05)
+
+- Deploy = RVDPlatform `scripts/deployment/deploy_football.py`: runs `npm run build -- --mode football1|football2` **in this folder**, wipes the S3 bucket except `images/{teams,players,venues}/`, uploads `dist/`, invalidates CloudFront. So production gets exactly what is local at deploy time.
+- **Env files** (gitignored, must exist locally): `.env.football2` (Goal Plaza: `api.dnaperf.com`, `Goalplaza`) and `.env.football1` (Nation Foot: `api.rvdhub.com`, `Nationfoot`, created 2026-12-05). Without them the bundle has an empty API base and login breaks.
+- **Generated data** (gitignored, produced by the backend syncs into this folder): `public/data/wc2026-teams.json` (`sync_apifootball.py`), `public/data/leagues/<slug>-<season>.json` + `public/images/{players,teams}/` (`sync_club_squads.py`). `data/` is re-uploaded on every deploy, so a missing file locally = missing in prod. On 2026-12-05 production had **none** of them (no club squads, no Tournament rosters ever served); locally only the 9 Arab league files existed.
+
 ### Own HTML5 games catalogue v1.2 (2026-12, branch `feature/html5-v1.2-games`)
 
 All licensed games (10 HTML5 + 17 Android) on Nation Foot (portal 80) and Goal Plaza (portal 81) are replaced by 20 own HTML5 football games (catalogue `jocuri_html`, release v1.2). `/football/products` now returns **only type 1** for games — 0 Android. Videos unchanged. DB work is done in RVDPlatform, not here; **deploy only after the games are live on both portals in the DB.**
