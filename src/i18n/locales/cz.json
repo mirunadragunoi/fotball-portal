@@ -523,7 +523,8 @@
     "vs":   "VS",
     "featured": "Doporučené",
     "sortBy": "Seřadit podle",
-    "language": "Jazyk"
+    "language": "Jazyk",
+    "seeAll": "Zobrazit vše"
   },
   "comingSoon": {
     "title":    "Brzy k dispozici",

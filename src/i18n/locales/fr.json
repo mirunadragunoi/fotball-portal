@@ -523,7 +523,8 @@
     "vs":   "VS",
     "featured": "À la une",
     "sortBy": "Trier par",
-    "language": "Langue"
+    "language": "Langue",
+    "seeAll": "Voir tout"
   },
   "dologin": {
     "loading":       "Connexion en cours…",

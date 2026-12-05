@@ -121,7 +121,7 @@ function goToCompetition(competitionId) {
       <div class="live-now__head">
         <span class="live-now__dot" :class="{ 'live-now__dot--live': hasLive }" aria-hidden="true"></span>
         <h2 id="live-now-heading" class="live-now__title">{{ t('home.liveNow') }}</h2>
-        <RouterLink to="/live" class="live-now__all">{{ t('news.seeAll', 'See all') }} <span class="rtl-flip" aria-hidden="true">→</span></RouterLink>
+        <RouterLink to="/live" class="live-now__all">{{ t('common.seeAll') }} <span class="rtl-flip" aria-hidden="true">→</span></RouterLink>
       </div>
 
       <!-- Live matches -->

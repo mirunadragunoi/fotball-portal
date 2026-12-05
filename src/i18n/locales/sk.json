@@ -523,7 +523,8 @@
     "vs":   "VS",
     "featured": "Odporúčané",
     "sortBy": "Zoradiť podľa",
-    "language": "Jazyk"
+    "language": "Jazyk",
+    "seeAll": "Zobraziť všetko"
   },
   "comingSoon": {
     "title":    "Čoskoro",

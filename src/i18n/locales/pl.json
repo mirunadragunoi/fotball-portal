@@ -523,7 +523,8 @@
     "vs":   "VS",
     "featured": "Polecane",
     "sortBy": "Sortuj według",
-    "language": "Język"
+    "language": "Język",
+    "seeAll": "Zobacz wszystkie"
   },
   "comingSoon": {
     "title":    "Wkrótce",

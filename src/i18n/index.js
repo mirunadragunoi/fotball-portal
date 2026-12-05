@@ -136,3 +136,7 @@ export const availableLocales = (country?.languages || ['en']).map(code => ({
   code,
   label: LOCALE_LABELS[code] || code.toUpperCase(),
 }))
+
+// Countries flagged headerLangSwitcher (IQ) also get the toggle in the header.
+export const showHeaderLangSwitcher =
+  Boolean(country?.headerLangSwitcher) && availableLocales.length > 1

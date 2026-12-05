@@ -523,7 +523,8 @@
     "vs":   "VS",
     "featured": "Recomandat",
     "sortBy": "Sortează după",
-    "language": "Limbă"
+    "language": "Limbă",
+    "seeAll": "Vezi toate"
   },
   "dologin": {
     "loading":       "Te autentificăm…",

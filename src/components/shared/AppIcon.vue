@@ -26,6 +26,11 @@ const DIRECTIONAL_ICONS = new Set(['chev-l', 'chev-r'])
     style="display: block; flex: 0 0 auto"
   >
     <path v-if="name === 'menu'" d="M3 6h18M3 12h18M3 18h18"/>
+    <template v-else-if="name === 'globe'">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3 12h18"/>
+      <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>
+    </template>
     <template v-else-if="name === 'search'">
       <circle cx="11" cy="11" r="7"/>
       <path d="m20 20-3.5-3.5"/>

@@ -14,8 +14,9 @@ import { useVideosStore } from '@/stores/videos'
 import { useLiveScoreStore } from '@/stores/livescore'
 import LiveBadge from '@/components/livescore/LiveBadge.vue'
 import { useNewsStore } from '@/stores/news'
+import { setLocale, availableLocales, showHeaderLangSwitcher } from '@/i18n/index.js'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const brandStore = useBrandStore()
@@ -61,6 +62,18 @@ const navItems = computed(() =>
   )
 )
 
+// Header language toggle (countries with headerLangSwitcher, e.g. IQ: ar/en).
+// With two languages it is one button showing the language you switch TO,
+// written in that language, so it is readable without knowing the current one.
+const LANG_SHORT = { en: 'EN', ar: 'عربي', ro: 'RO', fr: 'FR' }
+const nextLocale = computed(() => {
+  const i = availableLocales.findIndex(l => l.code === locale.value)
+  return availableLocales[(i + 1) % availableLocales.length]
+})
+function switchLanguage() {
+  setLocale(nextLocale.value.code)
+}
+
 function isActive(item) {
   if (item.path === '/') return route.path === '/'
   return route.path.startsWith(item.path)
@@ -86,7 +99,7 @@ function onMobileAuthClick() {
 </script>
 
 <template>
-  <header class="app-header" :class="{ 'app-header--f2': isF2 }">
+  <header class="app-header" :class="{ 'app-header--f2': isF2, 'app-header--lang': showHeaderLangSwitcher }">
     <div class="app-header__inner">
       <!-- Logo -->
       <RouterLink to="/" class="app-header__logo" :aria-label="t('a11y.goHome')" @click="closeMobile">
@@ -133,6 +146,20 @@ function onMobileAuthClick() {
           {{ isLoggedIn ? t('auth.logout') : t('auth.loginLink') }}
         </button>
       </div>
+
+      <!-- Language toggle (also on auth pages, so the login page is switchable) -->
+      <button
+        v-if="showHeaderLangSwitcher"
+        type="button"
+        class="app-header__lang"
+        :lang="nextLocale.code"
+        :title="nextLocale.label"
+        :aria-label="`${t('common.language')}: ${nextLocale.label}`"
+        @click="switchLanguage"
+      >
+        <AppIcon name="globe" :size="16" />
+        <span>{{ LANG_SHORT[nextLocale.code] || nextLocale.label }}</span>
+      </button>
 
       <!-- Mobile hamburger -->
       <button
@@ -348,6 +375,30 @@ function onMobileAuthClick() {
   filter: brightness(1.08);
 }
 
+/* Language toggle */
+.app-header__lang {
+  height: 44px;
+  min-width: 44px;
+  padding-inline: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-default);
+}
+.app-header__lang:hover {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
 /* Hamburger */
 .app-header__hamburger {
   display: none;
@@ -472,6 +523,10 @@ function onMobileAuthClick() {
   }
   .app-header__spacer {
     min-width: 0;
+  }
+  /* Room for the language toggle too: + button (~64) + gap (12) */
+  .app-header--lang .app-header__logo-img {
+    max-width: calc(100vw - 160px);
   }
 }
 

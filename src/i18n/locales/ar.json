@@ -523,7 +523,8 @@
     "vs":   "ضد",
     "featured": "مميز",
     "sortBy": "ترتيب حسب",
-    "language": "اللغة"
+    "language": "اللغة",
+    "seeAll": "عرض الكل"
   },
   "dologin": {
     "loading":       "جارٍ تسجيل دخولك…",

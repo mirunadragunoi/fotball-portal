@@ -523,7 +523,8 @@
     "vs":   "VS",
     "featured": "Featured",
     "sortBy": "Sort by",
-    "language": "Language"
+    "language": "Language",
+    "seeAll": "See all"
   },
   "dologin": {
     "loading":       "Signing you in…",

@@ -16,7 +16,9 @@ export const COUNTRIES = {
   // Iraq — Arabic by default (right-to-left, see i18n/index.js + logical CSS),
   // English selectable in the footer; the choice is kept in the
   // '<storagePrefix>-locale-IQ' cookie (same mechanism as GB en/ro).
-  IQ: { code: 'IQ', defaultLanguage: 'ar', languages: ['ar', 'en'] },
+  // headerLangSwitcher: the language toggle also sits in the header (not only
+  // in the footer), so non-Arabic speakers can find English straight away.
+  IQ: { code: 'IQ', defaultLanguage: 'ar', languages: ['ar', 'en'], headerLangSwitcher: true },
 }
 
 /**
