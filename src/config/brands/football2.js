@@ -7,6 +7,11 @@ export default {
   // Feed languages offered on the News page (in order). Uses feed lang codes
   // (Czech = 'cs'). Goal Plaza covers GB/RO/CZ (no French football feed yet).
   newsLanguages: ['en', 'ro', 'cs'],
+  // Per-country replacement for newsLanguages. iq.goalplaza.com shows Arabic
+  // (default, the UI language) + English; needs the backend's Arabic feeds.
+  newsLanguagesByCountry: {
+    IQ: ['ar', 'en'],
+  },
   storagePrefix: 'football2',
   featureFlags: {
     brandedOverrides: true,

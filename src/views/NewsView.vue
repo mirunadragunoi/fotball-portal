@@ -15,7 +15,11 @@ const brandStore = useBrandStore()
 const store = useNews({ autoRefresh: true })
 
 // Feed languages offered by the active brand (feed codes; Czech = 'cs').
-const brandLanguages = computed(() => brandStore.config?.newsLanguages || ['en'])
+// A country-specific list (newsLanguagesByCountry) replaces the brand list.
+const brandLanguages = computed(() => {
+  const cfg = brandStore.config || {}
+  return cfg.newsLanguagesByCountry?.[brandStore.countryKey] || cfg.newsLanguages || ['en']
+})
 
 // Native language names (shown in their own language, locale-independent).
 const NATIVE_NAME = { en: 'English', ro: 'Română', pl: 'Polski', sk: 'Slovenčina', cs: 'Čeština', fr: 'Français', ar: 'العربية' }
