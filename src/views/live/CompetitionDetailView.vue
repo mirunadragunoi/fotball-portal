@@ -96,24 +96,28 @@ function seasonLabel(id) {
   return `${start}/${start + 1}`
 }
 
-// Recent selectable seasons for this competition.
+// Recent selectable seasons for this competition: its current season plus up
+// to 3 earlier ones. /livescore/seasons is the GLOBAL list (every format, incl.
+// single-year seasons pre-created for future tournaments — "2028", "2030"), so
+// never take its highest ids: keep ids <= the competition's current season and
+// in the same format (split "2026/2027" vs single-year "2026").
+const SEASON_OPTIONS = 4
+const isSplitSeason = (label) => /\d{4}\s*\/\s*\d{2,4}/.test(String(label))
+
 const seasons = computed(() => {
   const cur = competition.value?.seasonId
+  if (cur == null) return []   // cups without a season: no selector
+  const curNum = Number(cur)
+  const curSplit = isSplitSeason(seasonLabel(curNum))
   const apiIds = (compStore.seasons || [])
     .map((s) => Number(s.id))
-    .filter((n) => !Number.isNaN(n))
+    .filter((n) => !Number.isNaN(n) && n < curNum && isSplitSeason(seasonLabel(n)) === curSplit)
     .sort((a, b) => b - a)
-  let ids
-  if (apiIds.length) {
-    const set = new Set(apiIds.slice(0, 4))
-    if (cur != null) set.add(Number(cur))
-    ids = [...set].sort((a, b) => b - a).slice(0, 4)
-  } else if (cur != null) {
-    ids = [0, 1, 2].map((off) => cur - off)   // offset fallback if the endpoint is unavailable
-  } else {
-    ids = []
-  }
-  return ids.map((id) => ({ id, label: seasonLabel(id) }))
+  // Offset fallback when the seasons endpoint is unavailable.
+  const earlier = apiIds.length ? apiIds : [1, 2, 3].map((off) => curNum - off)
+  return [curNum, ...earlier]
+    .slice(0, SEASON_OPTIONS)
+    .map((id) => ({ id, label: seasonLabel(id) }))
 })
 
 async function loadStandingsForSeason() {
