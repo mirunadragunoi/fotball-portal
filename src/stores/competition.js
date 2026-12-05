@@ -9,6 +9,7 @@ import {
   fetchGoalscorers,
   fetchDisciplinary,
   fetchFixtures,
+  fetchMatchHistory,
   fetchRosters,
   fetchSeasons,
 } from '@/services/livescoreApi'
@@ -118,6 +119,37 @@ export const useCompetitionStore = defineStore('competition', () => {
     }
   }
 
+  // Played matches of a competition over a date window (scores/history,
+  // paginated). Fills `fixtures`, so finished tournaments still show their
+  // results in the fixtures tab. Stops at the first short/empty page.
+  async function loadResults(competitionId, { from, to, maxPages = 8 } = {}) {
+    if (!competitionId) return
+    loading.value = true
+    error.value = null
+    try {
+      const seen = new Set()
+      const all = []
+      for (let page = 1; page <= maxPages; page++) {
+        const rows = await fetchMatchHistory(creds.value, { competitionId, from, to, page })
+        let added = 0
+        for (const m of rows) {
+          const id = m?.id ?? m?.match_id ?? m?.fixture_id
+          if (id != null && seen.has(id)) continue
+          if (id != null) seen.add(id)
+          all.push(m)
+          added++
+        }
+        if (!rows.length || !added) break
+      }
+      fixtures.value = all
+    } catch (e) {
+      error.value = e?.message || 'load'
+      fixtures.value = []
+    } finally {
+      loading.value = false
+    }
+  }
+
   async function loadRosters(competitionId, season) {
     if (!competitionId) return
     try {
@@ -148,6 +180,7 @@ export const useCompetitionStore = defineStore('competition', () => {
     loadGoalscorers,
     loadDisciplinary,
     loadFixtures,
+    loadResults,
     loadRosters,
     loadSeasons,
   }

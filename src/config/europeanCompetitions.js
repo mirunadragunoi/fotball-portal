@@ -12,6 +12,14 @@
 // src/config/livescore.js and is intentionally NOT part of this map.
 
 import { currentSeasonStartYear } from '@/utils/season'
+import { getCountryKey } from '@/config/brand'
+
+// Per-country scope (on top of `brand`), both optional:
+//   countries:        allow-list of country codes — a local league only shows
+//                     in its own market (Liga I → RO, 1st League → CZ, …);
+//   excludeCountries: deny-list — e.g. secondary European leagues hidden on
+//                     iq.goalplaza.com, where nobody follows them.
+// Omitted → every country of the brand.
 
 // `apiFootballLeagueId` bridges each live-score-api competition to its
 // API-Football league id (a different id namespace) so the competition/team/
@@ -23,7 +31,7 @@ export const EUROPEAN_COMPETITIONS = {
   // ─── UEFA CLUB CUPS ───
   championsLeague:   { id: 244, name: 'Champions League',   country: null,          countryId: null, isCup: true,  isLeague: false, hasGroups: true,  tier: 'european-cup', seasonId: 56, apiFootballLeagueId: 2 },
   europaLeague:      { id: 245, name: 'Europa League',      country: null,          countryId: null, isCup: true,  isLeague: false, hasGroups: true,  tier: 'european-cup', seasonId: 56, apiFootballLeagueId: 3 },
-  conferenceLeague:  { id: 446, name: 'Conference League',  country: null,          countryId: null, isCup: true,  isLeague: false, hasGroups: true,  tier: 'european-cup', seasonId: 56, apiFootballLeagueId: 848 },
+  conferenceLeague:  { id: 446, name: 'Conference League',  country: null,          countryId: null, isCup: true,  isLeague: false, hasGroups: true,  tier: 'european-cup', seasonId: 56, excludeCountries: ['IQ'], apiFootballLeagueId: 848 },
 
   // ─── TOP 5 DOMESTIC LEAGUES ───
   premierLeague:     { id: 2,   name: 'Premier League',     country: 'England',     countryId: 19,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 39 },
@@ -33,18 +41,18 @@ export const EUROPEAN_COMPETITIONS = {
   ligue1:            { id: 5,   name: 'Ligue 1',            country: 'France',      countryId: 21,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 61 },
 
   // ─── SECONDARY EUROPEAN LEAGUES ───
-  eredivisie:        { id: 196, name: 'Eredivisie',         country: 'Netherlands', countryId: 42,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'secondary',    seasonId: 57, apiFootballLeagueId: 88 },
-  primeiraLiga:      { id: 8,   name: 'Primeira Liga',      country: 'Portugal',    countryId: 32,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'secondary',    seasonId: 57, apiFootballLeagueId: 94 },
-  superLig:          { id: 6,   name: 'Süper Lig',          country: 'Turkey',      countryId: 48,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'secondary',    seasonId: 57, apiFootballLeagueId: 203 },
+  eredivisie:        { id: 196, name: 'Eredivisie',         country: 'Netherlands', countryId: 42,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'secondary',    seasonId: 57, excludeCountries: ['IQ'], apiFootballLeagueId: 88 },
+  primeiraLiga:      { id: 8,   name: 'Primeira Liga',      country: 'Portugal',    countryId: 32,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'secondary',    seasonId: 57, excludeCountries: ['IQ'], apiFootballLeagueId: 94 },
+  superLig:          { id: 6,   name: 'Süper Lig',          country: 'Turkey',      countryId: 48,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'secondary',    seasonId: 57, excludeCountries: ['IQ'], apiFootballLeagueId: 203 },
 
   // ─── LOCAL LEAGUES: NATIONFOOT (football1: GB, PL, SK, CZ) ───
-  ekstraklasa:       { id: 60,  name: 'Ekstraklasa',        country: 'Poland',      countryId: 14,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'local',        seasonId: 57, brand: 'football1', apiFootballLeagueId: 106 },
-  slovakSuperLeague: { id: 63,  name: 'Super League',       country: 'Slovakia',    countryId: 53,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'local',        seasonId: 57, brand: 'football1', apiFootballLeagueId: 332 },
+  ekstraklasa:       { id: 60,  name: 'Ekstraklasa',        country: 'Poland',      countryId: 14,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'local',        seasonId: 57, brand: 'football1', countries: ['PL'], apiFootballLeagueId: 106 },
+  slovakSuperLeague: { id: 63,  name: 'Super League',       country: 'Slovakia',    countryId: 53,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'local',        seasonId: 57, brand: 'football1', countries: ['SK'], apiFootballLeagueId: 332 },
 
   // ─── LOCAL LEAGUES: GOALPLAZA (football2: GB, RO, CZ, FR) ───
   // (the Czech 1st League is sold on both portals, hence the brand array)
-  ligaI:             { id: 61,  name: 'Liga I',             country: 'Romania',     countryId: 36,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'local',        seasonId: 57, brand: 'football2', apiFootballLeagueId: 283 },
-  czechFirstLeague:  { id: 72,  name: '1st League',         country: 'Czech Rep',   countryId: 11,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'local',        seasonId: 57, brand: ['football1', 'football2'], apiFootballLeagueId: 345 },
+  ligaI:             { id: 61,  name: 'Liga I',             country: 'Romania',     countryId: 36,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'local',        seasonId: 57, brand: 'football2', countries: ['RO'], apiFootballLeagueId: 283 },
+  czechFirstLeague:  { id: 72,  name: '1st League',         country: 'Czech Rep',   countryId: 11,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'local',        seasonId: 57, brand: ['football1', 'football2'], countries: ['CZ'], apiFootballLeagueId: 345 },
 
   // ─── BONUS ───
   // Standard API-Football league ids (Super Cup = 531, FIFA Club World Cup = 15).
@@ -70,13 +78,17 @@ export const ALL_COMPETITION_ID_SET = new Set(
 
 // ─── HELPER GETTERS ───
 
-// Get competitions for a specific brand (shared + brand-specific).
+// Get competitions for a specific brand (shared + brand-specific) and country.
 // `brand` on an entry is either omitted (shown on every brand), a single brand
 // key, or an array of brand keys (a local league whose market both portals sell in).
-export function getCompetitionsForBrand(brand) {
+// `country` defaults to the visitor's country (subdomain / ?country=); pass
+// null to skip the country scope.
+export function getCompetitionsForBrand(brand, country = getCountryKey()) {
   return Object.values(EUROPEAN_COMPETITIONS).filter((c) => {
-    if (!c.brand) return true
-    return Array.isArray(c.brand) ? c.brand.includes(brand) : c.brand === brand
+    if (c.brand && !(Array.isArray(c.brand) ? c.brand.includes(brand) : c.brand === brand)) return false
+    if (country && c.countries && !c.countries.includes(country)) return false
+    if (country && c.excludeCountries?.includes(country)) return false
+    return true
   })
 }
 

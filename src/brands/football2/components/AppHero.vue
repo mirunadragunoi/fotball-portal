@@ -8,8 +8,11 @@ import AuthLink from '@/components/shared/AuthLink.vue'
 import { useGamesStore } from '@/stores/games'
 import { useAuthStore } from '@/stores/auth'
 import { getCompetitionsForBrand, getCompetitionsByTier } from '@/config/europeanCompetitions'
+import { useCountryCopy } from '@/composables/useCountryCopy'
 
 const { t } = useI18n()
+// Hero copy can differ per country (hero.f2.country.<CC>.*, e.g. IQ).
+const ct = useCountryCopy('hero.f2')
 const brandStore = useBrandStore()
 const gamesStore = useGamesStore()
 const authStore = useAuthStore()
@@ -22,9 +25,9 @@ const previewGames = computed(() => gamesStore.featured.slice(0, 4))
 const heroStats = computed(() => {
   const brand = brandStore.activeBrand
   return [
-    { value: getCompetitionsForBrand(brand).length,              labelKey: 'hero.f2.statTeams' },
-    { value: getCompetitionsByTier('top5', brand).length,        labelKey: 'hero.f2.statMatches' },
-    { value: getCompetitionsByTier('european-cup', brand).length, labelKey: 'hero.f2.statGroups' },
+    { value: getCompetitionsForBrand(brand).length,              labelKey: 'statTeams' },
+    { value: getCompetitionsByTier('top5', brand).length,        labelKey: 'statMatches' },
+    { value: getCompetitionsByTier('european-cup', brand).length, labelKey: 'statGroups' },
   ]
 })
 
@@ -59,19 +62,19 @@ onMounted(() => {
           </span>
 
           <h1 class="f2-hero__headline">
-            {{ t('hero.f2.headline1') }}<br />
-            <span class="f2-hero__headline-accent">{{ t('hero.f2.headlineAccent') }}</span>
+            {{ ct('headline1') }}<br />
+            <span class="f2-hero__headline-accent">{{ ct('headlineAccent') }}</span>
           </h1>
 
-          <p class="f2-hero__body">{{ t('hero.f2.body') }}</p>
+          <p class="f2-hero__body">{{ ct('body') }}</p>
 
           <div class="f2-hero__ctas">
             <AuthLink to="/competitions" class="f2-hero__cta-primary">
               <AppIcon name="trophy" :size="14" stroke="var(--color-text)" />
-              {{ t('hero.f2.ctaPrimary') }}
+              {{ ct('ctaPrimary') }}
             </AuthLink>
             <AuthLink to="/live" class="f2-hero__cta-secondary">
-              {{ t('hero.f2.ctaSecondary') }}
+              {{ ct('ctaSecondary') }}
             </AuthLink>
           </div>
 
@@ -80,7 +83,7 @@ onMounted(() => {
             <template v-for="(stat, i) in heroStats" :key="stat.labelKey">
               <span>
                 <strong class="f2-hero__stat-value">{{ stat.value }}</strong>
-                {{ t(stat.labelKey) }}
+                {{ ct(stat.labelKey) }}
               </span>
               <span v-if="i < heroStats.length - 1" class="f2-hero__trust-sep" aria-hidden="true"></span>
             </template>

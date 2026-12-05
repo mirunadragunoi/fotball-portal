@@ -74,6 +74,11 @@ export const EUROPE_COUNTRY_IDS = new Set([
 export const WC_2026_COMPETITION_ID = 362
 export const CHAMPIONSHIP_2026_COMPETITION_ID = 0
 
+// Tournament 2026 dates (opening match → final). live-score-api's /fixtures
+// only returns matches still to be played, so once the tournament is over the
+// fixtures tab falls back to /scores/history over this window.
+export const WC_2026_DATES = { from: '2026-06-11', to: '2026-07-19' }
+
 export const WC_2026_GROUPS = {
   A: 4286, B: 4287, C: 4288, D: 4289,
   E: 4290, F: 4291, G: 4292, H: 4293,

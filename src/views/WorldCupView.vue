@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { useLiveScoreStore } from '@/stores/livescore'
 import { useCompetitionStore } from '@/stores/competition'
 import { useBrandStore } from '@/stores/brand'
-import { WC_2026_COMPETITION_ID, LIVESCORE_POLL } from '@/config/livescore'
+import { WC_2026_COMPETITION_ID, WC_2026_GROUPS, WC_2026_DATES, LIVESCORE_POLL } from '@/config/livescore'
 import { rememberSelectedMatch } from '@/utils/selectedMatch'
 import SkeletonCard from '@/components/shared/SkeletonCard.vue'
 import EmptyState from '@/components/shared/EmptyState.vue'
@@ -59,7 +59,7 @@ const wcLiveMatches = computed(() =>
 )
 
 // ── All Fixtures — grouped by round ───────────────────────────────────────
-const allFixtures = computed(() => compStore.fixtures || [])
+const allFixtures = computed(() => (fixturesLoaded.value ? compStore.fixtures || [] : []))
 
 function getMatchRound(m) {
   return m.round || m.stage || m.competition?.round || m.fixture?.round || 'Other'
@@ -94,12 +94,24 @@ const fixturesByRound = computed(() => {
 })
 
 // ── Load data ─────────────────────────────────────────────────────────────
+// Upcoming fixtures first; once the tournament is over /fixtures is empty,
+// so show the played matches (scores/history over the tournament dates).
+// compStore.fixtures is shared with the other competition pages, so load
+// once per visit instead of trusting a non-empty list.
+const fixturesLoaded = ref(false)
 async function loadFixtures() {
+  fixturesLoaded.value = true
   await compStore.loadFixtures(CID, {})
+  if (!compStore.fixtures.length) await compStore.loadResults(CID, WC_2026_DATES)
 }
 
+// Groups from the API; when it returns none (competition finished), use the
+// known group ids — each GroupCard loads its own standings by group_id.
+const FALLBACK_GROUPS = Object.entries(WC_2026_GROUPS).map(([name, id]) => ({ id, name }))
+const groupsToShow = computed(() => (compStore.groups.length ? compStore.groups : FALLBACK_GROUPS))
+
 watch(activeTab, async (tab) => {
-  if (tab === 'fixtures' && !allFixtures.value.length) await loadFixtures()
+  if (tab === 'fixtures' && !fixturesLoaded.value) await loadFixtures()
   if (tab === 'scorers' && !compStore.topGoalscorers.length) {
     scorersLoading.value = true
     await compStore.loadGoalscorers(CID)
@@ -194,14 +206,9 @@ onUnmounted(() => {
         <div v-if="groupsLoading" class="wc-skeletons">
           <SkeletonCard v-for="n in 12" :key="n" />
         </div>
-        <EmptyState
-          v-else-if="!compStore.groups.length"
-          :message="t('worldcup.emptyGroups')"
-          :show-reset="false"
-        />
         <GroupStageGrid
           v-else
-          :groups="compStore.groups"
+          :groups="groupsToShow"
           :competition-id="CID"
           :live-matches="wcLiveMatches"
         />

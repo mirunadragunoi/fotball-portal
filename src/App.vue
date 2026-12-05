@@ -1,14 +1,27 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { getBrandKey } from '@/config/brand'
 import { useBrandStore } from '@/stores/brand'
 import { useAuthStore } from '@/stores/auth'
 import { prefetchCatalog } from '@/composables/useCatalog'
+import { useGamesStore } from '@/stores/games'
+import { useVideosStore } from '@/stores/videos'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
 
 const brandStore = useBrandStore()
 const authStore = useAuthStore()
+
+// Game/video titles and descriptions come translated from the backend in the
+// requested language (getLanguage follows the UI language), so a language
+// switch reloads the catalogue (IQ ar/en, GB en/ro).
+const { locale } = useI18n()
+watch(locale, () => {
+  if (!authStore.isAuthenticated) return
+  useGamesStore().loadGames(true).catch(() => {})
+  useVideosStore().loadVideos(true).catch(() => {})
+})
 
 onMounted(() => {
   brandStore.loadBrand(getBrandKey())

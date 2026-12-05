@@ -1,5 +1,6 @@
 import { getApiBaseUrl, getPortalName } from '@/config/api'
 import { getCountry, getCountryKey, getBrandConfig } from '@/config/brand'
+import { getCurrentLocale } from '@/i18n/index.js'
 
 export class ApiError extends Error {
   constructor(message, data = null, status = 0) {
@@ -76,8 +77,15 @@ export async function request(path, { method = 'GET', query, body } = {}) {
   return data
 }
 
+// Language sent to the backend: the UI language the visitor chose, when the
+// country offers it (IQ ar/en, GB en/ro — footer/header switcher), otherwise
+// the country default. Product descriptions, legal pages, news and live-score
+// names all follow it.
 export function getLanguage() {
-  return getCountry()?.defaultLanguage || 'en'
+  const country = getCountry()
+  const chosen = getCurrentLocale()
+  if (chosen && country?.languages?.includes(chosen)) return chosen
+  return country?.defaultLanguage || 'en'
 }
 
 /** Auth query/body params required by most football endpoints. */
