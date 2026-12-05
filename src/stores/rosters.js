@@ -86,6 +86,47 @@ const CLUB_ALIASES = {
   // Czech 1st League
   'slavia prague': 'slavia praha',
   'sparta prague': 'sparta praha',
+  // Arab leagues (backend check_club_name_matching.py, 2026-12-05; each key
+  // verified not to be another club's real name in any league file)
+  // Iraq Stars League
+  'al zawraa': 'al zawra a',
+  'diala': 'diyala',
+  // Saudi Pro League
+  'al qadasiya': 'al qadisiyah',
+  'al draih': 'al diriyah',
+  'al feiha': 'al fayha',
+  // UAE Pro League
+  'bani yas': 'baniyas',
+  // Egyptian Premier League
+  'al mokawloon al arab': 'el mokawloon',
+  'ghazl al mehalla': 'ghazl el mehalla',
+  'al qenah': 'olympic el qanah',
+  'abo qir semad': 'abu qair semad',
+  // Botola Pro
+  'omnisports de meknes': 'codm meknes',
+  'kacm': 'kawkab marrakech',
+  'rsb berkane': 'renaissance berkane',
+  'mat tetouan': 'moghreb tetouan',
+  // Jordanian Pro League
+  'al wehdat jor': 'al wihdat',
+  'al baqaa': 'al buqa a',
+  'shabab al ordun': 'shabab al ordon',
+  // Kuwait Premier League
+  'al fehaheel': 'al fahaheel',
+  'al tadamon': 'al tadhamon',
+}
+
+// Aliases valid inside ONE league only — the same key is a different, exactly
+// matching club elsewhere (Al Nasr UAE / Oman, Al Nassr Saudi Arabia), so they
+// cannot go in the global map. Keyed by league slug.
+const CLUB_ALIASES_BY_LEAGUE = {
+  'kuwait-premier-league':    { 'al nasr': 'al nasar' },
+  'oman-professional-league': { 'al nassr': 'al nasr' },
+}
+
+// League slug for a live-score-api competition id (null when not synced).
+export function leagueSlugForCompetition(id) {
+  return LEAGUE_SLUGS[Number(id)] || null
 }
 // NFD splits a letter into base + accent, which the DIACRITICS strip then
 // removes -- but only for letters that HAVE a base. These do not: they are
@@ -156,6 +197,7 @@ export const useRostersStore = defineStore('rosters', () => {
   // ── Club league rosters ───────────────────────────────────────────────
   const clubTeams      = ref([])
   const clubByName     = ref(new Map())
+  const clubByLeague   = ref(new Map())   // slug → Map(normalised name → team)
   const clubLoaded     = ref(false)
   const clubLoading    = ref(false)
 
@@ -386,13 +428,22 @@ export const useRostersStore = defineStore('rosters', () => {
         slugs.map(async (slug) => {
           const res = await fetch(`/data/leagues/${slug}-${season}.json`)
           if (!res.ok) return null            // sync not run yet for this league
-          return res.json()
+          return { slug, data: await res.json() }
         }),
       )
       const all = []
+      const byLeague = new Map()
       for (const r of results) {
-        if (r.status !== 'fulfilled' || !r.value?.teams) continue
-        for (const t of r.value.teams) all.push({ ...t, league: r.value.league })
+        if (r.status !== 'fulfilled' || !r.value?.data?.teams) continue
+        const { slug, data } = r.value
+        const leagueIdx = new Map()
+        for (const t of data.teams) {
+          const team = { ...t, league: data.league, leagueSlug: slug }
+          all.push(team)
+          const key = normClubName(t.name)
+          if (key && !leagueIdx.has(key)) leagueIdx.set(key, team)
+        }
+        byLeague.set(slug, leagueIdx)
       }
       clubTeams.value = all
       const idx = new Map()
@@ -401,6 +452,7 @@ export const useRostersStore = defineStore('rosters', () => {
         if (key && !idx.has(key)) idx.set(key, t)
       }
       clubByName.value = idx
+      clubByLeague.value = byLeague
       clubLoaded.value = true
     } catch (e) {
       console.warn('rosters: club load failed', e?.message)
@@ -413,16 +465,33 @@ export const useRostersStore = defineStore('rosters', () => {
   const getClubTeamById = (id) =>
     clubTeams.value.find((t) => String(t.id) === String(id)) || null
 
-  function getClubTeamByName(name) {
-    const raw = normClubName(name)
-    if (!raw) return null
-    const q = CLUB_ALIASES[raw] || raw
-    const idx = clubByName.value
+  // `competitionIds`: competitions the team plays in (from its recent matches).
+  // When one of them is a synced league, the search stays INSIDE that league:
+  // Arab club names repeat across countries (Al Ahli, Al Shabab, Al Nasr…), and
+  // a global search would hand a team another country's squad. Only when no
+  // league is known does it fall back to the global index (previous behaviour).
+  function findIn(idx, q) {
     if (idx.has(q)) return idx.get(q)
     for (const [key, team] of idx) {
       if (key.length >= 4 && (key.includes(q) || q.includes(key))) return team
     }
     return null
+  }
+
+  function getClubTeamByName(name, { competitionIds = [] } = {}) {
+    const raw = normClubName(name)
+    if (!raw) return null
+    const slugs = [...new Set(competitionIds.map(leagueSlugForCompetition).filter(Boolean))]
+      .filter((slug) => clubByLeague.value.has(slug))
+    if (slugs.length) {
+      for (const slug of slugs) {
+        const q = CLUB_ALIASES_BY_LEAGUE[slug]?.[raw] || CLUB_ALIASES[raw] || raw
+        const hit = findIn(clubByLeague.value.get(slug), q)
+        if (hit) return hit
+      }
+      return null
+    }
+    return findIn(clubByName.value, CLUB_ALIASES[raw] || raw)
   }
 
   return {

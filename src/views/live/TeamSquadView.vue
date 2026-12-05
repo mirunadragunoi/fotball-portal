@@ -87,7 +87,14 @@ const teamName = computed(() => {
     : (m.away_name || m.away?.name || '')
 })
 
-const clubTeam = computed(() => (isWc.value ? null : rosters.getClubTeamByName(teamName.value)))
+// Competitions the team plays in (recent matches + ?competitionId), so the
+// club lookup stays inside the team's own league (see getClubTeamByName).
+const teamCompetitionIds = computed(() => {
+  const ids = lastMatches.value.map((m) => m.competition_id ?? m.competition?.id).filter((x) => x != null)
+  if (route.query.competitionId) ids.unshift(route.query.competitionId)
+  return ids
+})
+const clubTeam = computed(() => (isWc.value ? null : rosters.getClubTeamByName(teamName.value, { competitionIds: teamCompetitionIds.value })))
 const rosterTeam = computed(() => wcTeam.value || clubTeam.value)
 const teamLogo   = computed(() => wcTeam.value?.logo || refTeam.value?.logo || clubTeam.value?.logo || null)
 
