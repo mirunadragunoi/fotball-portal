@@ -86,6 +86,7 @@ const CLUB_ALIASES = {
   // Czech 1st League
   'slavia prague': 'slavia praha',
   'sparta prague': 'sparta praha',
+  'sk lisen': 'artis',   // SK Líšeň renamed Artis Brno (api-football code LIS, Stadion SK Líšeň)
   // Arab leagues (backend check_club_name_matching.py, 2026-12-05; each key
   // verified not to be another club's real name in any league file)
   // Iraq Stars League
