@@ -18,9 +18,10 @@
     "f2": {
       "country": {
         "IQ": {
-          "headline1":      "Top football,",
-          "headlineAccent": "all in one place.",
-          "body":           "The biggest leagues and cups — live scores, standings, stats and more, in Arabic and English."
+          "headline1":       "Arab and European football,",
+          "headlineAccent":  "all in one place.",
+          "body":            "The Iraq Stars League, the top Arab leagues, Asian club cups and Europe's biggest leagues — live scores, standings and stats, in Arabic and English.",
+          "statArabLeagues": "Arab leagues"
         }
       }
     }

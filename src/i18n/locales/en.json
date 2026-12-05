@@ -390,7 +390,9 @@
     "tierTopLeagues":  "Top Leagues",
     "tierMoreLeagues": "More Leagues",
     "tierLocal":       "Your Local League",
-    "tierBonus":       "Cups & More"
+    "tierBonus":       "Cups & More",
+    "tierArab":        "Arab Leagues & Cups",
+    "tierAsia":        "Asian Club Cups"
   },
   "competition": {
     "topAssists": "Top Assists",

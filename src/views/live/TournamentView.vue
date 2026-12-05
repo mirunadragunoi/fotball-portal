@@ -6,7 +6,7 @@ import { useLiveScoreStore } from '@/stores/livescore'
 import { useCompetitionStore } from '@/stores/competition'
 import { useBrandStore } from '@/stores/brand'
 import { LIVESCORE_POLL } from '@/config/livescore'
-import { getCompetitionById } from '@/config/europeanCompetitions'
+import { competitionName as competitionLabel, getCompetitionById } from '@/config/europeanCompetitions'
 import { hasKnockoutFixtures } from '@/utils/bracket'
 import { rememberSelectedMatch } from '@/utils/selectedMatch'
 import SkeletonCard from '@/components/shared/SkeletonCard.vue'
@@ -18,7 +18,7 @@ import TournamentBracket from '@/components/livescore/TournamentBracket.vue'
 
 const route  = useRoute()
 const router = useRouter()
-const { t }  = useI18n()
+const { t, locale }  = useI18n()
 
 const liveStore  = useLiveScoreStore()
 const compStore  = useCompetitionStore()
@@ -27,14 +27,16 @@ const isF2 = computed(() => brandStore.activeBrand === 'football2')
 
 const competitionId = computed(() => route.params.competitionId)
 const competition = computed(() => getCompetitionById(competitionId.value))
-const competitionName = computed(() => competition.value?.name || t('live.competition', 'Competition'))
+const competitionName = computed(() => competitionLabel(competition.value, locale.value) || t('live.competition', 'Competition'))
 
 const TIER_BADGE_KEY = {
   'european-cup': 'competition.badgeUefa',
+  asia:           'competition.badgeCup',
   bonus:          'competition.badgeCup',
 }
 const tierBadge = computed(() => {
-  const key = TIER_BADGE_KEY[competition.value?.tier]
+  const c = competition.value
+  const key = c?.tier === 'arab' ? (c.isCup ? 'competition.badgeCup' : 'competition.badgeLeague') : TIER_BADGE_KEY[c?.tier]
   return key ? t(key) : ''
 })
 

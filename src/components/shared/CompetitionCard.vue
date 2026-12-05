@@ -2,13 +2,16 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
-import { getCompetitionRoute } from '@/config/europeanCompetitions'
+import { getCompetitionRoute, competitionName, competitionCountry } from '@/config/europeanCompetitions'
 
 const props = defineProps({
   competition: { type: Object, required: true },
 })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+// Name / country in the UI language when the config has one (names.ar, …).
+const displayName = computed(() => competitionName(props.competition, locale.value))
 
 // Cup competitions with groups (UCL/UEL/UECL/Club WC) go to the rich
 // TournamentView; leagues go to CompetitionDetail.
@@ -24,7 +27,7 @@ const monogram = computed(() => {
 
 const subtitle = computed(() => {
   const c = props.competition
-  if (c?.country) return c.country
+  if (c?.country) return competitionCountry(c, locale.value)
   if (c?.isCup) return t('competitions.continental', 'European competition')
   return ''
 })
@@ -36,7 +39,7 @@ const subtitle = computed(() => {
     <span class="comp-card__text">
       <!-- dir="auto": competition names are Latin data; in an RTL page the
            ellipsis must still cut the END of the name, not its start. -->
-      <span class="comp-card__name" dir="auto">{{ competition.name }}</span>
+      <span class="comp-card__name" dir="auto">{{ displayName }}</span>
       <span v-if="subtitle" class="comp-card__sub">{{ subtitle }}</span>
     </span>
     <span class="comp-card__arrow rtl-flip" aria-hidden="true">→</span>
@@ -93,9 +96,14 @@ const subtitle = computed(() => {
   font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
+  /* Up to two lines: localized names (Arabic) are much longer than the
+     English config labels; clamp instead of a one-line ellipsis. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 /* Latin name in an RTL card: keep it next to the crest (right), see dir="auto". */

@@ -24,9 +24,14 @@ const previewGames = computed(() => gamesStore.featured.slice(0, 4))
 // hand, so the numbers always match what the portal actually covers.
 const heroStats = computed(() => {
   const brand = brandStore.activeBrand
+  // Markets with Arab leagues (IQ) count those instead of the top 5; the
+  // label key statArabLeagues exists only in that country's copy.
+  const arabLeagues = getCompetitionsByTier('arab', brand).filter((c) => c.isLeague).length
   return [
     { value: getCompetitionsForBrand(brand).length,              labelKey: 'statTeams' },
-    { value: getCompetitionsByTier('top5', brand).length,        labelKey: 'statMatches' },
+    arabLeagues
+      ? { value: arabLeagues, labelKey: 'statArabLeagues' }
+      : { value: getCompetitionsByTier('top5', brand).length,    labelKey: 'statMatches' },
     { value: getCompetitionsByTier('european-cup', brand).length, labelKey: 'statGroups' },
   ]
 })

@@ -390,7 +390,9 @@
     "tierTopLeagues":  "Grands championnats",
     "tierMoreLeagues": "Autres championnats",
     "tierLocal":       "Votre championnat local",
-    "tierBonus":       "Coupes et plus"
+    "tierBonus":       "Coupes et plus",
+    "tierArab":        "Ligues et coupes arabes",
+    "tierAsia":        "Coupes asiatiques des clubs"
   },
   "competition": {
     "topAssists": "Meilleures passes",

@@ -29,16 +29,16 @@ import { getCountryKey } from '@/config/brand'
 // verified via `/football/apifootball/leagues?search=`.
 export const EUROPEAN_COMPETITIONS = {
   // ─── UEFA CLUB CUPS ───
-  championsLeague:   { id: 244, name: 'Champions League',   country: null,          countryId: null, isCup: true,  isLeague: false, hasGroups: true,  tier: 'european-cup', seasonId: 56, apiFootballLeagueId: 2 },
-  europaLeague:      { id: 245, name: 'Europa League',      country: null,          countryId: null, isCup: true,  isLeague: false, hasGroups: true,  tier: 'european-cup', seasonId: 56, apiFootballLeagueId: 3 },
+  championsLeague:   { id: 244, name: 'Champions League', names: { ar: 'دوري أبطال أوروبا' },   country: null,          countryId: null, isCup: true,  isLeague: false, hasGroups: true,  tier: 'european-cup', seasonId: 56, apiFootballLeagueId: 2 },
+  europaLeague:      { id: 245, name: 'Europa League', names: { ar: 'الدوري الأوروبي' },      country: null,          countryId: null, isCup: true,  isLeague: false, hasGroups: true,  tier: 'european-cup', seasonId: 56, apiFootballLeagueId: 3 },
   conferenceLeague:  { id: 446, name: 'Conference League',  country: null,          countryId: null, isCup: true,  isLeague: false, hasGroups: true,  tier: 'european-cup', seasonId: 56, excludeCountries: ['IQ'], apiFootballLeagueId: 848 },
 
   // ─── TOP 5 DOMESTIC LEAGUES ───
-  premierLeague:     { id: 2,   name: 'Premier League',     country: 'England',     countryId: 19,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 39 },
-  laLiga:            { id: 3,   name: 'La Liga',            country: 'Spain',       countryId: 43,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 140 },
-  serieA:            { id: 4,   name: 'Serie A',            country: 'Italy',       countryId: 47,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 135 },
-  bundesliga:        { id: 1,   name: 'Bundesliga',         country: 'Germany',     countryId: 1,   isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 78 },
-  ligue1:            { id: 5,   name: 'Ligue 1',            country: 'France',      countryId: 21,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 61 },
+  premierLeague:     { id: 2,   name: 'Premier League', names: { ar: 'الدوري الإنجليزي الممتاز' }, countryNames: { ar: 'إنجلترا' },     country: 'England',     countryId: 19,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 39 },
+  laLiga:            { id: 3,   name: 'La Liga', names: { ar: 'الدوري الإسباني' }, countryNames: { ar: 'إسبانيا' },            country: 'Spain',       countryId: 43,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 140 },
+  serieA:            { id: 4,   name: 'Serie A', names: { ar: 'الدوري الإيطالي' }, countryNames: { ar: 'إيطاليا' },            country: 'Italy',       countryId: 47,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 135 },
+  bundesliga:        { id: 1,   name: 'Bundesliga', names: { ar: 'الدوري الألماني' }, countryNames: { ar: 'ألمانيا' },         country: 'Germany',     countryId: 1,   isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 78 },
+  ligue1:            { id: 5,   name: 'Ligue 1', names: { ar: 'الدوري الفرنسي' }, countryNames: { ar: 'فرنسا' },            country: 'France',      countryId: 21,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'top5',         seasonId: 57, apiFootballLeagueId: 61 },
 
   // ─── SECONDARY EUROPEAN LEAGUES ───
   eredivisie:        { id: 196, name: 'Eredivisie',         country: 'Netherlands', countryId: 42,  isCup: false, isLeague: true,  hasGroups: true,  tier: 'secondary',    seasonId: 57, excludeCountries: ['IQ'], apiFootballLeagueId: 88 },
@@ -61,12 +61,46 @@ export const EUROPEAN_COMPETITIONS = {
   // NB the Club World Cup is not a current-season competition, so getApiFootballSeason()
   // (today's year) will not line up with its edition — its enrichment stays empty
   // until a season override is wired for it.
-  uefaSuperCup:      { id: 349, name: 'UEFA Super Cup',     country: null,          countryId: null, isCup: true,  isLeague: false, hasGroups: false, tier: 'bonus',        seasonId: 56, apiFootballLeagueId: 531 },
+  uefaSuperCup:      { id: 349, name: 'UEFA Super Cup', names: { ar: 'كأس السوبر الأوروبي' },     country: null,          countryId: null, isCup: true,  isLeague: false, hasGroups: false, tier: 'bonus',        seasonId: 56, apiFootballLeagueId: 531 },
   clubWorldCup:      { id: 372, name: 'FIFA Club World Cup', country: null,         countryId: null, isCup: true,  isLeague: false, hasGroups: true,  tier: 'bonus',        seasonId: null, apiFootballLeagueId: 15 },
+
+  // ── Arab leagues & cups + Asian club cups — iq.goalplaza.com only ──
+  // Ids checked by the backend on 2026-12-05 against our live-score-api plan
+  // (fixtures or history OK). live-score-api names several of these just
+  // "Premier League"; `name` here is a clear English label, `names.ar` the
+  // Arabic one. AFC cups are labelled "Asian …" (AFC is off-limits in our copy;
+  // 243 = Champions League Elite, 242 = Champions League Two). `top: true`
+  // puts an entry in the home Top Competitions section. Not available in the
+  // plan: Iraq FA Cup, Kuwait Emir Cup, Jordan Cup; UAE/Morocco/Oman cups and
+  // the Arab Club Champions Cup / Gulf Cup / Arab Cup have no current matches.
+  iraqStarsLeague: { id: 281, name: 'Iraq Stars League', names: { ar: 'دوري نجوم العراق' }, country: 'Iraq', countryNames: { ar: 'العراق' }, countryId: 128, isCup: false, isLeague: true, hasGroups: true, tier: 'arab', seasonId: 57, countries: ['IQ'], top: true, apiFootballLeagueId: 542 },
+  saudiProLeague: { id: 313, name: 'Saudi Pro League', names: { ar: 'الدوري السعودي للمحترفين' }, country: 'Saudi Arabia', countryNames: { ar: 'السعودية' }, countryId: 75, isCup: false, isLeague: true, hasGroups: true, tier: 'arab', seasonId: 57, countries: ['IQ'], top: true, apiFootballLeagueId: 307 },
+  qatarStarsLeague: { id: 305, name: 'Qatar Stars League', names: { ar: 'دوري نجوم قطر' }, country: 'Qatar', countryNames: { ar: 'قطر' }, countryId: 112, isCup: false, isLeague: true, hasGroups: true, tier: 'arab', seasonId: 57, countries: ['IQ'], top: true, apiFootballLeagueId: 305 },
+  uaeProLeague: { id: 354, name: 'UAE Pro League', names: { ar: 'دوري المحترفين الإماراتي' }, country: 'UAE', countryNames: { ar: 'الإمارات' }, countryId: 76, isCup: false, isLeague: true, hasGroups: true, tier: 'arab', seasonId: 57, countries: ['IQ'], apiFootballLeagueId: 301 },
+  egyptianPremierLeague: { id: 36, name: 'Egyptian Premier League', names: { ar: 'الدوري المصري الممتاز' }, country: 'Egypt', countryNames: { ar: 'مصر' }, countryId: 74, isCup: false, isLeague: true, hasGroups: true, tier: 'arab', seasonId: 57, countries: ['IQ'], top: true, apiFootballLeagueId: 233 },
+  botolaPro: { id: 38, name: 'Botola Pro', names: { ar: 'الدوري المغربي الاحترافي' }, country: 'Morocco', countryNames: { ar: 'المغرب' }, countryId: 81, isCup: false, isLeague: true, hasGroups: true, tier: 'arab', seasonId: 57, countries: ['IQ'], apiFootballLeagueId: 200 },
+  jordanProLeague: { id: 287, name: 'Jordanian Pro League', names: { ar: 'دوري المحترفين الأردني' }, country: 'Jordan', countryNames: { ar: 'الأردن' }, countryId: 89, isCup: false, isLeague: true, hasGroups: true, tier: 'arab', seasonId: 56, countries: ['IQ'], apiFootballLeagueId: 387 },
+  kuwaitPremierLeague: { id: 33, name: 'Kuwait Premier League', names: { ar: 'الدوري الكويتي الممتاز' }, country: 'Kuwait', countryNames: { ar: 'الكويت' }, countryId: 100, isCup: false, isLeague: true, hasGroups: true, tier: 'arab', seasonId: 57, countries: ['IQ'], apiFootballLeagueId: 330 },
+  omanProLeague: { id: 301, name: 'Oman Professional League', names: { ar: 'دوري المحترفين العماني' }, country: 'Oman', countryNames: { ar: 'عُمان' }, countryId: 122, isCup: false, isLeague: true, hasGroups: true, tier: 'arab', seasonId: 57, countries: ['IQ'], apiFootballLeagueId: 406 },
+  saudiKingsCup: { id: 315, name: "King's Cup", names: { ar: 'كأس الملك' }, country: 'Saudi Arabia', countryNames: { ar: 'السعودية' }, countryId: 75, isCup: true, isLeague: false, hasGroups: false, tier: 'arab', seasonId: null, countries: ['IQ'], apiFootballLeagueId: 504 },
+  qatarStarsCup: { id: 307, name: 'QSL Cup', names: { ar: 'كأس نجوم قطر' }, country: 'Qatar', countryNames: { ar: 'قطر' }, countryId: 112, isCup: true, isLeague: false, hasGroups: false, tier: 'arab', seasonId: null, countries: ['IQ'], apiFootballLeagueId: 677 },
+  egyptCup: { id: 272, name: 'Egypt Cup', names: { ar: 'كأس مصر' }, country: 'Egypt', countryNames: { ar: 'مصر' }, countryId: 74, isCup: true, isLeague: false, hasGroups: false, tier: 'arab', seasonId: null, countries: ['IQ'], apiFootballLeagueId: 714 },
+  asianChampionsLeague: { id: 243, name: 'Asian Champions League Elite', names: { ar: 'دوري أبطال آسيا للنخبة' }, country: 'Asia', countryNames: { ar: 'آسيا' }, countryId: null, isCup: true, isLeague: false, hasGroups: true, tier: 'asia', seasonId: 57, countries: ['IQ'], top: true, apiFootballLeagueId: 17 },
+  asianChampionsLeague2: { id: 242, name: 'Asian Champions League Two', names: { ar: 'دوري أبطال آسيا 2' }, country: 'Asia', countryNames: { ar: 'آسيا' }, countryId: null, isCup: true, isLeague: false, hasGroups: true, tier: 'asia', seasonId: 57, countries: ['IQ'], apiFootballLeagueId: 18 },
+  gulfClubChampions: { id: 509, name: 'Gulf Club Champions League', names: { ar: 'دوري أبطال الخليج للأندية' }, country: 'Asia', countryNames: { ar: 'آسيا' }, countryId: null, isCup: true, isLeague: false, hasGroups: true, tier: 'asia', seasonId: null, countries: ['IQ'], apiFootballLeagueId: 1162 },
 }
 
 // Order in which tiers render on the Competitions hub.
-export const COMPETITION_TIER_ORDER = ['european-cup', 'top5', 'secondary', 'local', 'bonus']
+export const COMPETITION_TIER_ORDER = ['arab', 'asia', 'european-cup', 'top5', 'secondary', 'local', 'bonus']
+
+// Display name / country in the UI language: `names` / `countryNames` hold
+// per-locale labels (e.g. { ar: '…' }); otherwise the English config value.
+export function competitionName(comp, locale) {
+  return comp?.names?.[locale] || comp?.name || ''
+}
+export function competitionCountry(comp, locale) {
+  return comp?.countryNames?.[locale] || comp?.country || ''
+}
 
 // Every curated competition id as a Set<number> — used by the live store to
 // always keep curated matches visible even when the country-based Europe

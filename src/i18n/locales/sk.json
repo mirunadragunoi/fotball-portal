@@ -405,7 +405,9 @@
     "tierTopLeagues":  "Top ligy",
     "tierMoreLeagues": "Ďalšie ligy",
     "tierLocal":       "Tvoja domáca liga",
-    "tierBonus":       "Poháre a ďalšie"
+    "tierBonus":       "Poháre a ďalšie",
+    "tierArab":        "Arabské ligy a poháre",
+    "tierAsia":        "Ázijské klubové poháre"
   },
   "competition": {
     "topAssists": "Najlepší asistenti",

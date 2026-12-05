@@ -390,7 +390,9 @@
     "tierTopLeagues":  "الدوريات الكبرى",
     "tierMoreLeagues": "دوريات أخرى",
     "tierLocal":       "دوريك المحلي",
-    "tierBonus":       "كؤوس والمزيد"
+    "tierBonus":       "كؤوس والمزيد",
+    "tierArab":        "الدوريات والكؤوس العربية",
+    "tierAsia":        "بطولات الأندية الآسيوية"
   },
   "competition": {
     "topAssists":     "أكثر صناعة للأهداف",

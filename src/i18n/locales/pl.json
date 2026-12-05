@@ -405,7 +405,9 @@
     "tierTopLeagues":  "Czołowe ligi",
     "tierMoreLeagues": "Więcej lig",
     "tierLocal":       "Twoja lokalna liga",
-    "tierBonus":       "Puchary i więcej"
+    "tierBonus":       "Puchary i więcej",
+    "tierArab":        "Ligi i puchary arabskie",
+    "tierAsia":        "Azjatyckie puchary klubowe"
   },
   "competition": {
     "topAssists": "Najwięcej asyst",

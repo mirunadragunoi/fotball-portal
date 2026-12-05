@@ -7,7 +7,7 @@ import { useLiveScoreStore } from '@/stores/livescore'
 import { formatKickoff, isLiveStatus } from '@/utils/liveScoreFormat'
 import { currentSeasonStartYear } from '@/utils/season'
 import { rememberSelectedMatch } from '@/utils/selectedMatch'
-import { getCompetitionById, getApiFootballLeagueId, getApiFootballSeason } from '@/config/europeanCompetitions'
+import { competitionName as competitionLabel, competitionCountry, getCompetitionById, getApiFootballLeagueId, getApiFootballSeason } from '@/config/europeanCompetitions'
 import { useAuthStore } from '@/stores/auth'
 import {
   fetchTopAssists,
@@ -38,19 +38,21 @@ const competitionId = computed(() => route.params.competitionId)
 // generic label + no season for any competition not in our config.
 const competition = computed(() => getCompetitionById(competitionId.value))
 const competitionName = computed(() =>
-  competition.value?.name || t('live.competition', 'Competition'),
+  competitionLabel(competition.value, locale.value) || t('live.competition', 'Competition'),
 )
 
 // Tier badge (UEFA / Top League / League / Local League / Cup).
 const TIER_BADGE_KEY = {
   'european-cup': 'competition.badgeUefa',
+  asia:           'competition.badgeCup',
   top5:           'competition.badgeTop',
   secondary:      'competition.badgeLeague',
   local:          'competition.badgeLocal',
   bonus:          'competition.badgeCup',
 }
 const tierBadge = computed(() => {
-  const key = TIER_BADGE_KEY[competition.value?.tier]
+  const c = competition.value
+  const key = c?.tier === 'arab' ? (c.isCup ? 'competition.badgeCup' : 'competition.badgeLeague') : TIER_BADGE_KEY[c?.tier]
   return key ? t(key) : ''
 })
 
@@ -321,7 +323,7 @@ const tabs = computed(() => [
         <div class="comp-view__title-wrap">
           <h1 class="comp-view__title">{{ competitionName }}</h1>
           <span v-if="tierBadge" class="comp-view__badge">{{ tierBadge }}</span>
-          <span v-if="competition?.country" class="comp-view__country">{{ competition.country }}</span>
+          <span v-if="competition?.country" class="comp-view__country">{{ competitionCountry(competition, locale) }}</span>
         </div>
         <RouterLink :to="`/live/standings/${competitionId}`" class="comp-view__standings-link">
           {{ t('live.fullStandings', 'Full Standings') }} <span class="rtl-flip" aria-hidden="true">→</span>

@@ -390,7 +390,9 @@
     "tierTopLeagues":  "Ligi de top",
     "tierMoreLeagues": "Alte ligi",
     "tierLocal":       "Liga ta locală",
-    "tierBonus":       "Cupe și altele"
+    "tierBonus":       "Cupe și altele",
+    "tierArab":        "Ligi și cupe arabe",
+    "tierAsia":        "Cupe asiatice ale cluburilor"
   },
   "competition": {
     "topAssists": "Pase decisive",

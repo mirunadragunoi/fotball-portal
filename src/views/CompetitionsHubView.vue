@@ -14,6 +14,8 @@ const brandStore = useBrandStore()
 const isF2 = computed(() => brandStore.activeBrand === 'football2')
 
 const TIER_LABEL_KEY = {
+  arab:           'competitions.tierArab',
+  asia:           'competitions.tierAsia',
   'european-cup': 'competitions.tierUefaCups',
   top5:           'competitions.tierTopLeagues',
   secondary:      'competitions.tierMoreLeagues',

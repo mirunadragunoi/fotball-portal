@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import { useBrandStore } from '@/stores/brand'
-import { getCompetitionsForBrand } from '@/config/europeanCompetitions'
+import { getCompetitionsForBrand, COMPETITION_TIER_ORDER } from '@/config/europeanCompetitions'
 import CompetitionCard from '@/components/shared/CompetitionCard.vue'
 
 const { t } = useI18n()
@@ -11,9 +11,14 @@ const brandStore = useBrandStore()
 
 // The most important entry points: UEFA club cups + top 5 leagues + the
 // brand's local league(s). All static config — no API call.
+// Entries flagged `top: true` join them (IQ: Iraqi, Saudi, Qatari, Egyptian
+// leagues + the Asian Champions League), ordered by COMPETITION_TIER_ORDER.
 const TOP_TIERS = ['european-cup', 'top5', 'local']
+const tierIndex = (c) => COMPETITION_TIER_ORDER.indexOf(c.tier)
 const competitions = computed(() =>
-  getCompetitionsForBrand(brandStore.activeBrand).filter((c) => TOP_TIERS.includes(c.tier)),
+  getCompetitionsForBrand(brandStore.activeBrand)
+    .filter((c) => TOP_TIERS.includes(c.tier) || c.top)
+    .sort((a, b) => tierIndex(a) - tierIndex(b)),
 )
 </script>
 
