@@ -45,12 +45,20 @@ const LEAGUE_SLUGS = {
   196: 'eredivisie', 8: 'primeira-liga', 6: 'super-lig',
   // local (brand-scoped in europeanCompetitions.js)
   60: 'ekstraklasa', 63: 'slovak-super-league', 61: 'liga-i', 72: 'czech-first-league',
+  // Arab leagues (iq.goalplaza.com only, tier 'arab'). The JSON files appear
+  // once the backend's sync_club_squads.py has these slugs; until then the
+  // fetch 404s and team pages fall back as for any unsynced league.
+  281: 'iraq-stars-league', 313: 'saudi-pro-league', 305: 'qatar-stars-league',
+  354: 'uae-pro-league', 36: 'egyptian-premier-league', 38: 'botola-pro',
+  287: 'jordan-pro-league', 33: 'kuwait-premier-league', 301: 'oman-professional-league',
 }
 
 // Which tiers get club squads. UEFA cups are deliberately absent: their squads
 // ARE the domestic clubs already loaded here, so syncing them would duplicate
 // every team under a second id.
-const CLUB_ROSTER_TIERS = ['top5', 'secondary', 'local']
+// The Arab national cups (same tier) have no slug, so only the leagues load;
+// the Asian club cups are absent for the same reason as the UEFA ones.
+const CLUB_ROSTER_TIERS = ['top5', 'secondary', 'local', 'arab']
 
 // The two providers name the same club differently, and no normalisation
 // bridges an exonym ('Cologne' vs 'Koln') or a founding year ('CFR Cluj' vs
