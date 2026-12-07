@@ -4,6 +4,7 @@ import GroupCard from './GroupCard.vue'
 defineProps({
   groups:        { type: Array,  required: true },
   competitionId: { type: [Number, String], required: true },
+  seasonId:      { type: [Number, String], default: null },
   liveMatches:   { type: Array,  default: () => [] },
 })
 </script>
@@ -16,6 +17,7 @@ defineProps({
       :group-name="g.name || g.short_name || '?'"
       :group-id="g.id"
       :competition-id="competitionId"
+      :season-id="seasonId"
       :live-match-ids="liveMatches.filter(m => m.competition?.group_id == g.id).map(m => m.id)"
     />
   </div>

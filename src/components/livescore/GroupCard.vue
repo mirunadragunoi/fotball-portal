@@ -10,6 +10,7 @@ const props = defineProps({
   groupName:  { type: String, required: true },
   groupId:    { type: [Number, String], required: true },
   competitionId: { type: [Number, String], required: true },
+  seasonId:      { type: [Number, String], default: null },
   liveMatchIds:  { type: Array, default: () => [] },
 })
 
@@ -25,7 +26,14 @@ const loading = ref(true)
 onMounted(async () => {
   wcStore.loadTeams()
   try {
-    rows.value = await fetchStandings(creds.value, props.competitionId, { groupId: props.groupId })
+    // Pinned season first (a finished tournament is no longer the current
+    // season); fall back to the API default when that returns nothing.
+    if (props.seasonId) {
+      rows.value = await fetchStandings(creds.value, props.competitionId, { groupId: props.groupId, seasonId: props.seasonId })
+    }
+    if (!rows.value.length) {
+      rows.value = await fetchStandings(creds.value, props.competitionId, { groupId: props.groupId })
+    }
     if (props.liveMatchIds.length && rows.value.length) {
       try {
         const live = await fetchLiveStandings(creds.value, props.competitionId, { groupId: props.groupId })

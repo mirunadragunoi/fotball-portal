@@ -110,6 +110,15 @@ async function loadFixtures() {
 const FALLBACK_GROUPS = Object.entries(WC_2026_GROUPS).map(([name, id]) => ({ id, name }))
 const groupsToShow = computed(() => (compStore.groups.length ? compStore.groups : FALLBACK_GROUPS))
 
+// Standings without season_id return the competition's CURRENT season, which
+// after the tournament is the next edition (no table yet). Pin the 2026
+// edition: its id comes from the global /livescore/seasons list by name.
+const WC_YEAR = WC_2026_DATES.from.slice(0, 4)
+const wcSeasonId = computed(() => {
+  const s = (compStore.seasons || []).find((x) => String(x?.name || x?.season || x?.year || '').trim() === WC_YEAR)
+  return s?.id ?? null
+})
+
 watch(activeTab, async (tab) => {
   if (tab === 'fixtures' && !fixturesLoaded.value) await loadFixtures()
   if (tab === 'scorers' && !compStore.topGoalscorers.length) {
@@ -126,7 +135,7 @@ onMounted(async () => {
 
   await Promise.all([
     liveStore.loadLive().finally(() => { liveLoading.value = false }),
-    compStore.loadGroups(CID).finally(() => { groupsLoading.value = false }),
+    Promise.all([compStore.loadGroups(CID), compStore.loadSeasons()]).finally(() => { groupsLoading.value = false }),
     compStore.loadGoalscorers(CID).finally(() => { scorersLoading.value = false }),
   ])
 
@@ -210,6 +219,7 @@ onUnmounted(() => {
           v-else
           :groups="groupsToShow"
           :competition-id="CID"
+          :season-id="wcSeasonId"
           :live-matches="wcLiveMatches"
         />
       </section>
