@@ -100,7 +100,7 @@ import { ref, computed, watch, onBeforeUnmount, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import * as api from '@/services/footballApi'
-import { getCountryKey } from '@/config/brand'
+import { getCountry, getCountryKey } from '@/config/brand'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -309,7 +309,37 @@ const LOADERS = {
   unsubscribe: api.getLegalUnsubscribe,
 }
 
+// Bumped on every load so a slow answer for the previous page or language
+// can't overwrite the current one (quick language toggles, fast navigation).
+let loadSeq = 0
+
+// Fetches the page in the current UI language. When the backend has nothing
+// in that language (e.g. IQ in English) and it isn't the country's default,
+// retries in the default — legal text in the market language beats an error.
+async function fetchPage(key) {
+  const loader = LOADERS[key]
+  if (!loader) return null
+  const language = currentApiLanguage()
+  try {
+    return await loader({ language })
+  } catch (e) {
+    const fallback = String(getCountry()?.defaultLanguage || '').toUpperCase()
+    if (!fallback || fallback === language) throw e
+    return loader({ language: fallback })
+  }
+}
+
+function applyRaw(key, raw) {
+  if (key === 'faq') {
+    faqItems.value = sortFaq(raw)
+  } else {
+    content.value = raw ?? null
+  }
+}
+
 async function loadContent() {
+  const seq = ++loadSeq
+  const key = pageKey.value
   isLoading.value    = true
   loadError.value    = ''
   content.value      = null
@@ -317,19 +347,14 @@ async function loadContent() {
   submitSuccess.value = false
   submitError.value  = ''
 
-  const loader = LOADERS[pageKey.value]
-  if (loader) {
-    try {
-      const raw = await loader({ language: currentApiLanguage() })
-      if (pageKey.value === 'faq') {
-        faqItems.value = sortFaq(raw)
-      } else if (raw != null) {
-        content.value = raw
-      }
-    } catch {
-      if (pageKey.value !== 'unsubscribe') {
-        loadError.value = t('legal.error')
-      }
+  try {
+    const raw = await fetchPage(key)
+    if (seq !== loadSeq) return
+    applyRaw(key, raw)
+  } catch {
+    if (seq !== loadSeq) return
+    if (key !== 'unsubscribe') {
+      loadError.value = t('legal.error')
     }
   }
 
@@ -388,6 +413,24 @@ async function submitUnsubscribe() {
 
 // ─── Lifecycle ─────────────────────────────────────────────────────────────────
 watch(pageKey, loadContent, { immediate: true })
+
+// Language switch (footer selector / header toggle): the content comes from
+// the backend per language, so fetch it again. The unsubscribe page only
+// swaps its intro text — reloading the whole page would unmount the form and
+// strand the reCAPTCHA widget (it is rendered once per mount).
+watch(locale, async () => {
+  if (pageKey.value !== 'unsubscribe') {
+    loadContent()
+    return
+  }
+  const seq = ++loadSeq
+  try {
+    const raw = await fetchPage('unsubscribe')
+    if (seq === loadSeq) content.value = raw ?? null
+  } catch {
+    if (seq === loadSeq) content.value = null
+  }
+})
 
 // Don't destroy the widget on unmount — just clear the internal ID reference
 onBeforeUnmount(() => { recaptchaWidgetId.value = null })
