@@ -282,7 +282,7 @@ Open Trivia DB (English-only, all sports) is replaced by `GET /football/trivia/q
 - **Answers render in the order received** (pre-shuffled; boolean = true, false), keyed by `answer.id`. Checking is local: `selectedId === correctAnswerId`, no round trip. Texts are plain text — never `v-html`.
 - **Errors**: 401/4007 → the global `request()` handler (logout + login); 404/4030 → `trivia.errorEmpty` (friendly, with Try again); 400 → `trivia.errorRequest` + `console.error` (our bug); 500 / network → `trivia.errorLoad`. Never an empty page.
 - i18n `trivia.*` rewritten from "sport" to football in all 7 locales; new keys `eyebrow, retry, scoreLabel, errorRequest, topic.*` (9 backend topics).
-- **Tested 2026-12-20** against production with the shared test access code (Vite `ssrLoadModule` harness rendering the real view): Goal Plaza IQ ar / en + mid-quiz switch, RO ro, GB en / ro, CZ → English fallback, 4030, network down, 400. **The test code is refused (401) on Nation Foot** (both API hosts) — Nation Foot is untested.
+- **Tested 2026-12-20** against production with the shared test access code (Vite `ssrLoadModule` harness rendering the real view): Goal Plaza IQ ar / en + mid-quiz switch, RO ro, GB en / ro, CZ → English fallback, 4030, network down, 400. Nation Foot has its **own** test access code (Goal Plaza's is refused there with 401); tested the same way on 2026-12-20: GB en / ro, SK / PL / CZ → English fallback with the notice shown, 4030, network down.
 - Content caveat (backend): 129 of the 251 bank questions are flagged `mentions_trademark` (World Cup, FIFA, Champions League…), against the branding rule for user-facing copy. Backend/owner decision, not filtered on the frontend.
 
 ### CZ market on Nation Foot — added 2026-08-27
