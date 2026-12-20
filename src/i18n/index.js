@@ -97,7 +97,7 @@ export const i18n = createI18n({
 // on their own and component CSS uses logical properties (margin-inline-*,
 // inset-inline-*, text-align: start/end). Direction-bound glyphs (arrows,
 // chevrons) carry .rtl-flip, mirrored in styles/main.scss.
-const RTL_LOCALES = new Set(['ar'])
+export const RTL_LOCALES = new Set(['ar'])
 
 export function isRtlLocale(locale) {
   return RTL_LOCALES.has(locale)

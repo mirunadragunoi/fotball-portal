@@ -9,13 +9,13 @@ defineProps({
 <template>
   <div class="trivia-progress" role="status" :aria-label="$t('a11y.questionOf', { current, total })">
     <div class="trivia-progress__meta">
-      <span class="trivia-progress__label">{{ current }} / {{ total }}</span>
-      <span class="trivia-progress__score">{{ score }}</span>
+      <span class="trivia-progress__label"><bdi dir="ltr">{{ current }} / {{ total }}</bdi></span>
+      <span class="trivia-progress__score" :aria-label="$t('trivia.scoreLabel', { score })"><bdi dir="ltr">{{ score }}</bdi></span>
     </div>
     <div class="trivia-progress__track" aria-hidden="true">
       <div
         class="trivia-progress__fill"
-        :style="{ width: total ? `${(current / total) * 100}%` : '0%' }"
+        :style="{ inlineSize: total ? `${(current / total) * 100}%` : '0%' }"
       />
     </div>
   </div>

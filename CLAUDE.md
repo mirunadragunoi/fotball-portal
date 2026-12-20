@@ -218,7 +218,7 @@ Triggered by a journalist complaint (possible ČTÚ / ČOI / ÚOOÚ escalation).
 
 ### Iraq market on Goal Plaza — Arabic, right-to-left (2026-12, branch `feature/goalplaza-iraq-arabic`)
 
-`iq.goalplaza.com` → country **IQ** (`defaultLanguage: 'ar'`, `languages: ['ar', 'en']` — footer selector **plus a header toggle** (country flag `headerLangSwitcher: true` → `showHeaderLangSwitcher` in `i18n/index.js`; one button showing the target language, `EN` / `عربي`, also on auth pages), choice kept in the `football2-locale-IQ` cookie, `dir` follows the chosen language), added to `football2.countries` only. 7th locale **`ar`** (`src/i18n/locales/ar.json` base + `src/brands/football2/i18n/locales/ar.json`), key-identical to `en` (**627 keys** in every locale since the hardcoded-strings pass below + `common.seeAll`). Tournament copy is the generic **"بطولة 2026"** — no كأس العالم / FIFA. Iraqi month names (حزيران، تموز). Brand name stays Latin "Goal Plaza".
+`iq.goalplaza.com` → country **IQ** (`defaultLanguage: 'ar'`, `languages: ['ar', 'en']` — footer selector **plus a header toggle** (country flag `headerLangSwitcher: true` → `showHeaderLangSwitcher` in `i18n/index.js`; one button showing the target language, `EN` / `عربي`, also on auth pages), choice kept in the `football2-locale-IQ` cookie, `dir` follows the chosen language), added to `football2.countries` only. 7th locale **`ar`** (`src/i18n/locales/ar.json` base + `src/brands/football2/i18n/locales/ar.json`), key-identical to `en` (**642 keys** in every locale since the trivia API round, 2026-12-20). Tournament copy is the generic **"بطولة 2026"** — no كأس العالم / FIFA. Iraqi month names (حزيران، تموز). Brand name stays Latin "Goal Plaza".
 
 - **Full mirroring is intended** (decided 2026-12-05): in Arabic the whole layout flips — logo on the right, nav read right-to-left, actions on the left — like every Arabic news/sports site. Not mirrored: logos, photos/posters, video player, games, digits/scores, Latin team/competition names. Home team renders on the right (reading start). Don't "fix" this back to LTR menus with RTL text only. The header `EN` toggle exists so non-Arabic speakers can check structure and content.
 - Home `LiveNowWidget` link to `/live` used `news.seeAll` ("See all news"); it now uses `common.seeAll` ("See all") — all markets.
@@ -231,7 +231,7 @@ Triggered by a journalist complaint (possible ČTÚ / ČOI / ÚOOÚ escalation).
 - Own HTML5 games get `?lang=en` for locales they don't support (`ar`, `fr`).
 - Unsubscribe form knows `IQ` (+964, `7xxxxxxxxx`); the footer link stays CZ/SK-only.
 - Fixed along the way (all markets): the mobile Top Competitions grid overflowed sideways (`repeat(2, 1fr)` → `minmax(0, 1fr)`).
-- **Not wired yet:** no carrier landing for Goal Plaza × IQ (sign-up falls back to the internal `/signup` form), no operator/price footer data for IQ, backend must know country `IQ` + language `ar` for legal pages / news / login, no Arabic news feeds, live-score team names stay English (`LIVESCORE_LANG_MAP` has no `ar`), trivia is English for every market (questions come live from opentdb.com, which has no translations).
+- **Not wired yet:** no carrier landing for Goal Plaza × IQ (sign-up falls back to the internal `/signup` form), no operator/price footer data for IQ, backend must know country `IQ` + language `ar` for legal pages / news / login, no Arabic news feeds, live-score team names stay English (`LIVESCORE_LANG_MAP` has no `ar`). (Trivia: solved 2026-12-20, see **Trivia — own backend bank** below.)
 - **Hardcoded strings pass (2026-12-04, all 7 locales):** template copy, table headers (`table.*`, incl. per-country short forms P/W/D/L…), tooltips, `aria-label`s and `alt`s now go through i18n (`a11y.*`, `common.*`, `live.*`); match-statistic labels are translated from the API key via `utils/statLabel.js` → `matchStats.<key>` (fixes the backend typos `possesion`/`fauls`); the 10 `worldcup.playerWc*` keys that were used but never defined now exist. Components without `t` in `<script>` use `$t` in the template. Remaining `t('key', 'Fallback')` calls all point to existing keys.
 - News languages: `football2.newsLanguagesByCountry.IQ = ['ar', 'en']` replaces the brand-wide `newsLanguages` on IQ only (NewsView picks the country list first); Arabic chip pre-selected. Shows content once the backend serves Arabic feeds (`langs=ar`).
 - News: `isFootballArticle()` trusts `article.category === 'football'` (backend keyword classification) before the URL rule — needed for Arabic sources whose URLs carry no football category.
@@ -272,6 +272,19 @@ All licensed games (10 HTML5 + 17 Android) on Nation Foot (portal 80) and Goal P
 - Posters have the title lettered into the art: `GameCard` thumbnails are **square** (no 16:10 crop), the poster platform badge shows only for non-HTML5 (it covered the title), the detail hero shows the whole poster (`contain` over a blurred copy), and the Goal Plaza hero phone tiles are square.
 - Games subtitles no longer promise Android (base + both brands, all locales).
 
+### Trivia — own backend bank (2026-12-20, branch `feature/football-trivia-api`)
+
+Open Trivia DB (English-only, all sports) is replaced by `GET /football/trivia/quiz`. Contract: RVDPlatform `docs/FRONTEND_TRIVIA_API.md` (bank: `docs/db/trivia.md`, 248 active football questions, en / ar / ro). `services/triviaApi.js`, `config/trivia.js` and the `/opentdb` Vite proxy were deleted.
+
+- **One call = one recorded quiz** (+ a 602 launch logged by the backend → the frontend sends **no** 602 for trivia; the 603 page view stays). Call only on Start / Play again — never prefetch, never cache. `fetchTriviaQuiz({ accessCode, portalName, language })` sends `access_code + portal_name + language` only (no filters).
+- **`language` is always the UI locale** (`getCurrentLocale()`). The backend answers in `language` (whole quiz in English when it has none in the requested one — e.g. `cz`, `sk`, `pl`, `fr` today; note we send our own `cz`, not ISO `cs`). `languageFallback` (`language !== requestedLanguage`) shows `trivia.fallbackNotice`.
+- **The quiz keeps its own language and direction**: question + answers sit in `.trivia-question__content` with `lang`/`dir` from the **response** language (`RTL_LOCALES`, now exported from `i18n/index.js`), not from the page. Switching the site language mid-quiz does NOT refetch — the started quiz stays (an Arabic quiz stays RTL on an English page); the new language applies from the next quiz (owner decision 2026-12-20). Badges, feedback, buttons, progress and results are page chrome (page language/direction). The correct answer inside the feedback sentence is a `<bdi>` in the quiz language; scores / `n / total` are `<bdi dir="ltr">`. Arabic quizzes use أ ب ج د option markers.
+- **Answers render in the order received** (pre-shuffled; boolean = true, false), keyed by `answer.id`. Checking is local: `selectedId === correctAnswerId`, no round trip. Texts are plain text — never `v-html`.
+- **Errors**: 401/4007 → the global `request()` handler (logout + login); 404/4030 → `trivia.errorEmpty` (friendly, with Try again); 400 → `trivia.errorRequest` + `console.error` (our bug); 500 / network → `trivia.errorLoad`. Never an empty page.
+- i18n `trivia.*` rewritten from "sport" to football in all 7 locales; new keys `eyebrow, retry, scoreLabel, errorRequest, topic.*` (9 backend topics).
+- **Tested 2026-12-20** against production with the shared test access code (Vite `ssrLoadModule` harness rendering the real view): Goal Plaza IQ ar / en + mid-quiz switch, RO ro, GB en / ro, CZ → English fallback, 4030, network down, 400. **The test code is refused (401) on Nation Foot** (both API hosts) — Nation Foot is untested.
+- Content caveat (backend): 129 of the 251 bank questions are flagged `mentions_trademark` (World Cup, FIFA, Champions League…), against the branding rule for user-facing copy. Backend/owner decision, not filtered on the frontend.
+
 ### CZ market on Nation Foot — added 2026-08-27
 - `football1.countries` is now `['UK', 'SK', 'PL', 'CZ']`; Nation Foot serves the Czech market from `cz.nationfoot.com` (subdomain `cz.` → `CZ` was already in `countries.js`, shared with Goal Plaza).
 - No new locale needed: the `cz` base locale and the `src/brands/football1/i18n/locales/cz.json` override already existed and are key-complete. Czech UI copy, `Europe/Prague` kickoffs and the `cz→cs-CZ` date fallback all came for free.
@@ -311,7 +324,7 @@ src/
 ├── i18n/                   ← base locales (en/ro/cz/sk/pl) + merge logic in index.js
 ├── legal/                  ← LegalPageView (about/contact/faq/terms/privacy/cookies/unsubscribe)
 ├── router/                 ← vue-router setup + auth guard
-├── services/               ← footballApi, livescoreApi, apiFootballService, newsApi, triviaApi, historyApi
+├── services/               ← footballApi (incl. trivia), livescoreApi, apiFootballService, newsApi, historyApi
 ├── stores/                 ← Pinia stores (see STORES below)
 ├── styles/                 ← base/_variables.css, _reset.css, main.scss
 ├── utils/                  ← cookies, decodeHtml, liveScoreFormat, productMapper, accessCode
@@ -339,7 +352,7 @@ Use CSS variables, brand-config values, and i18n keys — no hardcoded colors, f
 
 These sections were placeholders in the original spec but are now fully implemented. Treat them as production features, not stubs.
 
-- `/trivia` — Sports trivia powered by **Open Trivia DB** (category 21). See `src/services/triviaApi.js`, `src/config/trivia.js`, `src/views/trivia/TriviaView.vue`. Dev hits `opentdb.com` via Vite proxy `/opentdb`; prod uses `VITE_OPENTDB_URL` or backend relay.
+- `/trivia` — Football trivia from our own backend bank, `GET /football/trivia/quiz` (since 2026-12-20; Open Trivia DB is gone). See **Trivia — own backend bank** in Recent updates.
 - `/history` — Tournament history backed by own backend at `/football/history/*`. Tabs: tournaments, teams, matches, players, squads. See `src/services/historyApi.js`, `src/views/history/HistoryView.vue`, components under `src/components/history/`.
 - `/live` — Live scores, fixtures, standings, lineups, H2H, commentary, group stages. Powered by **live-score-api** through own backend `/football/livescore/*` (24 endpoints, see `src/config/livescore.js`). Polling: live=30s, hero=60s, detail=15s. Main view `src/views/live/LiveView.vue`; sub-views for match detail, H2H, team detail, standings, competition detail, tournament, team squad.
 - `/tournament` (renamed from `/world-cup` on 2026-06-08 for trademark reasons) — dedicated Tournament 2026 section. Competition ID `362`; group IDs (A–L) hardcoded as `WC_2026_GROUPS` in `src/config/livescore.js`. View at `src/views/WorldCupView.vue`, store `src/stores/worldcupTeams.js`, sync output `public/data/wc2026-teams.json` (gitignored — populated by `scripts/sync_apifootball.py`). Legacy paths `/world-cup` and `/world-cup/team/:id` redirect to `/tournament*` for compat. Internal identifiers keep the `wc` / `worldcup` prefix — they aren't user-visible.
@@ -363,7 +376,7 @@ All catalogue data comes from the own backend, not from static JSON files.
 | Favorites | `/football/favorites` | `mapFavoriteItem` |
 | Tournament teams | `public/data/wc2026-teams.json` (gitignored, populated by `scripts/sync_apifootball.py`) | consumed by `worldcupTeams` store |
 | News | RSS feeds via CORS proxy (see `services/newsApi.js`) | inline in service |
-| Trivia | Open Trivia DB (category 21) | inline in service |
+| Trivia | `/football/trivia/quiz` (subscriber route, own question bank en/ar/ro) | `fetchTriviaQuiz` in `footballApi.js` |
 | Live / history | live-score-api proxied via own backend `/football/livescore/*` and `/football/history/*` | inline in services |
 | Legal / about | `/football/legals/*` and `/football/about` (public, country + language driven) | per-endpoint extraction in `getLegal*` |
 

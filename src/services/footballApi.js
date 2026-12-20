@@ -151,6 +151,29 @@ export async function fetchAbout({ accessCode, portalName, language } = {}) {
   return unwrapData(data)
 }
 
+// ─── Trivia (subscriber route) ───────────────────────────────────────────────
+// Contract: RVDPlatform docs/FRONTEND_TRIVIA_API.md. Every call BUILDS and
+// records a new quiz (and logs the 602 launch server-side), so call it only
+// when the subscriber starts a quiz — never in advance, never cached.
+// `language` is always sent (the UI language); the backend may answer in
+// another one (whole quiz in English when it has none) — the response's
+// `language` says which. Answers come pre-shuffled; the frontend checks
+// `correctAnswerId` itself.
+export async function fetchTriviaQuiz({ accessCode, portalName, language } = {}) {
+  const data = await request('/football/trivia/quiz', {
+    query: {
+      ...authParams(accessCode, portalName),
+      language: language || getLanguage(),
+    },
+  })
+  return {
+    quizId:            data?.quizId ?? null,
+    language:          data?.language || language || 'en',
+    requestedLanguage: data?.requestedLanguage || language || null,
+    questions:         Array.isArray(data?.questions) ? data.questions : [],
+  }
+}
+
 // ─── Legal / about endpoints (public) ────────────────────────────────────────
 // Public endpoints — no access_code. Backend identifies the content to serve
 // from portal_name + country + language only.

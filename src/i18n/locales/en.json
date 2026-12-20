@@ -214,25 +214,39 @@
     }
   },
   "trivia": {
-    "title": "Sports trivia",
-    "subtitle": "10 questions from the world of sport — how many can you get right?",
-    "intro": "Think you know sport inside out? Prove it in ten questions.",
-    "highlight1": "Ten multiple-choice questions — legends, records, rules and those moments everyone argues about.",
-    "highlight2": "Difficulty mixes easy and ruthless. No two runs feel exactly the same.",
+    "eyebrow": "Quiz",
+    "title": "Football trivia",
+    "subtitle": "10 football questions — how many can you get right?",
+    "intro": "Think you know football inside out? Prove it in ten questions.",
+    "highlight1": "Players, clubs, national teams, stadiums, rules and the moments every fan remembers.",
+    "highlight2": "A mix of easy, medium and hard questions — and no question comes back for a week.",
     "highlight3": "Track your score and come back to beat your personal best.",
     "challenge": "Ready? First question is waiting.",
-    "fallbackNotice": "This round uses the international question set for this topic.",
+    "fallbackNotice": "This quiz isn't available in your language yet, so it's shown in English.",
     "difficulty": {
       "easy":   "Easy",
       "medium": "Medium",
       "hard":   "Hard"
     },
+    "topic": {
+      "player":        "Players",
+      "club":          "Clubs",
+      "national_team": "National teams",
+      "competition":   "Competitions",
+      "stadium":       "Stadiums",
+      "coach":         "Coaches",
+      "rules":         "Rules",
+      "history":       "History",
+      "other":         "Football"
+    },
     "start": "Start quiz",
+    "retry": "Try again",
     "loading": "Loading questions…",
     "next": "Next question",
     "seeResults": "See results",
     "correct": "Correct!",
     "incorrect": "Wrong — the answer was: {answer}",
+    "scoreLabel": "Score: {score}",
     "finishedTitle": "Quiz complete",
     "playAgain": "Play again",
     "backHome": "Back to home",
@@ -240,8 +254,9 @@
     "resultGreat": "Great job — almost perfect!",
     "resultGood": "Solid score — play again to improve!",
     "resultTryAgain": "Keep practising — you'll do better next time!",
-    "errorEmpty": "No questions available. Try again in a moment.",
-    "errorLoad": "Could not load trivia. Check your connection."
+    "errorEmpty": "We don't have a quiz ready for you right now. Please try again a little later.",
+    "errorRequest": "Something went wrong on our side. Please try again later.",
+    "errorLoad": "Could not load the quiz. Check your connection and try again."
   },
   "history": {
     "eyebrow": "Archive",

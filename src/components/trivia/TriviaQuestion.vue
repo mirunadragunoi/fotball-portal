@@ -3,63 +3,79 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import BaseButton from '@/components/shared/BaseButton.vue'
 
-const { t } = useI18n()
+const { t, te } = useI18n()
 
+// The question and answers are in the QUIZ language (contentLang / contentDir,
+// from the API response), which may differ from the page language. Badges,
+// feedback and the button are page chrome and follow the page direction.
 const props = defineProps({
   question: { type: Object, required: true },
-  selectedIndex: { type: Number, default: null },
+  selectedId: { type: Number, default: null },
   answered: { type: Boolean, default: false },
-  isLast: { type: Boolean, default: false },
+  isCorrect: { type: Boolean, default: false },
+  contentLang: { type: String, default: null },
+  contentDir: { type: String, default: 'ltr' },
 })
 
 const emit = defineEmits(['select', 'next'])
 
-const difficultyLabel = computed(() => {
-  const key = props.question.difficulty
-  if (key && t(`trivia.difficulty.${key}`) !== `trivia.difficulty.${key}`) {
-    return t(`trivia.difficulty.${key}`)
-  }
-  return key
-})
-
-function optionClass(index) {
-  if (!props.answered) return ''
-  if (index === props.question.correctIndex) return 'trivia-option--correct'
-  if (index === props.selectedIndex) return 'trivia-option--wrong'
-  return 'trivia-option--dim'
+function labelFor(group, key) {
+  if (!key) return ''
+  return te(`trivia.${group}.${key}`) ? t(`trivia.${group}.${key}`) : ''
 }
 
+const difficultyLabel = computed(() => labelFor('difficulty', props.question.difficulty))
+const topicLabel = computed(() => labelFor('topic', props.question.topic))
+
+// Option markers in the quiz's own script (Arabic quizzes: أ ب ج د).
+const OPTION_LETTERS = {
+  ar: ['أ', 'ب', 'ج', 'د'],
+}
+function optionLetter(index) {
+  if (props.question.type === 'boolean') return ''
+  const set = OPTION_LETTERS[props.contentLang]
+  return set?.[index] ?? String.fromCharCode(65 + index)
+}
+
+function optionClass(answer) {
+  if (!props.answered) return ''
+  if (answer.id === props.question.correctAnswerId) return 'trivia-option--correct'
+  if (answer.id === props.selectedId) return 'trivia-option--wrong'
+  return 'trivia-option--dim'
+}
 </script>
 
 <template>
   <div class="trivia-question">
     <div class="trivia-question__badges">
-      <span class="trivia-question__badge">{{ question.category }}</span>
-      <span class="trivia-question__badge trivia-question__badge--muted">{{ difficultyLabel }}</span>
+      <span v-if="topicLabel" class="trivia-question__badge">{{ topicLabel }}</span>
+      <span v-if="difficultyLabel" class="trivia-question__badge trivia-question__badge--muted">{{ difficultyLabel }}</span>
     </div>
 
-    <h2 class="trivia-question__text" id="trivia-question-heading">{{ question.question }}</h2>
+    <div class="trivia-question__content" :lang="contentLang || undefined" :dir="contentDir">
+      <h2 class="trivia-question__text" id="trivia-question-heading">{{ question.question }}</h2>
 
-    <ul class="trivia-question__options" role="list">
-      <li v-for="(answer, index) in question.answers" :key="index">
-        <button
-          type="button"
-          class="trivia-option"
-          :class="optionClass(index)"
-          :disabled="answered"
-          :aria-pressed="selectedIndex === index"
-          @click="emit('select', index)"
-        >
-          <span class="trivia-option__letter" aria-hidden="true">{{ String.fromCharCode(65 + index) }}</span>
-          <span class="trivia-option__text">{{ answer }}</span>
-        </button>
-      </li>
-    </ul>
+      <ul class="trivia-question__options" role="list" aria-labelledby="trivia-question-heading">
+        <li v-for="(answer, index) in question.answers" :key="answer.id">
+          <button
+            type="button"
+            class="trivia-option"
+            :class="optionClass(answer)"
+            :disabled="answered"
+            :aria-pressed="selectedId === answer.id"
+            @click="emit('select', answer.id)"
+          >
+            <span class="trivia-option__letter" aria-hidden="true">{{ optionLetter(index) }}</span>
+            <span class="trivia-option__text">{{ answer.text }}</span>
+          </button>
+        </li>
+      </ul>
+    </div>
 
     <div v-if="answered" class="trivia-question__footer">
       <p
         class="trivia-question__feedback"
-        :class="selectedIndex === question.correctIndex ? 'trivia-question__feedback--ok' : 'trivia-question__feedback--bad'"
+        :class="isCorrect ? 'trivia-question__feedback--ok' : 'trivia-question__feedback--bad'"
         role="status"
       >
         <slot name="feedback" />
@@ -98,6 +114,12 @@ function optionClass(index) {
 .trivia-question__badge--muted {
   background: color-mix(in srgb, var(--color-text) 10%, transparent);
   color: var(--color-text-secondary);
+}
+
+.trivia-question__content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .trivia-question__text {
@@ -143,6 +165,10 @@ function optionClass(index) {
 
 .trivia-option:disabled {
   cursor: default;
+}
+
+.trivia-option__letter:empty {
+  display: none;
 }
 
 .trivia-option__letter {

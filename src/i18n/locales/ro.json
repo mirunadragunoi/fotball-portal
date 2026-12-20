@@ -214,25 +214,39 @@
     }
   },
   "trivia": {
-    "title": "Trivia sport",
-    "subtitle": "10 întrebări din lumea sportului — câte reușești?",
-    "intro": "Crezi că te pricepi la sport? Demonstrează în zece întrebări.",
-    "highlight1": "Zece întrebări cu variante multiple — legende, recorduri, reguli și momente de care se discută la pauză.",
-    "highlight2": "Dificultate variată: de la ușor la infernal. Fiecare rundă e altfel.",
+    "eyebrow": "Quiz",
+    "title": "Trivia fotbal",
+    "subtitle": "10 întrebări despre fotbal — câte reușești?",
+    "intro": "Crezi că te pricepi la fotbal? Demonstrează în zece întrebări.",
+    "highlight1": "Jucători, cluburi, echipe naționale, stadioane, reguli și momentele pe care orice suporter le ține minte.",
+    "highlight2": "Întrebări ușoare, medii și grele — și nicio întrebare nu se repetă timp de o săptămână.",
     "highlight3": "Ține minte scorul și revino să-ți depășești propriul record.",
     "challenge": "Ești gata? Prima întrebare te așteaptă.",
-    "fallbackNotice": "Această rundă folosește setul internațional de întrebări pentru acest subiect.",
+    "fallbackNotice": "Quiz-ul nu este încă disponibil în limba ta, așa că îl afișăm în engleză.",
     "difficulty": {
       "easy":   "Ușor",
       "medium": "Mediu",
       "hard":   "Greu"
     },
+    "topic": {
+      "player":        "Jucători",
+      "club":          "Cluburi",
+      "national_team": "Echipe naționale",
+      "competition":   "Competiții",
+      "stadium":       "Stadioane",
+      "coach":         "Antrenori",
+      "rules":         "Reguli",
+      "history":       "Istorie",
+      "other":         "Fotbal"
+    },
     "start": "Începe quiz-ul",
+    "retry": "Încearcă din nou",
     "loading": "Se încarcă întrebările…",
     "next": "Următoarea întrebare",
     "seeResults": "Vezi rezultatele",
     "correct": "Corect!",
     "incorrect": "Greșit — răspunsul corect: {answer}",
+    "scoreLabel": "Scor: {score}",
     "finishedTitle": "Quiz terminat",
     "playAgain": "Joacă din nou",
     "backHome": "Înapoi acasă",
@@ -240,8 +254,9 @@
     "resultGreat": "Foarte bine — aproape perfect!",
     "resultGood": "Scor bun — încearcă din nou!",
     "resultTryAgain": "Mai exersează — data viitoare merge mai bine!",
-    "errorEmpty": "Nu sunt întrebări disponibile. Încearcă din nou.",
-    "errorLoad": "Nu s-a putut încărca trivia. Verifică conexiunea."
+    "errorEmpty": "Nu avem un quiz pregătit pentru tine acum. Te rugăm să revii puțin mai târziu.",
+    "errorRequest": "A apărut o problemă la noi. Te rugăm să încerci mai târziu.",
+    "errorLoad": "Nu s-a putut încărca quiz-ul. Verifică conexiunea și încearcă din nou."
   },
   "history": {
     "eyebrow": "Arhivă",

@@ -1,8 +1,9 @@
 <script setup>
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { useI18n, I18nT } from 'vue-i18n'
 import { useBrandStore } from '@/stores/brand'
 import { useTriviaStore } from '@/stores/trivia'
+import { RTL_LOCALES } from '@/i18n/index.js'
 import SectionHeader from '@/components/shared/SectionHeader.vue'
 import BaseButton from '@/components/shared/BaseButton.vue'
 import AppIcon from '@/components/shared/AppIcon.vue'
@@ -19,6 +20,11 @@ const isF2 = computed(() => brandStore.activeBrand === 'football2')
 
 const highlightKeys = ['trivia.highlight1', 'trivia.highlight2', 'trivia.highlight3']
 
+// The quiz keeps the direction of the language it was SERVED in, whatever the
+// page language is (an Arabic quiz stays RTL if the visitor switches the site
+// to English mid-quiz; an English fallback quiz is LTR on the Arabic site).
+const quizDir = computed(() => (RTL_LOCALES.has(store.quizLanguage) ? 'rtl' : 'ltr'))
+
 const resultMessage = computed(() => {
   const pct = store.total ? (store.score / store.total) * 100 : 0
   if (pct >= 90) return t('trivia.resultPerfect')
@@ -27,26 +33,17 @@ const resultMessage = computed(() => {
   return t('trivia.resultTryAgain')
 })
 
-const errorMessage = computed(() => {
-  if (!store.error) return ''
-  if (store.error === 'empty') return t('trivia.errorEmpty')
-  return typeof store.error === 'string' ? store.error : t('trivia.errorLoad')
-})
-
-const feedbackText = computed(() => {
-  const q = store.current
-  if (!q || !store.answered) return ''
-  return store.selectedIndex === q.correctIndex
-    ? t('trivia.correct')
-    : t('trivia.incorrect', { answer: q.answers[q.correctIndex] })
-})
+const ERROR_KEYS = {
+  empty: 'trivia.errorEmpty',
+  'bad-request': 'trivia.errorRequest',
+  load: 'trivia.errorLoad',
+}
+const errorMessage = computed(() =>
+  store.error ? t(ERROR_KEYS[store.error] || 'trivia.errorLoad') : ''
+)
 
 async function onStart() {
   await store.startQuiz()
-}
-
-function onPlayAgain() {
-  onStart()
 }
 </script>
 
@@ -54,7 +51,7 @@ function onPlayAgain() {
   <div class="trivia-page" :class="{ 'trivia-page--f2': isF2 }">
     <div class="trivia-page__inner">
       <SectionHeader
-        eyebrow="Quiz"
+        :eyebrow="t('trivia.eyebrow')"
         :title="t('trivia.title')"
         :subtitle="t('trivia.subtitle')"
         id="trivia-heading"
@@ -82,7 +79,9 @@ function onPlayAgain() {
             :disabled="store.status === 'loading'"
             @click="onStart"
           >
-            {{ store.status === 'loading' ? t('trivia.loading') : t('trivia.start') }}
+            {{ store.status === 'loading'
+              ? t('trivia.loading')
+              : (store.error ? t('trivia.retry') : t('trivia.start')) }}
           </BaseButton>
         </div>
       </section>
@@ -98,7 +97,7 @@ function onPlayAgain() {
         class="trivia-quiz"
         aria-live="polite"
       >
-        <p v-if="store.usedLanguageFallback" class="trivia-quiz__notice">
+        <p v-if="store.languageFallback" class="trivia-quiz__notice">
           {{ t('trivia.fallbackNotice') }}
         </p>
         <TriviaProgress
@@ -107,14 +106,24 @@ function onPlayAgain() {
           :score="store.score"
         />
         <TriviaQuestion
+          :key="store.current.id"
           :question="store.current"
-          :selected-index="store.selectedIndex"
+          :selected-id="store.selectedId"
           :answered="store.answered"
-          :is-last="store.isLastQuestion"
+          :is-correct="store.isCorrect"
+          :content-lang="store.quizLanguage"
+          :content-dir="quizDir"
           @select="store.selectAnswer"
           @next="store.nextQuestion"
         >
-          <template #feedback>{{ feedbackText }}</template>
+          <template #feedback>
+            <template v-if="store.isCorrect">{{ t('trivia.correct') }}</template>
+            <I18nT v-else keypath="trivia.incorrect" tag="span" scope="global">
+              <template #answer>
+                <bdi :lang="store.quizLanguage || undefined" :dir="quizDir">{{ store.correctAnswer?.text }}</bdi>
+              </template>
+            </I18nT>
+          </template>
           <template #next-label>
             {{ store.isLastQuestion ? t('trivia.seeResults') : t('trivia.next') }}
           </template>
@@ -126,10 +135,10 @@ function onPlayAgain() {
         <TriviaResults
           :score="store.score"
           :total="store.total"
-          @play-again="onPlayAgain"
+          @play-again="onStart"
         >
           <template #title>{{ t('trivia.finishedTitle') }}</template>
-          <template #score>{{ store.score }} / {{ store.total }}</template>
+          <template #score><bdi dir="ltr">{{ store.score }} / {{ store.total }}</bdi></template>
           <template #message>{{ resultMessage }}</template>
           <template #play-again>{{ t('trivia.playAgain') }}</template>
           <template #home>{{ t('trivia.backHome') }}</template>
@@ -142,7 +151,7 @@ function onPlayAgain() {
           <p v-if="errorMessage" class="trivia-intro__error" role="alert">{{ errorMessage }}</p>
           <p v-else class="trivia-intro__lead">{{ t('trivia.errorLoad') }}</p>
           <BaseButton variant="primary" size="lg" @click="onStart">
-            {{ t('trivia.start') }}
+            {{ t('trivia.retry') }}
           </BaseButton>
         </div>
       </section>
