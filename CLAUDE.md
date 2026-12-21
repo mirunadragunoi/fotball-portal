@@ -254,6 +254,12 @@ Triggered by a journalist complaint (possible ČTÚ / ČOI / ÚOOÚ escalation).
 - **Season selector** (`CompetitionDetailView`): `/livescore/seasons` is the global list of every season (incl. single-year ones pre-created for future tournaments, e.g. "2028", "2030"), so the options are the competition's config `seasonId` + up to 3 **earlier** seasons in the **same format** (split `2026/2027` vs single-year), never the list's highest ids. No `seasonId` (national cups) → no selector. (Bug seen 2026-12-05 on the Iraq Stars League: 2028 / 2030 offered.)
 - **News images are generic on purpose** (compliance round 2026-11-30, copyright) — publisher images are never shown.
 
+### How to hand over a deploy (owner rule, 2026-12-21)
+
+- The owner runs every deploy, in one line: `python deploy_football.py` (RVDPlatform `scripts/deployment/`, portal picked by `curent_portal_name`). **Never write long deploy procedures** — no S3 backup steps, no `curl` checks, no rollback scripts.
+- Only say, briefly, what has to be done **in addition** to the script (e.g. switch `curent_portal_name`, a missing `.env.<brand>` file, a backend change that must be live first). If nothing extra is needed, say so in one line.
+- Verification after a deploy is done by the team in the browser.
+
 ### Deploy prerequisites (checked 2026-12-05)
 
 - Deploy = RVDPlatform `scripts/deployment/deploy_football.py`: runs `npm run build -- --mode football1|football2` **in this folder**, wipes the S3 bucket except `images/{teams,players,venues}/`, uploads `dist/`, invalidates CloudFront. So production gets exactly what is local at deploy time.
