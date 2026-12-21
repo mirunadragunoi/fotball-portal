@@ -8,6 +8,7 @@ import VideoCard from '@/components/videos/VideoCard.vue'
 import AppIcon from '@/components/shared/AppIcon.vue'
 import SectionHeader from '@/components/shared/SectionHeader.vue'
 import { logEvent } from '@/services/footballApi'
+import { useVideoSubtitles } from '@/composables/useVideoSubtitles'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -22,6 +23,14 @@ const isF2 = computed(() => brandStore.activeBrand === 'football2')
 // then swap in a native <video> with autoplay. Saves bandwidth and avoids
 // requesting the MP4 before the user actually wants it.
 const isPlaying = ref(false)
+const videoEl = ref(null)
+
+// Subtitles in the site language (fetched .vtt -> blob: URL, see the composable).
+// Never put `crossorigin` on the <video>: the mp4 host sends no CORS.
+const { subtitleTrack, applySubtitleMode } = useVideoSubtitles({
+  video, locale, active: isPlaying, videoEl,
+})
+
 function startPlayback() {
   if (video.value?.videoUrl) {
     isPlaying.value = true
@@ -136,6 +145,7 @@ function formatDate(iso) {
             <div class="vd-player" :class="{ 'vd-player--f2': isF2 }">
               <video
                 v-if="isPlaying"
+                ref="videoEl"
                 :src="video.videoUrl"
                 :poster="video.thumbnail"
                 class="vd-player__video"
@@ -145,7 +155,18 @@ function formatDate(iso) {
                 @play="onVideoPlay"
                 @pause="onVideoPause"
                 @ended="onVideoEnded"
-              ></video>
+                @loadedmetadata="applySubtitleMode"
+              >
+                <track
+                  v-if="subtitleTrack"
+                  :key="subtitleTrack.url"
+                  kind="subtitles"
+                  :srclang="subtitleTrack.lang"
+                  :label="subtitleTrack.label"
+                  :src="subtitleTrack.url"
+                  default
+                />
+              </video>
               <template v-else>
                 <img
                   :src="video.thumbnail"

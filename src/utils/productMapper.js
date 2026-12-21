@@ -89,6 +89,8 @@ export function mapProductToVideo(product) {
     descriptionShort: product.description_short || '',
     thumbnail: thumbnailUrl(product),
     videoUrl: product.video_presentation || product.url || '',
+    // [{ language, url }] — .vtt files, [] when the video has none.
+    subtitles: Array.isArray(product.subtitles) ? product.subtitles : [],
     embedCode: '',
     duration: '',
     category: 'Video',

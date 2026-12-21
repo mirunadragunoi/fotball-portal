@@ -254,6 +254,16 @@ Triggered by a journalist complaint (possible ČTÚ / ČOI / ÚOOÚ escalation).
 - **Season selector** (`CompetitionDetailView`): `/livescore/seasons` is the global list of every season (incl. single-year ones pre-created for future tournaments, e.g. "2028", "2030"), so the options are the competition's config `seasonId` + up to 3 **earlier** seasons in the **same format** (split `2026/2027` vs single-year), never the list's highest ids. No `seasonId` (national cups) → no selector. (Bug seen 2026-12-05 on the Iraq Stars League: 2028 / 2030 offered.)
 - **News images are generic on purpose** (compliance round 2026-11-30, copyright) — publisher images are never shown.
 
+### Video subtitles (2026-12-21)
+
+Contract: RVDPlatform `docs/FRONTEND_VIDEO_SUBTITLES_API.md`. `/football/products` (+ detail) carry `subtitles: [{ language, url }]` on every product (`[]` = none; 12 of the 20 videos have `ar` + `en`). Mapped as `video.subtitles` in `productMapper.js`.
+
+- **Never `crossorigin` on the `<video>`**: the mp4 host sends no CORS, so a plain `<track src="https://media…">` would break playback. Only `*.vtt` has CORS (`*.goalplaza.com`, `*.nationfoot.com` — **not localhost**: in `npm run dev` videos play without subtitles, that's expected). `src/composables/useVideoSubtitles.js` fetches the `.vtt` (no credentials / headers) and gives the player a `blob:` URL; `VideoDetailView` renders one `<track kind="subtitles">` keyed by that URL.
+- Shown **only in the site language** (`locale`); no file for it → no track. Loaded once playback starts (click-to-load player), re-loaded on locale change and on video change; late answers dropped (`seq`); blob URLs revoked on change / unmount (`onScopeDispose`). Any failure → plays without subtitles, no message.
+- Turned on through the TextTrack API (`mode = 'showing'`, also on `loadedmetadata`) — `default` alone is not honoured for a track added after load. If the viewer turns them off with the player's CC button, that choice holds across language switches of the same video; a new video starts with them on.
+- RTL / score isolation is inside the Arabic files (RLM / LRM marks) — add no `dir`.
+- Tested 2026-12-21 (Node, real Vue reactivity + real files): IQ ar → en → ro (none) → ar, CC off kept, 1091 (none), vtt 404, network down, race between videos, revoke on unmount; CORS headers checked per origin. **Not tested in a real browser** (no browser tooling here): Safari iPhone (incl. full screen) and Chrome Android must be checked by hand.
+
 ### How to hand over a deploy (owner rule, 2026-12-21)
 
 - The owner runs every deploy, in one line: `python deploy_football.py` (RVDPlatform `scripts/deployment/`, portal picked by `curent_portal_name`). **Never write long deploy procedures** — no S3 backup steps, no `curl` checks, no rollback scripts.
