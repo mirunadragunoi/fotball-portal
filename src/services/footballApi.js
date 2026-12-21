@@ -159,6 +159,15 @@ export async function fetchAbout({ accessCode, portalName, language } = {}) {
 // another one (whole quiz in English when it has none) — the response's
 // `language` says which. Answers come pre-shuffled; the frontend checks
 // `correctAnswerId` itself.
+function normalizeTriviaQuiz(data, language) {
+  return {
+    quizId:            data?.quizId ?? null,
+    language:          data?.language || language || 'en',
+    requestedLanguage: data?.requestedLanguage || language || null,
+    questions:         Array.isArray(data?.questions) ? data.questions : [],
+  }
+}
+
 export async function fetchTriviaQuiz({ accessCode, portalName, language } = {}) {
   const data = await request('/football/trivia/quiz', {
     query: {
@@ -166,12 +175,21 @@ export async function fetchTriviaQuiz({ accessCode, portalName, language } = {})
       language: language || getLanguage(),
     },
   })
-  return {
-    quizId:            data?.quizId ?? null,
-    language:          data?.language || language || 'en',
-    requestedLanguage: data?.requestedLanguage || language || null,
-    questions:         Array.isArray(data?.questions) ? data.questions : [],
-  }
+  return normalizeTriviaQuiz(data, language)
+}
+
+// The SAME quiz in another language (language switch mid-quiz). Read-only:
+// creates no quiz, logs nothing, may be called on every switch. Same shape,
+// same question/answer ids and order — only the texts change. 404/4031 when
+// the quiz is unknown or belongs to another access code.
+export async function fetchTriviaQuizById(quizId, { accessCode, portalName, language } = {}) {
+  const data = await request(`/football/trivia/quiz/${encodeURIComponent(quizId)}`, {
+    query: {
+      ...authParams(accessCode, portalName),
+      language: language || getLanguage(),
+    },
+  })
+  return normalizeTriviaQuiz(data, language)
 }
 
 // ─── Legal / about endpoints (public) ────────────────────────────────────────

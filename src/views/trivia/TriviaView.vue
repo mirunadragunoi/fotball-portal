@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, watch, onMounted } from 'vue'
 import { useI18n, I18nT } from 'vue-i18n'
 import { useBrandStore } from '@/stores/brand'
 import { useTriviaStore } from '@/stores/trivia'
@@ -12,7 +12,7 @@ import TriviaQuestion from '@/components/trivia/TriviaQuestion.vue'
 import TriviaResults from '@/components/trivia/TriviaResults.vue'
 import SkeletonCard from '@/components/shared/SkeletonCard.vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const brandStore = useBrandStore()
 const store = useTriviaStore()
 
@@ -20,9 +20,9 @@ const isF2 = computed(() => brandStore.activeBrand === 'football2')
 
 const highlightKeys = ['trivia.highlight1', 'trivia.highlight2', 'trivia.highlight3']
 
-// The quiz keeps the direction of the language it was SERVED in, whatever the
-// page language is (an Arabic quiz stays RTL if the visitor switches the site
-// to English mid-quiz; an English fallback quiz is LTR on the Arabic site).
+// The quiz direction follows the language of the texts we HOLD (the response's
+// `language`), not the page: an English fallback quiz is LTR on the Arabic
+// site, and a quiz that could not be re-fetched keeps its own direction.
 const quizDir = computed(() => (RTL_LOCALES.has(store.quizLanguage) ? 'rtl' : 'ltr'))
 
 const resultMessage = computed(() => {
@@ -45,6 +45,18 @@ const errorMessage = computed(() =>
 async function onStart() {
   await store.startQuiz()
 }
+
+// Language switch mid-quiz → the same quiz in the new language (texts only;
+// position, answers given and score stay). On the result screen only the page
+// texts change, and Play again starts a quiz in the new language.
+watch(locale, (next) => {
+  if (store.status === 'playing') store.relocalize(next)
+})
+
+// Came back to an unfinished quiz after switching language elsewhere.
+onMounted(() => {
+  if (store.status === 'playing') store.relocalize(locale.value)
+})
 </script>
 
 <template>

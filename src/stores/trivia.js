@@ -4,12 +4,16 @@ import { getCurrentLocale } from '@/i18n/index.js'
 import * as footballApi from '@/services/footballApi'
 import { useAuthStore } from '@/stores/auth'
 
-// Quiz from our own backend bank (GET /football/trivia/quiz). A quiz keeps the
-// language it was served in until it ends: switching the site language
-// mid-quiz only affects the NEXT quiz (the backend already recorded this one).
+// Quiz from our own backend bank (GET /football/trivia/quiz). Switching the
+// site language mid-quiz re-asks the SAME quiz in the new language
+// (GET /football/trivia/quiz/<quizId>) and swaps only the texts, by id: the
+// current question, the answers given, the feedback and the score stay.
+// No quizId, or any error → the quiz silently keeps its current language.
+// On the result screen nothing is refetched; Play again uses the new language.
 export const useTriviaStore = defineStore('trivia', () => {
   const status = ref('idle') // idle | loading | playing | finished
   const questions = ref([])
+  const quizId = ref(null)
   const quizLanguage = ref(null)      // language of the texts received
   const requestedLanguage = ref(null) // language we asked for
   const currentIndex = ref(0)
@@ -32,8 +36,14 @@ export const useTriviaStore = defineStore('trivia', () => {
     answered.value && current.value != null && selectedId.value === current.value.correctAnswerId
   )
 
+  // Bumped by every new quiz and every relocalize, so a late answer for an
+  // older quiz or an older language switch is dropped.
+  let seq = 0
+
   function clearRound() {
+    seq += 1
     questions.value = []
+    quizId.value = null
     quizLanguage.value = null
     requestedLanguage.value = null
     currentIndex.value = 0
@@ -63,12 +73,14 @@ export const useTriviaStore = defineStore('trivia', () => {
 
     status.value = 'loading'
     const language = getCurrentLocale()
+    const mySeq = seq
     try {
       const quiz = await footballApi.fetchTriviaQuiz({
         accessCode: creds.accessCode,
         portalName: creds.portalName,
         language,
       })
+      if (mySeq !== seq) return { ok: false }
       const list = quiz.questions.filter(q => Array.isArray(q?.answers) && q.answers.length)
       if (!list.length) {
         error.value = 'empty'
@@ -76,11 +88,16 @@ export const useTriviaStore = defineStore('trivia', () => {
         return { ok: false }
       }
       questions.value = list
+      quizId.value = quiz.quizId
       quizLanguage.value = quiz.language
       requestedLanguage.value = quiz.requestedLanguage || language
       status.value = 'playing'
+      // The visitor switched language while the quiz was loading.
+      const now = getCurrentLocale()
+      if (now !== language) relocalize(now)
       return { ok: true }
     } catch (err) {
+      if (mySeq !== seq) return { ok: false }
       // 401 is handled globally (logout + redirect to /login) by request().
       if (err?.status === 404 || err?.errorCode === 4030) {
         error.value = 'empty'
@@ -92,6 +109,54 @@ export const useTriviaStore = defineStore('trivia', () => {
         error.value = 'load'
       }
       status.value = 'idle'
+      return { ok: false }
+    }
+  }
+
+  // Same quiz, new language: replace question and answer texts by id, keep
+  // everything else. Applied only when every question and answer id matches
+  // (the contract guarantees it); otherwise the quiz stays as it is.
+  async function relocalize(language) {
+    if (status.value !== 'playing' || quizId.value == null || !language) return { ok: false }
+    if (language === requestedLanguage.value) {
+      seq += 1 // back to the current language: drop a switch still in flight
+      return { ok: true }
+    }
+    const auth = useAuthStore()
+    const creds = auth.getAuthQuery()
+    if (!creds) return { ok: false }
+
+    const mySeq = ++seq
+    const myQuizId = quizId.value
+    try {
+      const quiz = await footballApi.fetchTriviaQuizById(myQuizId, {
+        accessCode: creds.accessCode,
+        portalName: creds.portalName,
+        language,
+      })
+      if (mySeq !== seq || quizId.value !== myQuizId || status.value !== 'playing') return { ok: false }
+
+      const byId = new Map(quiz.questions.map(q => [q.id, q]))
+      const merged = []
+      for (const q of questions.value) {
+        const fresh = byId.get(q.id)
+        if (!fresh || typeof fresh.question !== 'string') return { ok: false }
+        const texts = new Map((fresh.answers || []).map(a => [a.id, a.text]))
+        if (q.answers.some(a => typeof texts.get(a.id) !== 'string')) return { ok: false }
+        merged.push({
+          ...q,
+          question: fresh.question,
+          answers: q.answers.map(a => ({ ...a, text: texts.get(a.id) })),
+        })
+      }
+      questions.value = merged
+      quizLanguage.value = quiz.language
+      requestedLanguage.value = quiz.requestedLanguage || language
+      return { ok: true }
+    } catch (err) {
+      // 404/4031, network, 500: keep the current language, no message.
+      // (401 still goes through the global logout handler in request().)
+      if (err?.status !== 401) console.warn('Trivia: quiz not available in the new language, kept as is:', err?.message || err)
       return { ok: false }
     }
   }
@@ -117,6 +182,7 @@ export const useTriviaStore = defineStore('trivia', () => {
   return {
     status,
     questions,
+    quizId,
     quizLanguage,
     requestedLanguage,
     currentIndex,
@@ -132,6 +198,7 @@ export const useTriviaStore = defineStore('trivia', () => {
     isCorrect,
     reset,
     startQuiz,
+    relocalize,
     selectAnswer,
     nextQuestion,
   }
