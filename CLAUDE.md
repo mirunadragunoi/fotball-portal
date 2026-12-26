@@ -101,9 +101,12 @@ Decisions and conventions added in this round of work — keep these in mind whe
 - `goToSignup()` in `src/composables/useAuth.js` consults this map and does `window.location.href = ...` when matched.
 
 ### Legal endpoints — public contract
-- `legalContext()` in `src/services/footballApi.js` sends only `portal_name + country + language`. No `access_code`. The backend is being updated to accept anonymous reads on `/about` and `/legals/*`; until that rollout lands, these calls return `400 Missing mandatory parameter <access_code>` and the view shows a generic error.
+- `legalContext()` in `src/services/footballApi.js` sends only `portal_name + country + language`. No `access_code` — anonymous reads on `/about` and `/legals/*` are live.
 - The response shape extraction lives in the service per endpoint (FAQ array, contact list join, content string), so the view stays trivial. Don't reintroduce shape parsing in `LegalPageView.vue`.
 - Backend response shape sniff: `/about` on some portals wraps in `{data: {content}}`; `/legals/*` returns top-level `{treatment, error_code, error_description, <key>: ...}`. `unwrapData()` handles both.
+- **Language switch reloads the page** (2026-12-21, `0d6f5eb`): `LegalPageView` watches `locale` and re-fetches in the new language (`loadSeq` drops late answers). On `/unsubscribe` only the intro text is swapped — the form and reCAPTCHA stay mounted. If the chosen language has no content, it asks again in the country's `defaultLanguage` (on IQ/en you'd see Arabic) rather than show an error.
+- Literal `\n` (backslash + n) in backend content is converted to real newlines in the view. The backend cleaned IQ (all 7 pages, ar + en, 2026-12-21); the conversion stays as a safety net.
+- Checked 2026-12-21: Goal Plaza × IQ serves all 7 pages (about, contact, faq, terms, privacy, cookies_policy, unsubscribe) in **ar and en**. Missing content answers HTTP 500 with a page-specific `error_code` (terms 2009, privacy 2010, cookies 2064, faq 2007, unsubscribe 2011) or 404/4014 for `/about`.
 
 ### Footer — unsubscribe gating
 - `unsubscribe` link in the footer is shown **only** when `getCountryKey()` is `CZ` or `SK` (carrier-driven SMS opt-out). On RO / PL / GB it disappears. (The United Kingdom is `GB` since 2026-11-09: `billing.country` id 1 was renamed from `UK`, and the backend matches on the code, so `UK` no longer resolves.) The `/unsubscribe` route itself remains accessible — only the footer entry is filtered.
@@ -231,7 +234,7 @@ Triggered by a journalist complaint (possible ČTÚ / ČOI / ÚOOÚ escalation).
 - Own HTML5 games get `?lang=en` for locales they don't support (`ar`, `fr`).
 - Unsubscribe form knows `IQ` (+964, `7xxxxxxxxx`); the footer link stays CZ/SK-only.
 - Fixed along the way (all markets): the mobile Top Competitions grid overflowed sideways (`repeat(2, 1fr)` → `minmax(0, 1fr)`).
-- **Not wired yet:** no carrier landing for Goal Plaza × IQ (sign-up falls back to the internal `/signup` form), no operator/price footer data for IQ, backend must know country `IQ` + language `ar` for legal pages / news / login, no Arabic news feeds, live-score team names stay English (`LIVESCORE_LANG_MAP` has no `ar`). (Trivia: solved 2026-12-20, see **Trivia — own backend bank** below.)
+- **Not wired yet:** no carrier landing for Goal Plaza × IQ (sign-up falls back to the internal `/signup` form), no operator/price footer data for IQ,  no Arabic news feeds, live-score team names stay English (`LIVESCORE_LANG_MAP` has no `ar`). (Trivia: solved 2026-12-20, see **Trivia — own backend bank** below.)
 - **Hardcoded strings pass (2026-12-04, all 7 locales):** template copy, table headers (`table.*`, incl. per-country short forms P/W/D/L…), tooltips, `aria-label`s and `alt`s now go through i18n (`a11y.*`, `common.*`, `live.*`); match-statistic labels are translated from the API key via `utils/statLabel.js` → `matchStats.<key>` (fixes the backend typos `possesion`/`fauls`); the 10 `worldcup.playerWc*` keys that were used but never defined now exist. Components without `t` in `<script>` use `$t` in the template. Remaining `t('key', 'Fallback')` calls all point to existing keys.
 - News languages: `football2.newsLanguagesByCountry.IQ = ['ar', 'en']` replaces the brand-wide `newsLanguages` on IQ only (NewsView picks the country list first); Arabic chip pre-selected. Shows content once the backend serves Arabic feeds (`langs=ar`).
 - News: `isFootballArticle()` trusts `article.category === 'football'` (backend keyword classification) before the URL rule — needed for Arabic sources whose URLs carry no football category.
@@ -249,7 +252,7 @@ Triggered by a journalist complaint (possible ČTÚ / ČOI / ÚOOÚ escalation).
   - IQ hero: "Arab and European football, all in one place"; second stat counts Arab leagues (`statArabLeagues`, IQ copy only).
 - **Per-country copy**: `useCountryCopy(prefix)` (`src/composables/`) → `ct(key)` reads `<prefix>.country.<CC>.<key>` when it exists, else `<prefix>.<key>`. Country keys live in the **brand** locale files, only in the languages that country offers (IQ: `src/brands/football2/i18n/locales/{en,ar}.json` → `hero.f2.country.IQ.*`), so base-locale parity is unaffected. Used by the Goal Plaza hero. IQ copy promotes Arab + European football now that the Arab leagues are listed.
 - Hero stat label `hero.f2.statGroups` is now "European cups" in every locale (was "UEFA cups" — UEFA is off-limits in marketing copy).
-- **`getLanguage()` follows the chosen UI language** when the country offers it (IQ ar/en, GB en/ro), else the country default. Products, legal pages, news and live-score `lang` all use it. `App.vue` reloads games + videos on a locale switch (descriptions come translated from the backend). Single-language markets are unchanged. Legal pages on IQ/en and GB/ro need backend content in that language.
+- **`getLanguage()` follows the chosen UI language** when the country offers it (IQ ar/en, GB en/ro), else the country default. Products, legal pages, news and live-score `lang` all use it. `App.vue` reloads games + videos on a locale switch (descriptions come translated from the backend). Single-language markets are unchanged. Legal pages: IQ has ar + en content (2026-12-21); GB/ro not checked (without Romanian content it falls back to English).
 - **Tournament page after the tournament**: live-score-api `/fixtures` only returns matches still to be played, so `/tournament?tab=fixtures` was empty after 19 Jul (all markets). `WorldCupView` now falls back to `compStore.loadResults()` (`scores/history`, paginated) over `WC_2026_DATES`. The groups tab falls back to the known `WC_2026_GROUPS` ids when `/groups` returns none (each GroupCard loads standings by `group_id`). The view also no longer reuses another competition's fixtures left in the shared store.
 - **Season selector** (`CompetitionDetailView`): `/livescore/seasons` is the global list of every season (incl. single-year ones pre-created for future tournaments, e.g. "2028", "2030"), so the options are the competition's config `seasonId` + up to 3 **earlier** seasons in the **same format** (split `2026/2027` vs single-year), never the list's highest ids. No `seasonId` (national cups) → no selector. (Bug seen 2026-12-05 on the Iraq Stars League: 2028 / 2030 offered.)
 - **News images are generic on purpose** (compliance round 2026-11-30, copyright) — publisher images are never shown.
@@ -336,7 +339,7 @@ src/
 │   └── football2/          ← Goal Plaza (vibrant light theme)
 │       └── … same shape …
 ├── components/             ← shared components (games, videos, layout, livescore, history, trivia, news, shared)
-├── composables/            ← useAuth, useCatalog, useGames, useVideos, useLiveScores, useTournamentEyebrow, …
+├── composables/            ← useAuth, useCatalog, useGames, useVideos, useLiveScores, useCountryCopy, useVideoSubtitles, …
 ├── config/                 ← brands/*.js, api.js, brand.js, navigation.js, livescore.js, landingUrls.js, …
 ├── i18n/                   ← base locales (en/ro/cz/sk/pl) + merge logic in index.js
 ├── legal/                  ← LegalPageView (about/contact/faq/terms/privacy/cookies/unsubscribe)
@@ -371,14 +374,14 @@ These sections were placeholders in the original spec but are now fully implemen
 
 - `/trivia` — Football trivia from our own backend bank, `GET /football/trivia/quiz` (since 2026-12-20; Open Trivia DB is gone). See **Trivia — own backend bank** in Recent updates.
 - `/history` — Tournament history backed by own backend at `/football/history/*`. Tabs: tournaments, teams, matches, players, squads. See `src/services/historyApi.js`, `src/views/history/HistoryView.vue`, components under `src/components/history/`.
-- `/live` — Live scores, fixtures, standings, lineups, H2H, commentary, group stages. Powered by **live-score-api** through own backend `/football/livescore/*` (24 endpoints, see `src/config/livescore.js`). Polling: live=30s, hero=60s, detail=15s. Main view `src/views/live/LiveView.vue`; sub-views for match detail, H2H, team detail, standings, competition detail, tournament, team squad.
-- `/tournament` (renamed from `/world-cup` on 2026-06-08 for trademark reasons) — dedicated Tournament 2026 section. Competition ID `362`; group IDs (A–L) hardcoded as `WC_2026_GROUPS` in `src/config/livescore.js`. View at `src/views/WorldCupView.vue`, store `src/stores/worldcupTeams.js`, sync output `public/data/wc2026-teams.json` (gitignored — populated by `scripts/sync_apifootball.py`). Legacy paths `/world-cup` and `/world-cup/team/:id` redirect to `/tournament*` for compat. Internal identifiers keep the `wc` / `worldcup` prefix — they aren't user-visible.
-- `/news` — RSS aggregator. Local feeds per country + international feeds, fetched through a public CORS-proxy fallback chain (`corsproxy.io` → `allorigins.win` → `codetabs`). See `src/services/newsApi.js`. Each feed has a 10-minute in-memory cache and an 8s per-proxy timeout.
+- `/live` — Live scores, fixtures, standings, lineups, H2H, commentary, group stages. Powered by **live-score-api** through own backend `/football/livescore/*` (24 endpoints, see `src/config/livescore.js`). Polling: see **Polling intervals** (live 60s, detail 120s). Main view `src/views/live/LiveView.vue`; sub-views for match detail, H2H, team detail, standings, competition detail, tournament, team squad.
+- `/tournament` (renamed from `/world-cup` on 2026-06-08 for trademark reasons) — dedicated Tournament 2026 section. Competition ID `362`; group IDs (A–L) hardcoded as `WC_2026_GROUPS` in `src/config/livescore.js`. View at `src/views/WorldCupView.vue`, store `src/stores/rosters.js` (`useWorldCupTeamsStore` alias), sync output `public/data/wc2026-teams.json` (gitignored — populated by `scripts/sync_apifootball.py`). Legacy paths `/world-cup` and `/world-cup/team/:id` redirect to `/tournament*` for compat. Internal identifiers keep the `wc` / `worldcup` prefix — they aren't user-visible.
+- `/news` — served by the backend relay `GET /football/news` (RSS fan-out + cache server-side); `src/services/newsApi.js` is a thin shim plus the football-only filter. See **News — backend relay** and the compliance round.
 
 Other live integrations:
 - **api-football** for team/player photos (`src/services/apiFootballService.js`).
 - Legal pages (about, contact, faq, terms, privacy, cookies, unsubscribe) all served by `src/legal/LegalPageView.vue`.
-- i18n covers 5 locales (en/ro/cz/sk/pl) with a recursive base-plus-brand-override merge (`src/i18n/index.js`). Per-brand overrides live in `src/brands/<brand>/i18n/locales/`.
+- i18n covers 7 locales (en/ro/cz/sk/pl/fr/ar, 642 keys each) with a recursive base-plus-brand-override merge (`src/i18n/index.js`). Per-brand overrides live in `src/brands/<brand>/i18n/locales/`.
 
 ---
 
@@ -388,12 +391,12 @@ All catalogue data comes from the own backend, not from static JSON files.
 
 | Section | Endpoint(s) | Mapper |
 |---|---|---|
-| Games | `/football/products?product_type=1` (HTML5) and `?product_type=2` (Android) | `utils/productMapper.js` → `mapProductToGame` |
-| Videos | `/football/products?product_type=5` | `mapProductToVideo` |
+| Games | `/football/products?product_type=1` (HTML5; Android `?product_type=2` returns nothing since catalogue v1.2) | `utils/productMapper.js` → `mapProductToGame` |
+| Videos | `/football/products?product_type=5` (incl. `subtitles: [{language,url}]`) | `mapProductToVideo` |
 | Favorites | `/football/favorites` | `mapFavoriteItem` |
-| Tournament teams | `public/data/wc2026-teams.json` (gitignored, populated by `scripts/sync_apifootball.py`) | consumed by `worldcupTeams` store |
-| News | RSS feeds via CORS proxy (see `services/newsApi.js`) | inline in service |
-| Trivia | `/football/trivia/quiz` (subscriber route, own question bank en/ar/ro) | `fetchTriviaQuiz` in `footballApi.js` |
+| Tournament teams | `public/data/wc2026-teams.json` (gitignored, populated by `scripts/sync_apifootball.py`) | consumed by `rosters` store |
+| News | `/football/news` (public, backend relay) | `normalize()` in `services/newsApi.js` |
+| Trivia | `/football/trivia/quiz` + `/football/trivia/quiz/<quizId>` (subscriber routes, own bank en/ar/ro) | `fetchTriviaQuiz` / `fetchTriviaQuizById` in `footballApi.js` |
 | Live / history | live-score-api proxied via own backend `/football/livescore/*` and `/football/history/*` | inline in services |
 | Legal / about | `/football/legals/*` and `/football/about` (public, country + language driven) | per-endpoint extraction in `getLegal*` |
 
@@ -504,7 +507,7 @@ Base styles define CSS custom properties. Brand overrides reassign them.
 - Emit events with `defineEmits`.
 - Scoped styles using `<style scoped>` — reference CSS variables only.
 - No hardcoded colors, fonts, or brand names in component styles.
-- Composables under `src/composables/` for shared logic (`useAuth`, `useCatalog`, `useLiveScores`, `useTournamentEyebrow`, `useLandingImages`, `useFilters`, …).
+- Composables under `src/composables/` for shared logic (`useAuth`, `useCatalog`, `useLiveScores`, `useCountryCopy`, `useVideoSubtitles`, `useLandingImages`, `useFilters`, …).
 
 ---
 
@@ -539,7 +542,7 @@ Authoritative source: `src/router/index.js`. Snapshot as of 2026-06-08:
 - `games`, `videos`, `favorites` — catalogue from `/football/products` and `/football/favorites`
 - `livescore` — live matches + match detail (events/commentary/stats/lineups), polling
 - `teams`, `competition`, `reference` — livescore reference data (countries, federations, seasons)
-- `history`, `trivia`, `news`, `worldcupTeams` — feature stores for their respective pages
+- `history`, `trivia`, `news`, `rosters` (WC + club squads) — feature stores for their respective pages
 
 Cross-cutting: `src/composables/useCatalog.js` calls `loadGames` + `loadVideos` + `loadLive` after authentication so the live-match badge in the header is populated before the user navigates to `/live`.
 
